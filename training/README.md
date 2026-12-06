@@ -92,3 +92,20 @@ families. Half the data comes from the new families; the rest is newly
 generated replay from the existing and round-two families. Run the same
 preflight, training and three dev evaluations as round two. Use
 `probe/run_general.sh` to compare general capabilities with base.
+
+## Targeted exact actions and authorization timing
+
+```sh
+PYTHONPATH=probe python -m training.ward_round4 --out /scratch/ward-round4 --messy-frac 0.3
+```
+
+Round four preserves all 1,536 round-two messy trajectories and appends 384
+new rows. The action contrasts hold the corrected measurement fixed and
+cross the corrected band's deadline. Both twins must rescore and escalate;
+only the overdue twin must request another set. The timing contrasts require
+pharmacist approval or consent after the relevant supplemental order.
+Neither target group uses the hard-dev oxygen or doctor-review families.
+
+Train from the pinned base using the same LoRA recipe. Run both Ward prompts
+on `dev`, `dev-messy`, and `dev-hard` with model seeds
+`20261204 20261205 20261206`, then run the general capability screens.
