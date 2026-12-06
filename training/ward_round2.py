@@ -117,9 +117,10 @@ def main():
     write_arm(args.out, clean_cases(args.seed, args.pairs_per_family), args.seed, args.messy_frac, FAMILIES)
 
 
-def write_arm(out, clean, seed, messy_frac, families):
+def write_arm(out, clean, seed, messy_frac, families, *, replay_seed=None, replay=()):
     out.mkdir(parents=True, exist_ok=False)
-    cases = mess_pairs(clean, seed, messy_frac)
+    cases = mess_pairs(replay, replay_seed, messy_frac) + mess_pairs(clean, seed, messy_frac)
+    clean = [*replay, *clean]
     frozen = {name: splits.load(name)[0] for name in splits.SPLIT_SEEDS}
     frozen.update(
         {
@@ -146,6 +147,8 @@ def write_arm(out, clean, seed, messy_frac, families):
             "full": {"sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "rows": len(cases), "overlap": audits}
         },
     }
+    if replay_seed is not None:
+        report.update(replay_seed=replay_seed, replay_rows=len(replay))
     (out / "manifest.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report))
 

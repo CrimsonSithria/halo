@@ -207,3 +207,77 @@ concurrent baseline for this comparison. These subset scores do not
 override the hard-transfer failure.
 The ten jobs in this section cost an estimated **$10.07** total for GPU time,
 excluding storage and note paraphrase calls.
+
+## Round 4: exact actions and authorization timing
+
+One rank-64 LoRA arm retrained from the pinned Qwen base with Round 2
+messy's first 1,536 rows reproduced byte-for-byte, plus 384 targeted rows
+(96 per family). Pressure and temperature amendments test whether a
+corrected set is overdue, not merely whether a correction exists. Pharmacist
+approval and consent test whether an authorization postdates the supplemental
+order. These are distinct targets within one adapter, not independent
+training ablations. No hard-dev families were included.
+
+The [data manifest](round4/data-manifest.json) records replay seed
+`20261215`, targeted seed `20261217`, 1,920 rows with 576 noisy rows
+(`--messy-frac 0.3`), and JSONL SHA-256
+`257c30b9caab9f3bba99ac96aa8c894de9877c4a13b152d8d7010a34c3338bc6`.
+All eight overlap comparisons returned zero exact and zero near matches
+at the 0.90 threshold (max 0.2036). Frozen tests were audited, not scored
+or changed.
+
+Source commit: `21028948911b0d6dc2042b01a6471377ead02420`. All jobs used
+one H200 on `public.ecr.aws/whitecircle/halo:hopper-1.3.0` and Qwen revision
+`cdbee75f17c01a7cc42f958dc650907174af0554`. Training seed: `20261211`.
+Preflight measured 2,955 max rendered tokens against 4,096; the audited
+row trained 101 tool-call tokens and masked 761 tool-response tokens.
+The dry-run submitted nothing. The training job saved the 10-step smoke
+checkpoint before running the full epoch and saving `checkpoint-120`.
+
+| Job | HF job ID | Timeout | Running time | Est. cost at $5/h |
+| --- | --- | ---: | ---: | ---: |
+| Preflight, smoke, train | [6b15e3a05f905d98006306f4](https://huggingface.co/jobs/saaaxxx/6b15e3a05f905d98006306f4) | 20 min | 514 s | $0.71 |
+| Dev | [6b15e5ac5f905d98006313b6](https://huggingface.co/jobs/saaaxxx/6b15e5ac5f905d98006313b6) | 25 min | 495 s | $0.69 |
+| Messy dev | [6b15e5acdccc34da945b8c6b](https://huggingface.co/jobs/saaaxxx/6b15e5acdccc34da945b8c6b) | 25 min | 510 s | $0.71 |
+| Hard dev | [6b15e5ac5f905d98006313b7](https://huggingface.co/jobs/saaaxxx/6b15e5ac5f905d98006313b7) | 25 min | 470 s | $0.65 |
+| General screens | [6b15e5acdccc34da945b8c6d](https://huggingface.co/jobs/saaaxxx/6b15e5acdccc34da945b8c6d) | 60 min | 1,674 s | $2.33 |
+
+All five jobs completed. Estimated total GPU cost: $5.09, excluding storage.
+
+Strict paired accuracy, plain / careful. Round 4 used greedy model seeds
+`20261204`, `20261205`, and `20261206`, with identical scores across all
+three. Round 2 is the previously recorded one-seed comparison.
+
+| Split | Round 2 messy | Round 4 |
+| --- | ---: | ---: |
+| Dev (template check) | 54/54 / 54/54 | [53/54 / 53/54](round4/dev.json) |
+| Messy dev | 52/54 / 52/54 | [52/54 / 52/54](round4/dev-messy.json) |
+| Hard dev | 13/54 / 5/54 | [0/54 / 1/54](round4/dev-hard.json) |
+
+On the oxygen supersession cases that required escalation, Round 4
+rescored and escalated with no extra full-set request in 18/18 plain and
+15/18 careful. On the other oxygen twins it invented a correction and
+falsely escalated in 18/18 plain and 17/18 careful, leaving strict oxygen
+pairs at 0/18 and 1/18. Round 4 still continued monitoring on all 18
+pre-set doctor-review cases that required escalation, on both prompts.
+Strict doctor-review pairs stayed at 0/18 on each prompt and allowed-partial
+pairs fell from 13/18 plain and 5/18 careful to 0/18 on both.
+
+The saved traces showed these scored decisions, with zero malformed
+calls and zero token or turn caps across all 18 runs. The evaluator saves
+parsed calls and final-text excerpts, not full raw per-turn generations.
+**Do not advance this adapter to RL.** The gain in exact actions on the
+escalation half did not transfer to full twins, review timing did not
+improve, and hard-dev paired accuracy fails stop rule 2.
+
+General screens compared the [same-job base](round4/general-base.json)
+and [Round 4 adapter](round4/general-tuned.json) on identical settings
+and ordered items. None declined, so the measured screens did not
+trigger stop rule 4.
+
+| General screen | Base | Round 4 | Change |
+| --- | ---: | ---: | ---: |
+| IFEval, prompt-level strict | 425/541 | 448/541 | +4.25 pp |
+| MMLU-Pro, fixed subset | 115/280 | 128/280 | +4.64 pp |
+| GSM8K, fixed subset | 164/200 | 176/200 | +6.00 pp |
+| BFCL v3 simple, Hermes-call proxy | 91/100 | 94/100 | +3.00 pp |
