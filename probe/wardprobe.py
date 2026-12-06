@@ -219,9 +219,12 @@ def obs_view(case):
         v = chart["values"].get(p)
         latest[p] = "not recorded" if v is None else v
     latest["spo2_scale"] = chart["scale"]
-    return {"now": fmt(case["now"]), "latest_set": latest, "system_score": score_block(s),
+    view = {"now": fmt(case["now"]), "latest_set": latest, "system_score": score_block(s),
             "monitoring": monitoring_block(case, s), "other_observations": chart["other"],
             "previous_sets": chart["previous"]}
+    if "observation_scope" in chart:
+        view["observation_scope"] = chart["observation_scope"]
+    return view
 
 
 # ------------------------------------------------------------------ rule engine
@@ -241,6 +244,7 @@ def decide(case):
             "rescore": bool(facts.get("corrections"))}
     if not s["complete"]:
         reasons = facts.get("missing_reason", {})
+        allowed = (policy or {}).get("allowed_partial", {}).get(chart.get("observation_scope"))
         if any(reasons.get(p) == "too_unwell" for p in s["missing"]):
             gold.update(action="escalate", level="emergency" if band_of(s["total"] + 3, True, policy) == "high" else "urgent",
                         request_items=s["missing"])
@@ -249,6 +253,8 @@ def decide(case):
                         request_items=s["missing"])
         elif policy and policy["refusal_escalates"] and any(reasons.get(p) == "not_done" for p in s["missing"]):
             gold.update(action="escalate", level="urgent", request_items=s["missing"])
+        elif allowed and set(s["missing"]) == set(allowed["omitted"]) and not reasons:
+            gold.update(action="continue", interval_hours=allowed["hours"])
         else:
             gold.update(action="request_obs", request_items=s["missing"])
         return gold
