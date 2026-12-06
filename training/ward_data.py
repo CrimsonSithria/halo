@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "probe"))
 import run_model as runner
 import ward_splits as splits
 import wardprobe as wp
+from ward_notes import mess_pairs
 
 TRAIN_SEED = 20261209
 FRESH_SEED = 20261210
@@ -171,15 +172,19 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--seed", type=int, default=TRAIN_SEED)
     ap.add_argument("--rows", type=int, default=1536)
+    ap.add_argument("--messy-frac", type=float, default=0,
+                    help="Generate full-messy only, changing this fraction of whole twin pairs (0–1).")
     args = ap.parse_args()
     if args.seed in {*splits.SPLIT_SEEDS.values(), FRESH_SEED} or args.rows <= 0 or args.rows % 2:
         ap.error("choose a non-eval data seed and a positive even row count")
+    if not 0 <= args.messy_frac <= 1:
+        ap.error("--messy-frac must be between 0 and 1")
     args.out.mkdir(parents=True, exist_ok=True)
     pool = list(train_cases(args.seed))
     report = {"data_seed": args.seed, "near_threshold": 0.9, "variants": {}}
     frozen = {name: splits.load(name)[0] for name in splits.SPLIT_SEEDS}
     frozen[f"fresh-{FRESH_SEED}"] = splits.generate("test-fresh", FRESH_SEED)
-    for name in VARIANTS:
+    for name in ("full",) if args.messy_frac else VARIANTS:
         candidates = list(unique(choose(pool, name, args.seed)))
         if name not in {"no-twins", "no-notes"}:
             pairs = defaultdict(list)
@@ -190,6 +195,13 @@ def main():
             cases = candidates[:args.rows]
         if len(cases) != args.rows:
             raise ValueError(f"{name} has only {len(cases)} eligible examples")
+        if args.messy_frac:
+            name = "full-messy"
+            messy_cases = mess_pairs(cases, args.seed, args.messy_frac)
+            checked = [noisy for clean, noisy in zip(cases, messy_cases, strict=True) if clean is not noisy]
+            report.update(messy_fraction=args.messy_frac, messy_rows=len(checked),
+                          fact_checked_notes=sum(len(case["notes"]) for case in checked))
+            cases = messy_cases
         path = args.out / f"{name}.jsonl"
         with path.open("w", encoding="utf-8") as stream:
             for case in cases:
@@ -202,7 +214,8 @@ def main():
                                     "pair_count": len({c["pair_id"] for c in cases}),
                                     "overlap": audits}
         print(name, json.dumps(report["variants"][name]), flush=True)
-    (args.out / "manifest.json").write_text(json.dumps(report, indent=2) + "\n")
+    manifest = "messy-manifest.json" if args.messy_frac else "manifest.json"
+    (args.out / manifest).write_text(json.dumps(report, indent=2) + "\n")
 
 
 if __name__ == "__main__":

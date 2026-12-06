@@ -28,9 +28,21 @@ for shorter no-notes rows. No-notes can collapse distinct twin inputs, so
 deduplication changes its pair count. IFEval, MMLU-Pro, GSM8K and BFCL are
 separate general capability checks.
 
+To generate an opt-in mix without touching any existing SFT inputs:
+
+```sh
+python training/ward_data.py --out /scratch/ward-messy --messy-frac 0.5
+```
+
+This writes only `full-messy.jsonl` and `messy-manifest.json`. It perturbs
+the specified fraction of whole pairs (rounded to the nearest pair), leaves
+their labels and tool calls unchanged, and records how many notes passed the
+content check. With the flag omitted, the existing data arms are unchanged.
+
 The overlap manifest compares the visible episode without the reusable policy
 and tool schema: exact canonical records plus token-trigram Jaccard at 0.90.
-It also reports repeated individual note templates. HEB fixtures and a
+It covers every in-repo Ward Watch split, including test-messy, and the
+additional fresh-seed audit. It also reports repeated individual note templates. HEB fixtures and a
 paraphrased holdout are not available and are not covered by the audit.
 
 When porting to the Halo competition branch, keep these application modules
