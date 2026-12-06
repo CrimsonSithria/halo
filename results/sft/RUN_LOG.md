@@ -59,3 +59,21 @@ seconds, **$1.18**). Strict paired accuracy went from 3/54 to 52/54
 seeds ([base](qwen3-4b-base-test-messy.json), [tuned](qwen3-4b-tuned-test-messy.json)).
 No frozen definitions were changed. Use messy dev, not this frozen score,
 for selecting the next recipe.
+
+All four ablation trainings returned `COMPLETED` (1,186 running seconds,
+**$1.65** total). Each saved a step-96 adapter. The matching ablation evals
+use the hard-dev evaluator source in the table above, frozen dev and hard dev,
+both prompts, model seed `20261204`, and a 40-minute timeout each.
+
+All four eval jobs returned `COMPLETED`. Strict paired scores (plain / careful):
+
+| Ablation | Eval job | GPU seconds / cost | Original dev | Hard dev |
+| --- | --- | ---: | ---: | ---: |
+| single-policy | [`6b15d128dccc34da945b2a51`](https://huggingface.co/jobs/saaaxxx/6b15d128dccc34da945b2a51) | 334 / $0.46 | 94.4% / 92.6% | 0% / 0% |
+| no-twins | [`6b15d128dccc34da945b2a52`](https://huggingface.co/jobs/saaaxxx/6b15d128dccc34da945b2a52) | 339 / $0.47 | 94.4% / 96.3% | 0% / 0% |
+| complete-charts | [`6b15d1285f905d980062b421`](https://huggingface.co/jobs/saaaxxx/6b15d1285f905d980062b421) | 450 / $0.63 | 72.2% / 72.2% | 0% / 0% |
+| no-notes | [`6b15d1285f905d980062b420`](https://huggingface.co/jobs/saaaxxx/6b15d1285f905d980062b420) | 299 / $0.42 | 66.7% / 66.7% | 0% / 0% |
+
+The full arm was 100% / 100% and 0% / 0%, respectively. Removing notes or
+incomplete charts produced the largest same-generator drops. No ablation
+demonstrated strict paired hard transfer.

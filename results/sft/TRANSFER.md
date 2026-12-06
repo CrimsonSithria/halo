@@ -21,6 +21,28 @@ trigram Jaccard 0.1978 at a 0.90 cutoff), and zero shared individual note texts.
 This is synthetic transfer, not clinical validation; only the scopes and
 changes in the generator are covered.
 
+## What transferred
+
+Strict paired accuracy, base → full rank-64 LoRA:
+
+| Evaluation | Plain | Careful |
+| --- | ---: | ---: |
+| Original dev (template check) | 1.9% → 100% | 1.9% → 100% |
+| Fresh seed, same generator | 0% → 100% | 0% → 100% |
+| New messy dev | 1.9% → 94.4% | 0% → 94.4% |
+| Frozen messy (separate check) | 5.6% → 96.3% | 1.9% → 92.6% |
+| New hard dev | 0% → 0% | 0% → 0% |
+
+Hard dev did not saturate. None of its three families gained any strict pairs.
+On plain, the tuned model requested observations on all 18 permitted partial
+sets and continued monitoring on all 18 cases where the doctor review preceded
+the escalation-triggering set. In the oxygen family it gave 14 false alarms
+and missed four escalations, counting any action other than escalation as a miss.
+Careful prompting did not fix the two consistent failure patterns. Keep this
+adapter as a same-generator baseline; the hard-dev result triggers PLAN stop
+rule 2 before RL. Train on separately generated policy-and-timing compositions,
+then check transfer on untouched families rather than making this failed gate harder.
+
 The messy dev-side split uses PR #5's `ward_notes.py` (source
 `79cadb54122728502c0457e38df310af616ae7c1`). Its 108 cases have SHA-256
 `2fc8f300eb64f4f431e1318a5787fb6e349909297dcc45466f3a1260e4d263e5`.
