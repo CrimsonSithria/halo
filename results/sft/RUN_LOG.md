@@ -18,3 +18,22 @@
 - Same [base eval](../baseline/RUN_LOG.md) code, pinned model and settings (greedy/Hermes, batch 32, seven turns, 320 new tokens/turn), adding the step-96 adapter. Seeds `20261204 20261205 20261206`, prompts plain and careful, frozen dev SHA-256 `913dcf4e2a7a36c5d16bbba73929bcac4a251b81ab160079b41715c5e3b0833b` (108 cases / 54 pairs).
 - [Per-seed and per-case JSON](qwen3-4b-tuned-dev.json): strict paired accuracy **100.0% ± 0.0 pp** on both prompts, up from **1.9% ± 0.0 pp** on base for each. All 54 pairs passed on every seed and prompt; both note and policy flips reached 100%. No missed escalations, false alarms, invented corrections, malformed calls or token/turn-cap hits. Both prompts averaged 4.306 calls per review; plain averaged 7,256 tokens/review and careful 7,390.
 - The **+98.1 pp** dev uplift clears stop rule 2 on dev; careful prompting gained **0.0 pp** on the base. Greedy seeds are repeated executions, not independent generalization evidence. Fresh items, ablations, and general capability checks are still needed for the gate verdict. No frozen test split was scored.
+
+## 2026-12-06 UTC — transfer and general capability jobs
+
+All jobs below use one H200 and `public.ecr.aws/whitecircle/halo:hopper-1.3.0`, at $5/hour before storage. The pinned Qwen revision, full training data and full adapter are unchanged. Ward jobs use greedy Hermes decoding, batch 32, seven turns, 320 new tokens/turn, and both plain and careful prompts. All used the three seeds above except the exploratory dev-messy comparison, which used `20261204` only.
+
+| Run | HF Job | Source | Timeout | Data seed / SHA-256 |
+| --- | --- | --- | ---: | --- |
+| Fresh generation | [`6b15cc46dccc34da945b115b`](https://huggingface.co/jobs/saaaxxx/6b15cc46dccc34da945b115b) | `ffe39c355a2359848995c94f0434f00bc803bb87` | 60m | `20261210` / `098c1491a5ad6d68b66aa67f94c77780be71584a937184c0c89b72cce9f56124` |
+| Hard dev | [`6b15cd27dccc34da945b17ff`](https://huggingface.co/jobs/saaaxxx/6b15cd27dccc34da945b17ff) | `e6aad66f98e2049311e510d870bf58928b2baf5f` | 60m | `20261212` / `9e9561ad6408696d243968d3320751405bdf22607e239445b681c5db697c3d47` |
+| Frozen messy (PR #5) | [`6b15cd27dccc34da945b17fe`](https://huggingface.co/jobs/saaaxxx/6b15cd27dccc34da945b17fe) | `79cadb54122728502c0457e38df310af616ae7c1` | 60m | `20261211` / `447cc1ecd82ecacceb1646ef2ce44d72c87f5198ec6d390c0adddd74910f0ebf` |
+| Messy dev | [`6b15cd575f905d980062a363`](https://huggingface.co/jobs/saaaxxx/6b15cd575f905d980062a363) | `33b03702af116ddbb62d571e7f120b1e125efab6` + PR #5's note transform | 40m | `20261214` / `2fc8f300eb64f4f431e1318a5787fb6e349909297dcc45466f3a1260e4d263e5` |
+| General comparisons | [`6b15cd275f905d980062a1e7`](https://huggingface.co/jobs/saaaxxx/6b15cd275f905d980062a1e7) | `e6aad66f98e2049311e510d870bf58928b2baf5f` | 75m | `20261213`; pinned dataset/scorer revisions in `probe/eval_general.py` |
+| Four ablation trainings | [`6b15cc50dccc34da945b1187`](https://huggingface.co/jobs/saaaxxx/6b15cc50dccc34da945b1187) | `ffe39c355a2359848995c94f0434f00bc803bb87` | 50m | `20261209`; per-arm hashes in [data-manifest.json](data-manifest.json); trainer seed `20261211` |
+
+Messy dev returned `COMPLETED` (403 running seconds, **$0.56**). In the
+[base report](qwen3-4b-base-dev-messy.json), strict paired accuracy was
+1/54 plain and 0/54 careful. The [tuned report](qwen3-4b-tuned-dev-messy.json)
+scored 51/54 (94.4%) on both prompts. The other comparisons need terminal
+status and artifact verification before drawing the full gate verdict.
