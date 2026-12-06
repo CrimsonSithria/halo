@@ -1,12 +1,35 @@
+import io
 import json
+import sys
 import unittest
+from contextlib import redirect_stdout
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
+import eval_ward
 import ward_hard as hard
 import wardprobe as wp
 from eval_general import bfcl_score, gsm_answer, mmlu_answer
 
 
 class WardTransferTests(unittest.TestCase):
+    def test_messy_dev_uses_distinct_seed_and_split(self):
+        mess_pairs = Mock(side_effect=lambda cases, seed, fraction: cases)
+        with (
+            patch.dict(sys.modules, {"ward_notes": SimpleNamespace(mess_pairs=mess_pairs)}),
+            patch.object(sys, "argv", ["eval_ward.py", "--split", "dev-messy", "--dry-run", "--seed", "20261204"]),
+            redirect_stdout(io.StringIO()) as output,
+        ):
+            eval_ward.main()
+        report = json.loads(output.getvalue().split("FINAL_JSON ", 1)[1])
+        self.assertFalse(report["frozen"])
+        self.assertEqual(report["evaluated_cases"], 108)
+        self.assertEqual(report["split_manifest"]["seed"], 20261214)
+        cases, seed = mess_pairs.call_args.args
+        self.assertEqual(seed, 20261214)
+        self.assertEqual(mess_pairs.call_args.kwargs, {"fraction": 1})
+        self.assertTrue(all(case["id"].startswith("dev-messy-20261214-") for case in cases))
+
     def test_hard_oracle_and_single_input_flips(self):
         cases, manifest = hard.load()
         self.assertEqual(manifest["cases"], 108)
