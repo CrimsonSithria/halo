@@ -42,3 +42,20 @@ Strict paired accuracy went from 0/54 to 54/54 on both prompts for all three
 runs ([base](qwen3-4b-base-fresh-20261210.json), [tuned](qwen3-4b-tuned-fresh-20261210.json)).
 This is transfer to new draws from the same generator, not evidence of transfer
 to new policy logic.
+
+Hard dev returned `COMPLETED` (803 running seconds, **$1.12**).
+Both [base](qwen3-4b-base-dev-hard.json) and [tuned](qwen3-4b-tuned-dev-hard.json)
+missed all 54 strict pairs on both prompts and all three seeds (0/18 in each
+family). Tuning improved strict case accuracy from 5.6% to 33.3% plain and from
+3.7% to 35.2% careful, but missed escalations increased from 50.0% to 61.1%
+plain and 66.7% careful. **PLAN stop rule 2 triggers on hard transfer**:
+do not advance to RL on the strength of same-generator scores. The harder
+set did not saturate; teach and test compositions of unfamiliar policy,
+note timing and chart evidence rather than increasing test difficulty now.
+
+The explicit frozen messy evaluation returned `COMPLETED` (849 running
+seconds, **$1.18**). Strict paired accuracy went from 3/54 to 52/54
+(5.6% to 96.3%) plain and 1/54 to 50/54 (1.9% to 92.6%) careful, on all three
+seeds ([base](qwen3-4b-base-test-messy.json), [tuned](qwen3-4b-tuned-test-messy.json)).
+No frozen definitions were changed. Use messy dev, not this frozen score,
+for selecting the next recipe.
