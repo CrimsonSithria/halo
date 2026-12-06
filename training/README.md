@@ -61,3 +61,21 @@ Evaluate the saved checkpoint on `dev`, `dev-messy`, and `dev-hard` using
 `probe/eval_ward.py --prompt plain careful --seed 20261204` and the split,
 adapter, and output path for each run. The single seed is used for the greedy
 comparison; it does not estimate sampling uncertainty.
+
+## Composed policy rules
+
+```sh
+PYTHONPATH=probe python -m training.ward_round3 --out /scratch/ward-round3 --messy-frac 0.3
+```
+
+Round three trains on eight new policy families: superseding readings by
+reference, signature and calibration checks, supplemental orders gated by
+verification or handoff, order withdrawal, and interval renewal or expiry.
+The site clause states the controlling rule; paired cases hold the clause and
+chart constant and change the evidence. Different sites can use different
+conditions, such as whether verification must come before or after entry.
+These are analogues, not the hard-dev oxygen, partial-set, or doctor-review
+families. Half the data comes from the new families; the rest is newly
+generated replay from the existing and round-two families. Run the same
+preflight, training and three dev evaluations as round two. Use
+`probe/run_general.sh` to compare general capabilities with base.
