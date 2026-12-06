@@ -114,9 +114,12 @@ def main():
         parser.error("use a messy fraction in [0, 1] and a positive pair count")
     if args.seed in {*splits.SPLIT_SEEDS.values(), data.FRESH_SEED, ward_hard.SEED, MESSY_DEV_SEED, 20261211}:
         parser.error("training seed is reserved for evaluation")
-    args.out.mkdir(parents=True, exist_ok=False)
-    clean = clean_cases(args.seed, args.pairs_per_family)
-    cases = mess_pairs(clean, args.seed, args.messy_frac)
+    write_arm(args.out, clean_cases(args.seed, args.pairs_per_family), args.seed, args.messy_frac, FAMILIES)
+
+
+def write_arm(out, clean, seed, messy_frac, families):
+    out.mkdir(parents=True, exist_ok=False)
+    cases = mess_pairs(clean, seed, messy_frac)
     frozen = {name: splits.load(name)[0] for name in splits.SPLIT_SEEDS}
     frozen.update(
         {
@@ -130,20 +133,20 @@ def main():
     audits = {name: data.overlap(cases, holdout) for name, holdout in frozen.items()}
     if any(report["exact_cases"] or report["near_cases"] for report in audits.values()):
         raise ValueError(f"Training overlaps evaluation: {audits}")
-    path = args.out / "full.jsonl"
+    path = out / "full.jsonl"
     with path.open("w", encoding="utf-8") as stream:
         for case in cases:
             stream.write(json.dumps(data.trajectory(case), ensure_ascii=True, sort_keys=True) + "\n")
     report = {
-        "data_seed": args.seed,
-        "messy_fraction": args.messy_frac,
+        "data_seed": seed,
+        "messy_fraction": messy_frac,
         "messy_rows": sum(a is not b for a, b in zip(clean, cases, strict=True)),
-        "family_counts": dict(Counter(case["type"] if case["type"] in FAMILIES else "replay" for case in cases)),
+        "family_counts": dict(Counter(case["type"] if case["type"] in families else "replay" for case in cases)),
         "variants": {
             "full": {"sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "rows": len(cases), "overlap": audits}
         },
     }
-    (args.out / "manifest.json").write_text(json.dumps(report, indent=2) + "\n")
+    (out / "manifest.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report))
 
 
