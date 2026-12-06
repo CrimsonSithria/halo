@@ -31,8 +31,7 @@ class WardTrainingTests(unittest.TestCase):
         data.replace_fillers(case)
         self.assertEqual(case["facts"], original["facts"])
         self.assertEqual(data.wp.decide(case), data.wp.decide(original))
-        self.assertTrue(any(n in case["notes"] for n in original["notes"]
-                            if n["text"] not in data.NEUTRAL_FILLER))
+        self.assertTrue(any(n in case["notes"] for n in original["notes"] if n["text"] not in data.NEUTRAL_FILLER))
 
 
 if __name__ == "__main__":

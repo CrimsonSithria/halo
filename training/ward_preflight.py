@@ -1,4 +1,6 @@
+# ruff: noqa: T201
 """Check Qwen render lengths and, inside Halo, audit actual completion-only labels."""
+
 from __future__ import annotations
 
 import argparse
@@ -14,8 +16,9 @@ ASSISTANT = "<|im_start|>assistant\n"
 
 
 def render(tok, row):
-    return tok.apply_chat_template(row["messages"], tools=json.loads(row["tools"]),
-                                   tokenize=False, add_generation_prompt=False)
+    return tok.apply_chat_template(
+        row["messages"], tools=json.loads(row["tools"]), tokenize=False, add_generation_prompt=False
+    )
 
 
 def lengths(tok, path, max_length):
@@ -24,15 +27,21 @@ def lengths(tok, path, max_length):
         for line in stream:
             row = json.loads(line)
             text = render(tok, row)
-            assistant_text = text[text.index(ASSISTANT):]
+            assistant_text = text[text.index(ASSISTANT) :]
             if assistant_text.count("<tool_call>") != sum(len(m.get("tool_calls", ())) for m in row["messages"]):
-                raise ValueError(f'Tool calls lost on render in {row["id"]}')
+                raise ValueError(f"Tool calls lost on render in {row['id']}")
             counts.append(len(tok(text, add_special_tokens=False)["input_ids"]))
     counts.sort()
     if counts[-1] > max_length:
         raise ValueError(f"{path.name}: max rendered length {counts[-1]} exceeds {max_length}")
-    return {"rows": len(counts), "min": counts[0], "median": counts[len(counts) // 2],
-            "p95": counts[int(len(counts) * 0.95)], "max": counts[-1], "max_length": max_length}
+    return {
+        "rows": len(counts),
+        "min": counts[0],
+        "median": counts[len(counts) // 2],
+        "p95": counts[int(len(counts) * 0.95)],
+        "max": counts[-1],
+        "max_length": max_length,
+    }
 
 
 def mask_audit(tok, row):
@@ -53,8 +62,9 @@ def mask_audit(tok, row):
         for m in re.finditer(rf"<{tag}>.+?</{tag}>", text, re.DOTALL):
             if m.start() < text.index(ASSISTANT):
                 continue
-            indices = [i for i, (start, end) in enumerate(tokens["offset_mapping"])
-                       if m.start() <= start < end <= m.end()]
+            indices = [
+                i for i, (start, end) in enumerate(tokens["offset_mapping"]) if m.start() <= start < end <= m.end()
+            ]
             if not indices or not all((labels[i] == -100) == expect_mask for i in indices):
                 raise ValueError(f"Incorrect loss mask on rendered {tag} in {row['id']}")
             sizes.append(len(indices))
@@ -62,8 +72,11 @@ def mask_audit(tok, row):
             raise ValueError(f"No {tag} spans found in {row['id']}")
         return sum(sizes)
 
-    return {"row": row["id"], "tool_call_tokens_trained": check("tool_call", False),
-            "tool_response_tokens_masked": check("tool_response", True)}
+    return {
+        "row": row["id"],
+        "tool_call_tokens_trained": check("tool_call", False),
+        "tool_response_tokens_masked": check("tool_response", True),
+    }
 
 
 def main():

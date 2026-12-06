@@ -55,6 +55,22 @@
           "max_similarity": 0.2209,
           "shared_note_occurrences": 14,
           "note_occurrences": 1436
+        },
+        "dev-hard": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1973,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 1440
+        },
+        "dev-messy": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.2027,
+          "shared_note_occurrences": 14,
+          "note_occurrences": 1414
         }
       }
     }

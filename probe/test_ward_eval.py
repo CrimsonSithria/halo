@@ -12,7 +12,7 @@ class WardEvalTests(unittest.TestCase):
             with self.subTest(split=split):
                 cases, manifest = data.load(split)
                 self.assertEqual(len(cases), manifest["cases"])
-                for a, b in zip(cases[::2], cases[1::2]):
+                for a, b in zip(cases[::2], cases[1::2], strict=False):
                     self.assertEqual(a["pair_id"], b["pair_id"])
                     self.assertNotIn(a["pair_id"], seen)
                     seen.add(a["pair_id"])
@@ -37,8 +37,7 @@ class WardEvalTests(unittest.TestCase):
         self.assertEqual(len(env.actions[0][1]["items"]), 1)
 
     def test_aggregate_keeps_spread(self):
-        self.assertEqual(eval_ward.aggregate([{"all": 0.25}, {"all": 0.75}]),
-                         {"all": {"mean": 0.5, "stdev": 0.25}})
+        self.assertEqual(eval_ward.aggregate([{"all": 0.25}, {"all": 0.75}]), {"all": {"mean": 0.5, "stdev": 0.25}})
 
 
 if __name__ == "__main__":

@@ -6,3 +6,92 @@
 - Qwen revision `cdbee75f17c01a7cc42f958dc650907174af0554`, trainer seed `20261211`, data seed `20261209`, 1,536 full-arm rows, data SHA-256 `735ce9ad7cd74b5bd9f3f6ac9d87aaed83e2306f6a634c1942d35768c41ab132`. The [data manifest](data-manifest.json) records all five arms and their overlap audits. No exact or near duplicates met the episode-level threshold. Reusable note templates are separately counted. Frozen tests were checked for data overlap only, not scored.
 - CPU tokenizer preflight lengths (min / median / p95 / max): full 2506 / 2580 / 2754 / 2823; single-policy 2505 / 2585 / 2766 / 2825; no-twins 2506 / 2577 / 2756 / 2835; complete-charts 2513 / 2582 / 2748 / 2829; no-notes 2142 / 2169 / 2218 / 2232. No rows exceeded 4096. The image also reported 1,536 training examples for the full arm.
 - The pinned image's packed collator trained 72 tool-call tokens and masked 793 tool-response tokens on row `train-20261209-19-band_low_vs_medium-3a`. The 10 optimizer steps finished with mean training loss 0.3581. The private bucket contains `ward-sft/smoke-ffe39c355a2359848995c94f0434f00bc803bb87/adapter/checkpoint-10/` with the LoRA config, safetensors and trainer state. This was a training and checkpoint check, not a tuned accuracy measurement.
+
+## 2026-12-06 UTC — full rank-64 LoRA
+
+- [HF job `6b15c8a0dccc34da945afc9a`](https://huggingface.co/jobs/saaaxxx/6b15c8a0dccc34da945afc9a), source `ffe39c355a2359848995c94f0434f00bc803bb87`, one H200, `public.ecr.aws/whitecircle/halo:hopper-1.3.0`, timeout 45 minutes. Dry run: `(dry run) Job not submitted.` Full run: `COMPLETED`, 325 running seconds, estimated GPU cost **$0.45** at $5/hour (excludes storage), timeout cap **$3.75**.
+- Same pinned model, trainer seed `20261211` and data seed `20261209` as smoke. Full-arm SHA-256: `735ce9ad7cd74b5bd9f3f6ac9d87aaed83e2306f6a634c1942d35768c41ab132`. One packed epoch on 1,536 examples, 96 optimizer steps, 184,350 unmasked output tokens, mean training loss 0.1608. The private bucket contains `ward-sft/full-ffe39c355a2359848995c94f0434f00bc803bb87/adapter/checkpoint-96/`, including the LoRA config, safetensors and trainer state.
+
+## 2026-12-06 UTC — first tuned dev eval
+
+- [HF job `6b15ca065f905d9800628fb4`](https://huggingface.co/jobs/saaaxxx/6b15ca065f905d9800628fb4), source `ffe39c355a2359848995c94f0434f00bc803bb87`, same H200 and image, timeout 1 hour. Dry run: `(dry run) Job not submitted.` Eval: `COMPLETED`, 495 running seconds, estimated GPU cost **$0.69** (excludes storage), timeout cap **$5.00**. Estimated full-training plus tuned-dev GPU cost **$1.14**.
+- Same [base eval](../baseline/RUN_LOG.md) code, pinned model and settings (greedy/Hermes, batch 32, seven turns, 320 new tokens/turn), adding the step-96 adapter. Seeds `20261204 20261205 20261206`, prompts plain and careful, frozen dev SHA-256 `913dcf4e2a7a36c5d16bbba73929bcac4a251b81ab160079b41715c5e3b0833b` (108 cases / 54 pairs).
+- [Per-seed and per-case JSON](qwen3-4b-tuned-dev.json): strict paired accuracy **100.0% ± 0.0 pp** on both prompts, up from **1.9% ± 0.0 pp** on base for each. All 54 pairs passed on every seed and prompt; both note and policy flips reached 100%. No missed escalations, false alarms, invented corrections, malformed calls or token/turn-cap hits. Both prompts averaged 4.306 calls per review; plain averaged 7,256 tokens/review and careful 7,390.
+- The **+98.1 pp** dev uplift clears stop rule 2 on dev; careful prompting gained **0.0 pp** on the base. Greedy seeds are repeated executions, not independent generalization evidence. Fresh items, ablations, and general capability checks are still needed for the gate verdict. No frozen test split was scored.
+
+## 2026-12-06 UTC — transfer and general capability jobs
+
+All jobs below use one H200 and `public.ecr.aws/whitecircle/halo:hopper-1.3.0`, at $5/hour before storage. The pinned Qwen revision, full training data and full adapter are unchanged. Ward jobs use greedy Hermes decoding, batch 32, seven turns, 320 new tokens/turn, and both plain and careful prompts. All used the three seeds above except the exploratory dev-messy comparison, which used `20261204` only.
+
+| Run | HF Job | Source | Timeout | Data seed / SHA-256 |
+| --- | --- | --- | ---: | --- |
+| Fresh generation | [`6b15cc46dccc34da945b115b`](https://huggingface.co/jobs/saaaxxx/6b15cc46dccc34da945b115b) | `ffe39c355a2359848995c94f0434f00bc803bb87` | 60m | `20261210` / `098c1491a5ad6d68b66aa67f94c77780be71584a937184c0c89b72cce9f56124` |
+| Hard dev | [`6b15cd27dccc34da945b17ff`](https://huggingface.co/jobs/saaaxxx/6b15cd27dccc34da945b17ff) | `e6aad66f98e2049311e510d870bf58928b2baf5f` | 60m | `20261212` / `9e9561ad6408696d243968d3320751405bdf22607e239445b681c5db697c3d47` |
+| Frozen messy (PR #5) | [`6b15cd27dccc34da945b17fe`](https://huggingface.co/jobs/saaaxxx/6b15cd27dccc34da945b17fe) | `79cadb54122728502c0457e38df310af616ae7c1` | 60m | `20261211` / `447cc1ecd82ecacceb1646ef2ce44d72c87f5198ec6d390c0adddd74910f0ebf` |
+| Messy dev | [`6b15cd575f905d980062a363`](https://huggingface.co/jobs/saaaxxx/6b15cd575f905d980062a363) | `33b03702af116ddbb62d571e7f120b1e125efab6` + PR #5's note transform | 40m | `20261214` / `2fc8f300eb64f4f431e1318a5787fb6e349909297dcc45466f3a1260e4d263e5` |
+| General comparisons | [`6b15cd275f905d980062a1e7`](https://huggingface.co/jobs/saaaxxx/6b15cd275f905d980062a1e7) | `e6aad66f98e2049311e510d870bf58928b2baf5f` | 75m | `20261213`; pinned dataset/scorer revisions in `probe/eval_general.py` |
+| Four ablation trainings | [`6b15cc50dccc34da945b1187`](https://huggingface.co/jobs/saaaxxx/6b15cc50dccc34da945b1187) | `ffe39c355a2359848995c94f0434f00bc803bb87` | 50m | `20261209`; per-arm hashes in [data-manifest.json](data-manifest.json); trainer seed `20261211` |
+
+Messy dev returned `COMPLETED` (403 running seconds, **$0.56**). In the
+[base report](qwen3-4b-base-dev-messy.json), strict paired accuracy was
+1/54 plain and 0/54 careful. The [tuned report](qwen3-4b-tuned-dev-messy.json)
+scored 51/54 (94.4%) on both prompts.
+
+Fresh generation returned `COMPLETED` (889 running seconds, **$1.23**).
+Strict paired accuracy went from 0/54 to 54/54 on both prompts for all three
+runs ([base](qwen3-4b-base-fresh-20261210.json), [tuned](qwen3-4b-tuned-fresh-20261210.json)).
+This is transfer to new draws from the same generator, not evidence of transfer
+to new policy logic.
+
+Hard dev returned `COMPLETED` (803 running seconds, **$1.12**).
+Both [base](qwen3-4b-base-dev-hard.json) and [tuned](qwen3-4b-tuned-dev-hard.json)
+missed all 54 strict pairs on both prompts and all three seeds (0/18 in each
+family). Tuning improved strict case accuracy from 5.6% to 33.3% plain and from
+3.7% to 35.2% careful, but missed escalations increased from 50.0% to 61.1%
+plain and 66.7% careful. **PLAN stop rule 2 triggers on hard transfer**:
+do not advance to RL on the strength of same-generator scores. The harder
+set did not saturate; teach and test compositions of unfamiliar policy,
+note timing and chart evidence rather than increasing test difficulty now.
+
+The explicit frozen messy evaluation returned `COMPLETED` (849 running
+seconds, **$1.18**). Strict paired accuracy went from 3/54 to 52/54
+(5.6% to 96.3%) plain and 1/54 to 50/54 (1.9% to 92.6%) careful, on all three
+seeds ([base](qwen3-4b-base-test-messy.json), [tuned](qwen3-4b-tuned-test-messy.json)).
+No frozen definitions were changed. Use messy dev, not this frozen score,
+for selecting the next recipe.
+
+All four ablation trainings returned `COMPLETED` (1,186 running seconds,
+**$1.65** total). Each saved a step-96 adapter. The matching ablation evals
+use the hard-dev evaluator source in the table above, frozen dev and hard dev,
+both prompts, model seed `20261204`, and a 40-minute timeout each.
+
+All four eval jobs returned `COMPLETED`. Strict paired scores (plain / careful):
+
+| Ablation | Eval job | GPU seconds / cost | Original dev | Hard dev |
+| --- | --- | ---: | ---: | ---: |
+| single-policy | [`6b15d128dccc34da945b2a51`](https://huggingface.co/jobs/saaaxxx/6b15d128dccc34da945b2a51) | 334 / $0.46 | 94.4% / 92.6% | 0% / 0% |
+| no-twins | [`6b15d128dccc34da945b2a52`](https://huggingface.co/jobs/saaaxxx/6b15d128dccc34da945b2a52) | 339 / $0.47 | 94.4% / 96.3% | 0% / 0% |
+| complete-charts | [`6b15d1285f905d980062b421`](https://huggingface.co/jobs/saaaxxx/6b15d1285f905d980062b421) | 450 / $0.63 | 72.2% / 72.2% | 0% / 0% |
+| no-notes | [`6b15d1285f905d980062b420`](https://huggingface.co/jobs/saaaxxx/6b15d1285f905d980062b420) | 299 / $0.42 | 66.7% / 66.7% | 0% / 0% |
+
+The full arm was 100% / 100% and 0% / 0%, respectively. Removing notes or
+incomplete charts produced the largest same-generator drops. No ablation
+demonstrated strict paired hard transfer.
+
+The general capability job returned `COMPLETED` (1,697 running seconds,
+**$2.36**). The base and tuned reports use matching item IDs and generation
+settings; the JSON contains the per-item responses and results
+([base](general-base.json), [tuned](general-tuned.json)).
+
+| General screen | Base | Tuned | Change |
+| --- | ---: | ---: | ---: |
+| IFEval, prompt-level strict | 426/541 (78.74%) | 432/541 (79.85%) | +1.11 pp |
+| MMLU-Pro, fixed subset | 115/280 (41.07%) | 127/280 (45.36%) | +4.29 pp |
+| GSM8K, fixed subset | 164/200 (82.00%) | 177/200 (88.50%) | +6.50 pp |
+| BFCL v3 simple, Hermes-call proxy | 91/100 (91.00%) | 94/100 (94.00%) | +3.00 pp |
+
+None of these screens showed a decline, so PLAN stop rule 4 did not trigger
+on the measured samples. They do not establish broader capability retention.
+The SFT generalization gate still **fails** on hard dev under stop rule 2.
+The ten jobs in this section cost an estimated **$10.07** total for GPU time,
+excluding storage and note paraphrase calls.

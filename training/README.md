@@ -39,11 +39,12 @@ the specified fraction of whole pairs (rounded to the nearest pair), leaves
 their labels and tool calls unchanged, and records how many notes passed the
 content check. With the flag omitted, the existing data arms are unchanged.
 
-The overlap manifest compares the visible episode without the reusable policy
-and tool schema: exact canonical records plus token-trigram Jaccard at 0.90.
-It covers every in-repo Ward Watch split, including test-messy, and the
-additional fresh-seed audit. It also reports repeated individual note templates. HEB fixtures and a
-paraphrased holdout are not available and are not covered by the audit.
+The messy overlap manifest compares the visible episode without the reusable
+policy and tool schema: exact canonical records plus token-trigram Jaccard at
+0.90. It covers every in-repo Ward Watch split, including test-messy, dev-messy,
+dev-hard and the additional fresh-seed audit. It also reports repeated individual
+note templates. HEB fixtures and the planned paraphrased test holdout are not
+available and are not covered by the audit.
 
 When porting to the Halo competition branch, keep these application modules
 under `training/` and `probe/`; do not patch Halo or install dependencies in

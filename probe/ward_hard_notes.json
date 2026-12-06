@@ -1,0 +1,24 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "manual_fallbacks": ["oxygen_start", "restart_before", "restart_after"],
+  "rewrites": {
+    "oxygen_start": "Before the charted set, supplemental oxygen was started.",
+    "oxygen_stop": "Returned to room air before the charted set.",
+    "restart_before": "Before the charted set: supplemental oxygen was restarted at {event}.",
+    "restart_after": "After the charted set: supplemental oxygen was restarted at {event}.",
+    "review_earlier": "Doctor completed review before the charted set and prescribed a {hours}-hour interval.",
+    "review_later": "Doctor completed review after the charted set and prescribed a {hours}-hour interval.",
+    "mobility": "Walking frame moved to bedside.",
+    "meal": "Soup left untouched at lunch.",
+    "laundry": "Family collected laundry bag.",
+    "visit": "Chaplain visited briefly.",
+    "bag": "Canvas bag placed in locker.",
+    "clock": "Wall clock running slow.",
+    "transport": "Transport booking pending.",
+    "call_bell": "Call bell clipped to bed rail.",
+    "glasses": "Reading glasses present.",
+    "blanket": "Blanket folded on chair.",
+    "magazine": "Magazine left on windowsill.",
+    "water": "Water jug refilled."
+  }
+}
