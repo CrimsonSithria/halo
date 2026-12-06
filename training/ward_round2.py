@@ -117,7 +117,7 @@ def main():
     write_arm(args.out, clean_cases(args.seed, args.pairs_per_family), args.seed, args.messy_frac, FAMILIES)
 
 
-def write_arm(out, clean, seed, messy_frac, families, *, replay_seed=None, replay=()):
+def write_arm(out, clean, seed, messy_frac, families, *, replay_seed=None, replay=(), render=data.trajectory):
     out.mkdir(parents=True, exist_ok=False)
     cases = mess_pairs(replay, replay_seed, messy_frac) + mess_pairs(clean, seed, messy_frac)
     clean = [*replay, *clean]
@@ -137,7 +137,7 @@ def write_arm(out, clean, seed, messy_frac, families, *, replay_seed=None, repla
     path = out / "full.jsonl"
     with path.open("w", encoding="utf-8") as stream:
         for case in cases:
-            stream.write(json.dumps(data.trajectory(case), ensure_ascii=True, sort_keys=True) + "\n")
+            stream.write(json.dumps(render(case), ensure_ascii=True, sort_keys=True) + "\n")
     report = {
         "data_seed": seed,
         "messy_fraction": messy_frac,

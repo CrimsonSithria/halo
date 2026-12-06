@@ -109,3 +109,17 @@ Neither target group uses the hard-dev oxygen or doctor-review families.
 Train from the pinned base using the same LoRA recipe. Run both Ward prompts
 on `dev`, `dev-messy`, and `dev-hard` with model seeds
 `20261204 20261205 20261206`, then run the general capability screens.
+
+## Round 5: evidence checkpoints and contrast pairs
+
+```sh
+PYTHONPATH=probe python -m training.ward_round5 --out /scratch/ward-round5 --messy-frac 0.3
+```
+
+Replays the Round 2 messy inputs and adds single-timestamp contrasts: doctors
+reviewing a supplemental order before or after the latest set, and verified
+pressure or temperature measurements belonging to the current or an earlier
+set. Tool calls still come from the rule engine. On all rows, the assistant
+states the set time, review coverage, and whether a correction applies
+in the same turn as its first rescore or action. The reasoning text precedes the
+Hermes call; it does not introduce another turn or change the evaluation prompt.

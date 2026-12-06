@@ -127,15 +127,18 @@ def choose(candidates, variant, seed):
         yield case
 
 
-def trajectory(case):
+def trajectory(case, *, reason=None):
     episode = runner.Episode(case, wp.BASE_PROMPT + "\n\n" + case["policy_text"], False)
     while calls := wp.oracle_next(episode.env):
         action = any(name in wp.ACTION_TOOLS for name, _ in calls)
-        checkpoint = (
-            f"At {wp.fmt(case['now'])}, I checked the observation chart, notes and active orders against the local policy."
-            if action
-            else ""
-        )
+        if reason is not None:
+            checkpoint = reason(case) if action or calls[0][0] == "rescore" else ""
+        else:
+            checkpoint = (
+                f"At {wp.fmt(case['now'])}, I checked the observation chart, notes and active orders against the local policy."
+                if action
+                else ""
+            )
         episode.step(calls, checkpoint)
     if not wp.grade(case, episode.env)["strict_ok"]:
         raise ValueError(f"Invalid oracle trace for {case['id']}")
