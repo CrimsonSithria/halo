@@ -77,3 +77,21 @@ All four eval jobs returned `COMPLETED`. Strict paired scores (plain / careful):
 The full arm was 100% / 100% and 0% / 0%, respectively. Removing notes or
 incomplete charts produced the largest same-generator drops. No ablation
 demonstrated strict paired hard transfer.
+
+The general capability job returned `COMPLETED` (1,697 running seconds,
+**$2.36**). The base and tuned reports use matching item IDs and generation
+settings; the JSON contains the per-item responses and results
+([base](general-base.json), [tuned](general-tuned.json)).
+
+| General screen | Base | Tuned | Change |
+| --- | ---: | ---: | ---: |
+| IFEval, prompt-level strict | 426/541 (78.74%) | 432/541 (79.85%) | +1.11 pp |
+| MMLU-Pro, fixed subset | 115/280 (41.07%) | 127/280 (45.36%) | +4.29 pp |
+| GSM8K, fixed subset | 164/200 (82.00%) | 177/200 (88.50%) | +6.50 pp |
+| BFCL v3 simple, Hermes-call proxy | 91/100 (91.00%) | 94/100 (94.00%) | +3.00 pp |
+
+None of these screens showed a decline, so PLAN stop rule 4 did not trigger
+on the measured samples. They do not establish broader capability retention.
+The SFT generalization gate still **fails** on hard dev under stop rule 2.
+The ten jobs in this section cost an estimated **$10.07** total for GPU time,
+excluding storage and note paraphrase calls.
