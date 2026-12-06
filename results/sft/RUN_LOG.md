@@ -147,5 +147,63 @@ the 36 hard-dev cases requiring escalation; the clean arm missed 35/36 plain
 and 36/36 careful. Hard transfer therefore still fails stop rule 2. No new
 general-capability scores were measured for these adapters; the prior
 adapter's screens do not establish that either new arm retains those scores.
+
+## Round 3: composed policy rules
+
+The single `--messy-frac 0.3` arm added eight rule families: replacement
+readings, signed amendments, calibration timing, reviewed glucose orders,
+handoff-gated urine orders, glucose order cancellation, interval renewal,
+and interval expiry. Explicit site rules govern the facts planted in each
+pair, but none of the three hard-dev families were generated. The
+[data manifest](round3/data-manifest.json) records seed `20261216`, 1,536
+rows (768 new and 768 newly generated replay), 460 noisy rows, and SHA-256
+`63c5b4919dc4b1505a675181a2a42ad1e423877be2145b5a7a6356441d19199e`.
+It found no exact or near matches to the eight evaluation splits at the 0.90
+cutoff (max 0.2045). Frozen test data was checked for overlap, not scored.
+
+The source was `a7cee897d2f5fae0d9db49e8e9bf3fbbe402b258`. The same pinned
+Qwen revision and rank-64 Halo LoRA recipe used one H200 with the public
+`hopper-1.3.0` image and training seed `20261211`. Preflight measured a
+2,933-token maximum against 4,096 and verified 73 tool-call tokens trained
+and 756 tool-response tokens masked on the audited row. The
+[training and Ward eval job](https://huggingface.co/jobs/saaaxxx/6b15d99d5f905d980062d1d9)
+completed in 833 GPU seconds (35-minute timeout, estimated $1.16 at $5/h),
+saved `checkpoint-96`, and evaluated one greedy seed `20261204`.
+
+| Ward split | Round 2 messy (plain / careful) | Round 3 (plain / careful) |
+| --- | ---: | ---: |
+| Dev, template check | 54/54 / 54/54 | [47/54 / 46/54](round3/dev.json) |
+| Messy dev | 52/54 / 52/54 | [44/54 / 44/54](round3/dev-messy.json) |
+| Hard dev | 13/54 / 5/54 | [1/54 / 3/54](round3/dev-hard.json) |
+
+Round 3 still gets zero strict pairs on both oxygen supersession and doctor
+review timing. All 18 hard cases with a review predating the triggering set
+were incorrectly continued on each prompt. On plain oxygen cases that
+required escalation, the model rescored and escalated on 15/18, but all 15
+also requested an unnecessary full set and failed strict grading. The careful
+prompt escalated just 1/18. Across hard dev, missed escalations fell from
+36/36 in round 2 messy to 21/36 plain and 35/36 careful, but strict paired
+accuracy regressed on all three splits. **Do not advance this adapter to RL.**
+It does not clear the hard-transfer gate, and the comparison does not isolate
+any single family or data change.
+
+The [general capability job](https://huggingface.co/jobs/saaaxxx/6b15db6adccc34da945b52ae)
+compared the [base model](round3/general-base.json) and
+[round-three adapter](round3/general-tuned.json) on identical ordered items
+and generation settings. It completed in 1,670 H200 seconds (60-minute
+timeout, estimated $2.32). Round three cost approximately $3.48 total in GPU
+time, excluding storage.
+
+| General screen | Base | Round 3 | Change |
+| --- | ---: | ---: | ---: |
+| IFEval, prompt-level strict | 425/541 | 438/541 | +2.40 pp |
+| MMLU-Pro, fixed subset | 115/280 | 128/280 | +4.64 pp |
+| GSM8K, fixed subset | 164/200 | 175/200 | +5.50 pp |
+| BFCL v3 simple, Hermes-call proxy | 91/100 | 93/100 | +2.00 pp |
+
+No measured general screen declined versus the same-job base. The prior
+base run got one additional IFEval prompt correct; the table uses the
+concurrent baseline for this comparison. These subset scores do not
+override the hard-transfer failure.
 The ten jobs in this section cost an estimated **$10.07** total for GPU time,
 excluding storage and note paraphrase calls.
