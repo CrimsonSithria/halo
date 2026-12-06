@@ -35,5 +35,10 @@ All jobs below use one H200 and `public.ecr.aws/whitecircle/halo:hopper-1.3.0`, 
 Messy dev returned `COMPLETED` (403 running seconds, **$0.56**). In the
 [base report](qwen3-4b-base-dev-messy.json), strict paired accuracy was
 1/54 plain and 0/54 careful. The [tuned report](qwen3-4b-tuned-dev-messy.json)
-scored 51/54 (94.4%) on both prompts. The other comparisons need terminal
-status and artifact verification before drawing the full gate verdict.
+scored 51/54 (94.4%) on both prompts.
+
+Fresh generation returned `COMPLETED` (889 running seconds, **$1.23**).
+Strict paired accuracy went from 0/54 to 54/54 on both prompts for all three
+runs ([base](qwen3-4b-base-fresh-20261210.json), [tuned](qwen3-4b-tuned-fresh-20261210.json)).
+This is transfer to new draws from the same generator, not evidence of transfer
+to new policy logic.
