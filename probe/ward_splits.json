@@ -1,0 +1,22 @@
+{
+  "dev": {
+    "seed": 20261205,
+    "cases": 108,
+    "sha256": "913dcf4e2a7a36c5d16bbba73929bcac4a251b81ab160079b41715c5e3b0833b"
+  },
+  "test-fresh": {
+    "seed": 20261206,
+    "cases": 108,
+    "sha256": "8f1682d7b9f5a37a268f9aacc42e80cea0dc526d310b192c81c6bb1b466e4a75"
+  },
+  "test-hospitals": {
+    "seed": 20261207,
+    "cases": 108,
+    "sha256": "6419a1604dead8a169219406e4253ec85ebb95cdcceeca7b834203288b1c8114"
+  },
+  "test-situations": {
+    "seed": 20261208,
+    "cases": 12,
+    "sha256": "fbf912b99ebb3bf416d3d283e9bc503f3e33a7719d4f24bc3e6ee130f2ba9039"
+  }
+}
