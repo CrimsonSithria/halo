@@ -93,5 +93,59 @@ settings; the JSON contains the per-item responses and results
 None of these screens showed a decline, so PLAN stop rule 4 did not trigger
 on the measured samples. They do not establish broader capability retention.
 The SFT generalization gate still **fails** on hard dev under stop rule 2.
+
+## Round 2: policy and timing families, with and without messy notes
+
+The matched arms used data seed `20261215`: 256 rows per new family
+(`interval_activation`, `corrected_pulse_deadline`, `refusal_protocol`) and
+768 newly seeded replay rows from existing training templates. Neither arm
+contains the hard-dev families. The noisy arm changed 230 of 768 twin pairs
+(460 rows). The rows matched in order, with differences only in the selected
+`get_notes` responses. The [clean](round2/clean-manifest.json) and
+[messy](round2/messy-manifest.json) manifests give data hashes and overlap
+audits. Both found zero exact and zero near matches across eight splits at
+the 0.90 Jaccard cutoff; the respective maxima were 0.2068 and 0.2036.
+Frozen test splits were checked for overlap, not scored or changed.
+
+The source was based on `70cf9f1a4b6e0cb990d3b298299fd656967f9316` plus the
+round-two generator and the unchanged note renderer from PR #5
+(`79cadb54122728502c0457e38df310af616ae7c1`). The uploaded source fingerprint
+(SHA-256 of sorted, relative-path `sha256sum` records) was
+`e46b3c2c7de4839053440b24a61eb42321fd39c424e72636eb1f27d9b0ca6734`.
+The current generator also handles loading `test-messy` when PR #5 provides
+it directly, without applying note noise a second time.
+Both jobs used the same plain rank-64 Halo LoRA recipe, training seed
+`20261211`, Qwen revision `cdbee75f17c01a7cc42f958dc650907174af0554`,
+`public.ecr.aws/whitecircle/halo:hopper-1.3.0`, and one H200 with a 35-minute
+timeout. Both completed 96 steps and saved `checkpoint-96`.
+
+| Arm | HF job | GPU time | Est. cost at $5/h |
+| --- | --- | ---: | ---: |
+| Clean | [6b15d4f0dccc34da945b393b](https://huggingface.co/jobs/saaaxxx/6b15d4f0dccc34da945b393b) | 936 s | $1.30 |
+| Messy | [6b15d4f05f905d980062c2ba](https://huggingface.co/jobs/saaaxxx/6b15d4f05f905d980062c2ba) | 895 s | $1.24 |
+
+Estimated GPU total: $2.54, excluding storage. Preflight found longest
+rendered rows of 2,832 (clean) and 2,817 (messy) tokens against the 4,096-token
+limit. Halo trained 101 tool-call tokens and masked 775/761 tool-response
+tokens in the audited clean/messy row.
+
+Strict paired accuracy, plain / careful, with one greedy model seed
+(`20261204`) and identical settings and ordered case IDs in both arms:
+
+| Split | Prior full | Clean | Messy |
+| --- | ---: | ---: | ---: |
+| Dev (template check) | 54/54 / 54/54 | [52/54 / 52/54](round2/clean-dev.json) | [54/54 / 54/54](round2/messy-dev.json) |
+| Messy dev | 51/54 / 51/54 | [49/54 / 49/54](round2/clean-dev-messy.json) | [52/54 / 52/54](round2/messy-dev-messy.json) |
+| Hard dev | 0/54 / 0/54 | [0/54 / 0/54](round2/clean-dev-hard.json) | [13/54 / 5/54](round2/messy-dev-hard.json) |
+
+**Do not advance either adapter to RL.** Messy training improved messy dev
+by 3 pairs on each prompt relative to the matched clean arm without a drop on
+template dev. All hard-dev gains came from permitted partial sets (13/18 plain,
+5/18 careful). Oxygen supersession and pre/post-set doctor reviews remained
+0/18 on each prompt. Worse, the noisy arm continued monitoring on every one of
+the 36 hard-dev cases requiring escalation; the clean arm missed 35/36 plain
+and 36/36 careful. Hard transfer therefore still fails stop rule 2. No new
+general-capability scores were measured for these adapters; the prior
+adapter's screens do not establish that either new arm retains those scores.
 The ten jobs in this section cost an estimated **$10.07** total for GPU time,
 excluding storage and note paraphrase calls.
