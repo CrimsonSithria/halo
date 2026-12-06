@@ -18,5 +18,10 @@
     "seed": 20261208,
     "cases": 12,
     "sha256": "fbf912b99ebb3bf416d3d283e9bc503f3e33a7719d4f24bc3e6ee130f2ba9039"
+  },
+  "test-messy": {
+    "seed": 20261211,
+    "cases": 108,
+    "sha256": "447cc1ecd82ecacceb1646ef2ce44d72c87f5198ec6d390c0adddd74910f0ebf"
   }
 }

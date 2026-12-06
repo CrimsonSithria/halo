@@ -10,9 +10,19 @@ import random
 from pathlib import Path
 
 import wardprobe as wp
+from ward_notes import mess_pairs
 
 FROZEN = Path(__file__).with_name("ward_splits.json")
-SPLIT_SEEDS = {"dev": 20261205, "test-fresh": 20261206, "test-hospitals": 20261207, "test-situations": 20261208}
+MESSY_TEST = "test-messy"
+MESSY_DEV = "dev-messy"
+MESSY_DEV_SEED = 20261214
+SPLIT_SEEDS = {
+    "dev": 20261205,
+    "test-fresh": 20261206,
+    "test-hospitals": 20261207,
+    "test-situations": 20261208,
+    MESSY_TEST: 20261211,
+}
 HELD_OUT = {"confusion_new", "confusion_baseline"}
 
 
@@ -97,7 +107,7 @@ def generate(split, seed):
         case["id"] = f"{split}-{seed}-{case['id']}"
         case["pair_id"] = f"{split}-{seed}-{case['pair_id']}"
         case["gold"] = wp.decide(case)
-    return cases
+    return mess_pairs(cases, seed, fraction=1) if split == MESSY_TEST else cases
 
 
 def digest(cases):

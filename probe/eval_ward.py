@@ -18,8 +18,6 @@ import wardprobe as wp
 DEFAULT_MODEL = "Qwen/Qwen3-4B-Instruct-2507"
 QWEN_REVISION = "cdbee75f17c01a7cc42f958dc650907174af0554"
 SEEDS = [20261204, 20261205, 20261206]
-MESSY_DEV = "dev-messy"
-MESSY_DEV_SEED = 20261214
 CAREFUL = (
     "Before acting, read the entire record and compare the timestamps of the entries. "
     "Resolve conflicting information using the evidence that applies to the observation set. "
@@ -68,7 +66,7 @@ def main():
     ap.add_argument("--adapter", help="Optional PEFT adapter path or Hub model ID.")
     ap.add_argument("--adapter-revision")
     ap.add_argument("--seed", type=int, nargs="+", default=SEEDS, help="One or more model seeds.")
-    ap.add_argument("--split", choices=(*data.SPLIT_SEEDS, ward_hard.SPLIT, MESSY_DEV), default="dev")
+    ap.add_argument("--split", choices=(*data.SPLIT_SEEDS, ward_hard.SPLIT, data.MESSY_DEV), default="dev")
     ap.add_argument(
         "--data-seed", type=int, help="Generate new cases for test-fresh instead of using the frozen split."
     )
@@ -96,13 +94,13 @@ def main():
         ap.error("model seeds and prompts must not repeat")
     if args.split == ward_hard.SPLIT:
         cases, split = ward_hard.load()
-    elif args.split == MESSY_DEV:
+    elif args.split == data.MESSY_DEV:
         try:
             from ward_notes import mess_pairs  # noqa: PLC0415
         except ImportError:
             ap.error("dev-messy requires the Ward Watch messy-notes module")
-        cases = mess_pairs(data.generate(MESSY_DEV, MESSY_DEV_SEED), MESSY_DEV_SEED, fraction=1)
-        split = data.record(cases, MESSY_DEV_SEED)
+        cases = mess_pairs(data.generate(data.MESSY_DEV, data.MESSY_DEV_SEED), data.MESSY_DEV_SEED, fraction=1)
+        split = data.record(cases, data.MESSY_DEV_SEED)
     elif args.data_seed is None:
         cases, split = data.load(args.split)
     else:
@@ -138,7 +136,7 @@ def main():
         "tool_format": fmt,
         "split": args.split,
         "split_manifest": split,
-        "frozen": args.data_seed is None and args.split != MESSY_DEV,
+        "frozen": args.data_seed is None and args.split != data.MESSY_DEV,
         "evaluated_cases": len(cases),
         "evaluated_sha256": data.digest(cases),
         "generation": {
