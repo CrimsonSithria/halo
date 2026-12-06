@@ -1,0 +1,8 @@
+# Ward Watch SFT run log
+
+## 2026-12-06 UTC — ten-step smoke
+
+- [HF job `6b15c7f1dccc34da945af7ef`](https://huggingface.co/jobs/saaaxxx/6b15c7f1dccc34da945af7ef), source `ffe39c355a2359848995c94f0434f00bc803bb87`, one H200, `public.ecr.aws/whitecircle/halo:hopper-1.3.0`, timeout 25 minutes. The dry run returned `(dry run) Job not submitted.`; the real job returned `COMPLETED`. Estimated GPU cost **$0.15** (106 running seconds at $5/hour; excludes storage); timeout cap **$2.09** at this rate.
+- Qwen revision `cdbee75f17c01a7cc42f958dc650907174af0554`, trainer seed `20261211`, data seed `20261209`, 1,536 full-arm rows, data SHA-256 `735ce9ad7cd74b5bd9f3f6ac9d87aaed83e2306f6a634c1942d35768c41ab132`. The [data manifest](data-manifest.json) records all five arms and their overlap audits. No exact or near duplicates met the episode-level threshold. Reusable note templates are separately counted. Frozen tests were checked for data overlap only, not scored.
+- CPU tokenizer preflight lengths (min / median / p95 / max): full 2506 / 2580 / 2754 / 2823; single-policy 2505 / 2585 / 2766 / 2825; no-twins 2506 / 2577 / 2756 / 2835; complete-charts 2513 / 2582 / 2748 / 2829; no-notes 2142 / 2169 / 2218 / 2232. No rows exceeded 4096. The image also reported 1,536 training examples for the full arm.
+- The pinned image's packed collator trained 72 tool-call tokens and masked 793 tool-response tokens on row `train-20261209-19-band_low_vs_medium-3a`. The 10 optimizer steps finished with mean training loss 0.3581. The private bucket contains `ward-sft/smoke-ffe39c355a2359848995c94f0434f00bc803bb87/adapter/checkpoint-10/` with the LoRA config, safetensors and trainer state. This was a training and checkpoint check, not a tuned accuracy measurement.

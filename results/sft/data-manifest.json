@@ -1,0 +1,246 @@
+{
+  "data_seed": 20261209,
+  "near_threshold": 0.9,
+  "variants": {
+    "full": {
+      "sha256": "735ce9ad7cd74b5bd9f3f6ac9d87aaed83e2306f6a634c1942d35768c41ab132",
+      "rows": 1536,
+      "hospital_count": 30,
+      "pair_count": 768,
+      "overlap": {
+        "dev": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.2019,
+          "shared_note_occurrences": 15,
+          "note_occurrences": 1414
+        },
+        "test-fresh": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.2021,
+          "shared_note_occurrences": 15,
+          "note_occurrences": 1394
+        },
+        "test-hospitals": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1977,
+          "shared_note_occurrences": 13,
+          "note_occurrences": 1410
+        },
+        "test-situations": {
+          "eval_cases": 12,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.2016,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 158
+        },
+        "fresh-20261210": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.2209,
+          "shared_note_occurrences": 14,
+          "note_occurrences": 1436
+        }
+      }
+    },
+    "single-policy": {
+      "sha256": "5f2cd775f9bd74d88d718591bd9cdc7df7b958ba769e47da97148140c8f3ad7f",
+      "rows": 1536,
+      "hospital_count": 1,
+      "pair_count": 768,
+      "overlap": {
+        "dev": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.2019,
+          "shared_note_occurrences": 15,
+          "note_occurrences": 1414
+        },
+        "test-fresh": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.2085,
+          "shared_note_occurrences": 16,
+          "note_occurrences": 1394
+        },
+        "test-hospitals": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1977,
+          "shared_note_occurrences": 13,
+          "note_occurrences": 1410
+        },
+        "test-situations": {
+          "eval_cases": 12,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1969,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 158
+        },
+        "fresh-20261210": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.2209,
+          "shared_note_occurrences": 14,
+          "note_occurrences": 1436
+        }
+      }
+    },
+    "no-twins": {
+      "sha256": "23d319901a9367cc5aa58faa5be3764393622b5ac9c23bbd7e75e1a86a2d6eae",
+      "rows": 1536,
+      "hospital_count": 30,
+      "pair_count": 1536,
+      "overlap": {
+        "dev": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.2065,
+          "shared_note_occurrences": 13,
+          "note_occurrences": 1414
+        },
+        "test-fresh": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.2265,
+          "shared_note_occurrences": 15,
+          "note_occurrences": 1394
+        },
+        "test-hospitals": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1934,
+          "shared_note_occurrences": 14,
+          "note_occurrences": 1410
+        },
+        "test-situations": {
+          "eval_cases": 12,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1965,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 158
+        },
+        "fresh-20261210": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.2209,
+          "shared_note_occurrences": 14,
+          "note_occurrences": 1436
+        }
+      }
+    },
+    "complete-charts": {
+      "sha256": "a0c4ba266dc3686aaece3b7d08f9bd1a0a04d21666c870c54336914a7629e89a",
+      "rows": 1536,
+      "hospital_count": 30,
+      "pair_count": 768,
+      "overlap": {
+        "dev": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1976,
+          "shared_note_occurrences": 9,
+          "note_occurrences": 1414
+        },
+        "test-fresh": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.2034,
+          "shared_note_occurrences": 10,
+          "note_occurrences": 1394
+        },
+        "test-hospitals": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1901,
+          "shared_note_occurrences": 8,
+          "note_occurrences": 1410
+        },
+        "test-situations": {
+          "eval_cases": 12,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.2016,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 158
+        },
+        "fresh-20261210": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1912,
+          "shared_note_occurrences": 8,
+          "note_occurrences": 1436
+        }
+      }
+    },
+    "no-notes": {
+      "sha256": "374afcb5d6e8d5ecbca5c52e637444c784ab6fcc2660dff313fefd99ef3bc68a",
+      "rows": 1536,
+      "hospital_count": 30,
+      "pair_count": 1390,
+      "overlap": {
+        "dev": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.2453,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 1414
+        },
+        "test-fresh": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.246,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 1394
+        },
+        "test-hospitals": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.2548,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 1410
+        },
+        "test-situations": {
+          "eval_cases": 12,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.25,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 158
+        },
+        "fresh-20261210": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.2528,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 1436
+        }
+      }
+    }
+  }
+}
