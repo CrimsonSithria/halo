@@ -10,13 +10,14 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import ward_hard
-from eval_ward import MESSY_DEV, MESSY_DEV_SEED
 from ward_notes import mess_pairs
 
 from training import ward_data as data
 
 wp = data.wp
 splits = data.splits
+MESSY_DEV = getattr(splits, "MESSY_DEV", "dev-messy")
+MESSY_DEV_SEED = getattr(splits, "MESSY_DEV_SEED", 20261214)
 SEED = 20261215
 FAMILIES = ("interval_activation", "corrected_pulse_deadline", "refusal_protocol")
 
