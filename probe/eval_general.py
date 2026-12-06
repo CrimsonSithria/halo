@@ -1,4 +1,6 @@
+# ruff: noqa: T201
 """Fixed base-versus-adapter capability checks for the Ward Watch SFT gate."""
+
 from __future__ import annotations
 
 import argparse
@@ -33,8 +35,10 @@ def bfcl_score(text, gold):
         return False
     name, args = calls[0]
     expected = gold.get(name)
-    return expected is not None and not args.keys() - expected.keys() and all(
-        args.get(k, "") in options for k, options in expected.items()
+    return (
+        expected is not None
+        and not args.keys() - expected.keys()
+        and all(args.get(k, "") in options for k, options in expected.items())
     )
 
 
@@ -62,18 +66,21 @@ def cases():
     yield "gsm8k", [{**gsm[i], "id": i} for i in rng.sample(range(len(gsm)), 200)]
     repo = "gorilla-llm/Berkeley-Function-Calling-Leaderboard"
     bfcl = read_jsonl(repo, BFCL, "BFCL_v3_simple.json")
-    answers = {row["id"]: row["ground_truth"] for row in
-               read_jsonl(repo, BFCL, "possible_answer/BFCL_v3_simple.json")}
+    answers = {row["id"]: row["ground_truth"] for row in read_jsonl(repo, BFCL, "possible_answer/BFCL_v3_simple.json")}
     yield "bfcl-v3-simple", [{**row, "gold": answers[row["id"]][0]} for row in rng.sample(bfcl, 100)]
 
 
 def messages(name, row):
     if name == "bfcl-v3-simple":
-        tools = [{"type": "function", "function": {**fn, "parameters": {**fn["parameters"], "type": "object"}}}
-                 for fn in row["function"]]
+        tools = [
+            {"type": "function", "function": {**fn, "parameters": {**fn["parameters"], "type": "object"}}}
+            for fn in row["function"]
+        ]
         return row["question"][0], tools
     if name == "mmlu-pro":
-        options = "\n".join(f"{letter}. {option}" for letter, option in zip(ascii_uppercase, row["options"]))
+        options = "\n".join(
+            f"{letter}. {option}" for letter, option in zip(ascii_uppercase, row["options"], strict=False)
+        )
         prompt = f"{row['question']}\n\n{options}\n\nReply with just the option letter."
     elif name == "gsm8k":
         prompt = row["question"] + "\nShow your work and give the final numeric answer after ####."
@@ -108,15 +115,29 @@ def main():
         nltk.download(name, quiet=True, raise_on_error=True)
     set_seed(SEED)
     model = HFModel(DEFAULT_MODEL, 32, "hermes", revision=QWEN_REVISION, adapter=args.adapter)
-    report = {"seed": SEED, "model": DEFAULT_MODEL, "revision": QWEN_REVISION, "adapter": args.adapter,
-              "batch_size": 32, "do_sample": False, "max_new_tokens": LIMITS, "scorer": SCORER,
-              "dataset_revisions": {"ifeval": IFEVAL, "mmlu-pro": MMLU, "gsm8k": GSM, "bfcl-v3-simple": BFCL},
-              "checks": {}}
+    report = {
+        "seed": SEED,
+        "model": DEFAULT_MODEL,
+        "revision": QWEN_REVISION,
+        "adapter": args.adapter,
+        "batch_size": 32,
+        "do_sample": False,
+        "max_new_tokens": LIMITS,
+        "scorer": SCORER,
+        "dataset_revisions": {"ifeval": IFEVAL, "mmlu-pro": MMLU, "gsm8k": GSM, "bfcl-v3-simple": BFCL},
+        "checks": {},
+    }
     for label, rows in cases():
         prompts = [model.render(*messages(label, row)) for row in rows]
         responses = model.generate(prompts, LIMITS[label])
-        results = [{"id": row.get("id", row.get("question_id", row.get("key"))), "response": response,
-                    **score(label, row, response)} for row, response in zip(rows, responses, strict=True)]
+        results = [
+            {
+                "id": row.get("id", row.get("question_id", row.get("key"))),
+                "response": response,
+                **score(label, row, response),
+            }
+            for row, response in zip(rows, responses, strict=True)
+        ]
         correct = sum(row["correct"] for row in results)
         summary = {"correct": correct, "count": len(rows), "accuracy": correct / len(rows)}
         if label == "ifeval":

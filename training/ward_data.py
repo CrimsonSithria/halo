@@ -1,4 +1,6 @@
+# ruff: noqa: T201
 """Generate auditable SFT examples and the four controlled Ward Watch ablations."""
+
 from __future__ import annotations
 
 import argparse
@@ -35,18 +37,16 @@ FILLER = (
     ("moved|book|bedside table", "The book was moved to the bedside table by the patient."),
     ("bag of clothes|relative", "A bag of clothes was left by a relative."),
 )
-NEUTRAL_FILLER = {original[1]: text for original, (_, text) in zip(wp.FILLER_NOTES, FILLER)}
+NEUTRAL_FILLER = {original[1]: text for original, (_, text) in zip(wp.FILLER_NOTES, FILLER, strict=False)}
 
 
 def replace_fillers(case):
     for anchors, text in FILLER:
         if not all(part in text.lower() for part in anchors.split("|")):
             raise ValueError(f"Missing protected filler fact: {anchors}")
-    before = [(n["time"], n["author"], n["text"]) for n in case["notes"]
-              if n["text"] not in NEUTRAL_FILLER]
+    before = [(n["time"], n["author"], n["text"]) for n in case["notes"] if n["text"] not in NEUTRAL_FILLER]
     case["notes"] = [{**n, "text": NEUTRAL_FILLER.get(n["text"], n["text"])} for n in case["notes"]]
-    after = [(n["time"], n["author"], n["text"]) for n in case["notes"]
-             if n["text"] not in NEUTRAL_FILLER.values()]
+    after = [(n["time"], n["author"], n["text"]) for n in case["notes"] if n["text"] not in NEUTRAL_FILLER.values()]
     if before != after:
         raise ValueError("A clinical evidence note or timestamp changed")
 
@@ -62,7 +62,7 @@ def train_cases(seed):
                 pair_id = f"train-{seed}-{hospital}-{ptype}-{index}"
                 for case in wp.build_pair(rng, ptype, index, n_notes=rng.randint(12, 14)):
                     replace_fillers(case)
-                    case.update(id=f'{pair_id}{case["member"]}', pair_id=pair_id, policy=policy)
+                    case.update(id=f"{pair_id}{case['member']}", pair_id=pair_id, policy=policy)
                     yield case
     for index in range(120):
         a = wp.build_pair(rng, "overdue_flag", index, n_notes=rng.randint(12, 14))[0]
@@ -72,8 +72,14 @@ def train_cases(seed):
         b = copy.deepcopy(a)
         pair_id = f"train-{seed}-policy-{index}"
         for case, member, policy in ((a, "a", splits.hospital(0)), (b, "b", splits.hospital(8))):
-            case.update(id=f"{pair_id}{member}", pair_id=pair_id, member=member,
-                        type="policy_overdue", group="policy_flip", policy=policy)
+            case.update(
+                id=f"{pair_id}{member}",
+                pair_id=pair_id,
+                member=member,
+                type="policy_overdue",
+                group="policy_flip",
+                policy=policy,
+            )
             yield case
 
 
@@ -108,9 +114,12 @@ def choose(candidates, variant, seed):
             continue
         if variant == "no-notes":
             case["notes"] = []
-            case["facts"] = {k: v for k, v in case["facts"].items() if k == "ordered_extra_missing"
-                             or (k == "interval_override_hours"
-                                 and any(o["text"] == wp.INTERVAL_ORDER for o in case["orders"]))}
+            case["facts"] = {
+                k: v
+                for k, v in case["facts"].items()
+                if k == "ordered_extra_missing"
+                or (k == "interval_override_hours" and any(o["text"] == wp.INTERVAL_ORDER for o in case["orders"]))
+            }
         case["policy_text"] = splits.policy_text(case["policy"])
         case["gold"] = wp.decide(case)
         yield case
@@ -120,10 +129,14 @@ def trajectory(case):
     episode = runner.Episode(case, wp.BASE_PROMPT + "\n\n" + case["policy_text"], False)
     while calls := wp.oracle_next(episode.env):
         action = any(name in wp.ACTION_TOOLS for name, _ in calls)
-        checkpoint = f'At {wp.fmt(case["now"])}, I checked the observation chart, notes and active orders against the local policy.' if action else ""
+        checkpoint = (
+            f"At {wp.fmt(case['now'])}, I checked the observation chart, notes and active orders against the local policy."
+            if action
+            else ""
+        )
         episode.step(calls, checkpoint)
     if not wp.grade(case, episode.env)["strict_ok"]:
-        raise ValueError(f'Invalid oracle trace for {case["id"]}')
+        raise ValueError(f"Invalid oracle trace for {case['id']}")
     messages = episode.messages + [{"role": "assistant", "content": "DONE"}]
     for message in messages:
         for call in message.get("tool_calls", []):
@@ -136,7 +149,7 @@ def shingles(view):
     words = []
     for field in view:
         tokens = re.findall(r"[\w.]+", json.dumps(field, sort_keys=True).lower())
-        words.extend(zip(tokens, tokens[1:], tokens[2:]))
+        words.extend(zip(tokens, tokens[1:], tokens[2:], strict=False))
     return set(words)
 
 
@@ -161,9 +174,14 @@ def overlap(train, other, threshold=0.9):
         max_similarity = max(max_similarity, score)
         shared_notes += sum(n["text"] in note_keys for n in case["notes"])
         note_count += len(case["notes"])
-    return {"eval_cases": len(other), "exact_cases": exact, "near_cases": near,
-            "max_similarity": round(max_similarity, 4), "shared_note_occurrences": shared_notes,
-            "note_occurrences": note_count}
+    return {
+        "eval_cases": len(other),
+        "exact_cases": exact,
+        "near_cases": near,
+        "max_similarity": round(max_similarity, 4),
+        "shared_note_occurrences": shared_notes,
+        "note_occurrences": note_count,
+    }
 
 
 def main():
@@ -185,9 +203,9 @@ def main():
             pairs = defaultdict(list)
             for case in candidates:
                 pairs[case["pair_id"]].append(case)
-            cases = [c for pair in pairs.values() if len(pair) == 2 for c in pair][:args.rows]
+            cases = [c for pair in pairs.values() if len(pair) == 2 for c in pair][: args.rows]
         else:
-            cases = candidates[:args.rows]
+            cases = candidates[: args.rows]
         if len(cases) != args.rows:
             raise ValueError(f"{name} has only {len(cases)} eligible examples")
         path = args.out / f"{name}.jsonl"
@@ -197,10 +215,13 @@ def main():
         audits = {s: overlap(cases, rows) for s, rows in frozen.items()}
         if any(a["exact_cases"] or a["near_cases"] for a in audits.values()):
             raise ValueError(f"{name} overlaps frozen eval: {audits}")
-        report["variants"][name] = {"sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                                    "rows": len(cases), "hospital_count": len({c["policy"]["id"] for c in cases}),
-                                    "pair_count": len({c["pair_id"] for c in cases}),
-                                    "overlap": audits}
+        report["variants"][name] = {
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "rows": len(cases),
+            "hospital_count": len({c["policy"]["id"] for c in cases}),
+            "pair_count": len({c["pair_id"] for c in cases}),
+            "overlap": audits,
+        }
         print(name, json.dumps(report["variants"][name]), flush=True)
     (args.out / "manifest.json").write_text(json.dumps(report, indent=2) + "\n")
 

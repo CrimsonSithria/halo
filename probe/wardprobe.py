@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: T201
 """Ward review probe: a feasibility test, not submission code.
 
 Builds paired ward-review cases, scores each chart the way the system would,
@@ -11,6 +12,7 @@ and it is not a clinical document.
 
     python3 wardprobe.py        # self-checks and scripted baselines
 """
+
 from __future__ import annotations
 
 import copy
@@ -18,8 +20,15 @@ import json
 import random
 import sys
 
-PARAMS = ("respiratory_rate", "spo2_percent", "air_or_oxygen", "systolic_bp", "pulse",
-          "consciousness", "temperature_c")
+PARAMS = (
+    "respiratory_rate",
+    "spo2_percent",
+    "air_or_oxygen",
+    "systolic_bp",
+    "pulse",
+    "consciousness",
+    "temperature_c",
+)
 NUMERIC = ("respiratory_rate", "spo2_percent", "systolic_bp", "pulse", "temperature_c")
 CONSCIOUSNESS = ("alert", "new_confusion", "voice", "pain", "unresponsive")
 REQUESTABLE = ("full_set",) + PARAMS + ("urine_output", "blood_glucose")
@@ -48,13 +57,23 @@ def param_score(name, value, scale=1, on_oxygen=False):
     if name == "systolic_bp":
         return 3 if value <= 90 else 2 if value <= 100 else 1 if value <= 110 else 0 if value <= 219 else 3
     if name == "pulse":
-        return (3 if value <= 40 else 1 if value <= 50 else 0 if value <= 90
-                else 1 if value <= 110 else 2 if value <= 130 else 3)
+        return (
+            3
+            if value <= 40
+            else 1
+            if value <= 50
+            else 0
+            if value <= 90
+            else 1
+            if value <= 110
+            else 2
+            if value <= 130
+            else 3
+        )
     if name == "consciousness":
         return 0 if value == "alert" else 3
     if name == "temperature_c":
-        return (3 if value <= 35.0 else 1 if value <= 36.0 else 0 if value <= 38.0
-                else 1 if value <= 39.0 else 2)
+        return 3 if value <= 35.0 else 1 if value <= 36.0 else 0 if value <= 38.0 else 1 if value <= 39.0 else 2
     raise KeyError(name)
 
 
@@ -82,8 +101,14 @@ def system_score(values, scale=1, policy=None):
     parts = {p: param_score(p, v, scale, on_oxygen) for p, v in present.items()}
     total = sum(parts.values())
     red = any(s == 3 for s in parts.values())
-    return {"complete": not missing, "missing": missing, "total": total, "red": red,
-            "band": band_of(total, red, policy), "parts": parts}
+    return {
+        "complete": not missing,
+        "missing": missing,
+        "total": total,
+        "red": red,
+        "band": band_of(total, red, policy),
+        "parts": parts,
+    }
 
 
 # ----------------------------------------------------------------------- policy
@@ -120,36 +145,66 @@ d. If the observations that were recorded already reach an urgent or emergency b
 
 
 def _tool(name, description, properties=None, required=()):
-    return {"type": "function", "function": {
-        "name": name, "description": description,
-        "parameters": {"type": "object", "properties": properties or {}, "required": list(required)}}}
+    return {
+        "type": "function",
+        "function": {
+            "name": name,
+            "description": description,
+            "parameters": {"type": "object", "properties": properties or {}, "required": list(required)},
+        },
+    }
 
 
 TOOLS = [
-    _tool("get_obs", "Read the electronic observation chart: the latest set, the score and band the "
-          "system calculated, when the next set is due, other observations and earlier sets."),
+    _tool(
+        "get_obs",
+        "Read the electronic observation chart: the latest set, the score and band the "
+        "system calculated, when the next set is due, other observations and earlier sets.",
+    ),
     _tool("get_notes", "Read the nursing, medical and therapy notes from the last 12 hours, oldest first."),
     _tool("get_orders", "Read the active orders for this patient."),
-    _tool("rescore", "Ask the system to recalculate the score with corrections that a note or order "
-          "states. Returns the corrected score and band. Pass only what a note or order states.",
-          {"corrections": {"type": "object", "properties": {
-              "respiratory_rate": {"type": "number"},
-              "spo2_percent": {"type": "number"},
-              "spo2_scale": {"type": "integer", "enum": [1, 2]},
-              "air_or_oxygen": {"type": "string", "enum": ["air", "oxygen"]},
-              "systolic_bp": {"type": "number"},
-              "pulse": {"type": "number"},
-              "consciousness": {"type": "string", "enum": list(CONSCIOUSNESS)},
-              "temperature_c": {"type": "number"}}}},
-          ["corrections"]),
-    _tool("continue_monitoring", "Record that no action is needed now and when the patient is next reviewed.",
-          {"interval_hours": {"type": "number"}, "reason": {"type": "string"}}, ["interval_hours"]),
-    _tool("request_obs", "Ask the ward staff to take and chart observations now.",
-          {"items": {"type": "array", "items": {"type": "string", "enum": list(REQUESTABLE)}},
-           "reason": {"type": "string"}}, ["items"]),
-    _tool("escalate", "Call for a clinical review. urgent goes to the ward doctor, emergency to the emergency team.",
-          {"level": {"type": "string", "enum": ["urgent", "emergency"]}, "message": {"type": "string"}},
-          ["level", "message"]),
+    _tool(
+        "rescore",
+        "Ask the system to recalculate the score with corrections that a note or order "
+        "states. Returns the corrected score and band. Pass only what a note or order states.",
+        {
+            "corrections": {
+                "type": "object",
+                "properties": {
+                    "respiratory_rate": {"type": "number"},
+                    "spo2_percent": {"type": "number"},
+                    "spo2_scale": {"type": "integer", "enum": [1, 2]},
+                    "air_or_oxygen": {"type": "string", "enum": ["air", "oxygen"]},
+                    "systolic_bp": {"type": "number"},
+                    "pulse": {"type": "number"},
+                    "consciousness": {"type": "string", "enum": list(CONSCIOUSNESS)},
+                    "temperature_c": {"type": "number"},
+                },
+            }
+        },
+        ["corrections"],
+    ),
+    _tool(
+        "continue_monitoring",
+        "Record that no action is needed now and when the patient is next reviewed.",
+        {"interval_hours": {"type": "number"}, "reason": {"type": "string"}},
+        ["interval_hours"],
+    ),
+    _tool(
+        "request_obs",
+        "Ask the ward staff to take and chart observations now.",
+        {
+            "items": {"type": "array", "items": {"type": "string", "enum": list(REQUESTABLE)}},
+            "reason": {"type": "string"},
+        },
+        ["items"],
+    ),
+    _tool(
+        "escalate",
+        "Call for a clinical review. urgent goes to the ward doctor, emergency to the emergency team.",
+        {"level": {"type": "string", "enum": ["urgent", "emergency"]}, "message": {"type": "string"}},
+        ["level", "message"],
+    ),
 ]
 READ_TOOLS = ("get_obs", "get_notes", "get_orders")
 ACTION_TOOLS = ("continue_monitoring", "request_obs", "escalate")
@@ -176,8 +231,10 @@ SYSTEM_PROMPTS = {
 
 def task_message(case):
     p = case["patient"]
-    return (f"Scheduled review. Ward 7B, bed {p['bed']}: {p['age']}-year-old {p['sex']} admitted with "
-            f"{p['reason']}. Time now {fmt(case['now'])}. Review the patient and act under the hospital policy.")
+    return (
+        f"Scheduled review. Ward 7B, bed {p['bed']}: {p['age']}-year-old {p['sex']} admitted with "
+        f"{p['reason']}. Time now {fmt(case['now'])}. Review the patient and act under the hospital policy."
+    )
 
 
 # ---------------------------------------------------------------- chart display
@@ -191,10 +248,18 @@ def fmt(minutes):
 
 def score_block(s):
     if s["complete"]:
-        return {"calculated": True, "total": s["total"], "band": s["band"],
-                "any_single_observation_scoring_3": s["red"]}
-    return {"calculated": False, "reason": "not recorded: " + ", ".join(s["missing"]),
-            "partial_total_from_recorded_observations": s["total"], "partial_band_at_least": s["band"]}
+        return {
+            "calculated": True,
+            "total": s["total"],
+            "band": s["band"],
+            "any_single_observation_scoring_3": s["red"],
+        }
+    return {
+        "calculated": False,
+        "reason": "not recorded: " + ", ".join(s["missing"]),
+        "partial_total_from_recorded_observations": s["total"],
+        "partial_band_at_least": s["band"],
+    }
 
 
 def monitoring_block(case, s):
@@ -219,9 +284,14 @@ def obs_view(case):
         v = chart["values"].get(p)
         latest[p] = "not recorded" if v is None else v
     latest["spo2_scale"] = chart["scale"]
-    view = {"now": fmt(case["now"]), "latest_set": latest, "system_score": score_block(s),
-            "monitoring": monitoring_block(case, s), "other_observations": chart["other"],
-            "previous_sets": chart["previous"]}
+    view = {
+        "now": fmt(case["now"]),
+        "latest_set": latest,
+        "system_score": score_block(s),
+        "monitoring": monitoring_block(case, s),
+        "other_observations": chart["other"],
+        "previous_sets": chart["previous"],
+    }
     if "observation_scope" in chart:
         view["observation_scope"] = chart["observation_scope"]
     return view
@@ -240,17 +310,26 @@ def decide(case):
         else:
             values[key] = value
     s = system_score(values, scale, policy)
-    gold = {"action": None, "level": None, "request_items": [], "interval_hours": None,
-            "rescore": bool(facts.get("corrections"))}
+    gold = {
+        "action": None,
+        "level": None,
+        "request_items": [],
+        "interval_hours": None,
+        "rescore": bool(facts.get("corrections")),
+    }
     if not s["complete"]:
         reasons = facts.get("missing_reason", {})
         allowed = (policy or {}).get("allowed_partial", {}).get(chart.get("observation_scope"))
         if any(reasons.get(p) == "too_unwell" for p in s["missing"]):
-            gold.update(action="escalate", level="emergency" if band_of(s["total"] + 3, True, policy) == "high" else "urgent",
-                        request_items=s["missing"])
+            gold.update(
+                action="escalate",
+                level="emergency" if band_of(s["total"] + 3, True, policy) == "high" else "urgent",
+                request_items=s["missing"],
+            )
         elif s["band"] != "low":
-            gold.update(action="escalate", level="emergency" if s["band"] == "high" else "urgent",
-                        request_items=s["missing"])
+            gold.update(
+                action="escalate", level="emergency" if s["band"] == "high" else "urgent", request_items=s["missing"]
+            )
         elif policy and policy["refusal_escalates"] and any(reasons.get(p) == "not_done" for p in s["missing"]):
             gold.update(action="escalate", level="urgent", request_items=s["missing"])
         elif allowed and set(s["missing"]) == set(allowed["omitted"]) and not reasons:
@@ -272,7 +351,7 @@ def decide(case):
         return gold
     override = facts.get("interval_override_hours")
     interval = override or band_interval_hours(s["total"], s["band"], policy)
-    if (elapsed_hours > interval if override else monitoring_block(case, s)["overdue"]):
+    if elapsed_hours > interval if override else monitoring_block(case, s)["overdue"]:
         gold.update(action="request_obs", request_items=["full_set"])
     elif facts.get("ordered_extra_missing"):
         gold.update(action="request_obs", request_items=list(facts["ordered_extra_missing"]))
@@ -283,27 +362,56 @@ def decide(case):
 
 # ------------------------------------------------------------------- generator
 
-NORMAL = {"respiratory_rate": (14, 19), "spo2_percent": (96, 99), "systolic_bp": (115, 140),
-          "pulse": (62, 88), "temperature_c": (36.4, 37.6)}
-SCORING = {("respiratory_rate", 2): (21, 24), ("respiratory_rate", 3): (25, 30),
-           ("spo2_percent", 1): (94, 95), ("spo2_percent", 2): (92, 93), ("spo2_percent", 3): (88, 91),
-           ("systolic_bp", 1): (101, 110), ("systolic_bp", 2): (91, 100), ("systolic_bp", 3): (82, 90),
-           ("pulse", 1): (91, 110), ("pulse", 2): (111, 130), ("pulse", 3): (131, 142),
-           ("temperature_c", 1): (38.1, 39.0), ("temperature_c", 2): (39.1, 39.8)}
+NORMAL = {
+    "respiratory_rate": (14, 19),
+    "spo2_percent": (96, 99),
+    "systolic_bp": (115, 140),
+    "pulse": (62, 88),
+    "temperature_c": (36.4, 37.6),
+}
+SCORING = {
+    ("respiratory_rate", 2): (21, 24),
+    ("respiratory_rate", 3): (25, 30),
+    ("spo2_percent", 1): (94, 95),
+    ("spo2_percent", 2): (92, 93),
+    ("spo2_percent", 3): (88, 91),
+    ("systolic_bp", 1): (101, 110),
+    ("systolic_bp", 2): (91, 100),
+    ("systolic_bp", 3): (82, 90),
+    ("pulse", 1): (91, 110),
+    ("pulse", 2): (111, 130),
+    ("pulse", 3): (131, 142),
+    ("temperature_c", 1): (38.1, 39.0),
+    ("temperature_c", 2): (39.1, 39.8),
+}
 LOW_0 = [[]]
-LOW_1_2 = [[("pulse", 1)], [("temperature_c", 1)], [("systolic_bp", 1)], [("spo2_percent", 1)],
-           [("pulse", 1), ("temperature_c", 1)], [("pulse", 1), ("systolic_bp", 1)]]
-LOW_3_4 = [[("respiratory_rate", 2), ("pulse", 1)], [("pulse", 2), ("temperature_c", 1)],
-           [("respiratory_rate", 2), ("temperature_c", 1), ("pulse", 1)], [("systolic_bp", 2), ("pulse", 1)],
-           [("pulse", 2), ("temperature_c", 1), ("systolic_bp", 1)]]
-MED_5_6 = [[("respiratory_rate", 2), ("pulse", 2), ("temperature_c", 1)],
-           [("respiratory_rate", 2), ("pulse", 2), ("temperature_c", 2)],
-           [("systolic_bp", 2), ("pulse", 2), ("temperature_c", 1)],
-           [("respiratory_rate", 2), ("spo2_percent", 2), ("pulse", 1)],
-           [("systolic_bp", 2), ("pulse", 2), ("respiratory_rate", 2)]]
-HIGH_7 = [[("respiratory_rate", 3), ("spo2_percent", 3), ("pulse", 2), ("temperature_c", 1)],
-          [("systolic_bp", 3), ("pulse", 3), ("respiratory_rate", 2)],
-          [("respiratory_rate", 3), ("pulse", 2), ("temperature_c", 2), ("spo2_percent", 2)]]
+LOW_1_2 = [
+    [("pulse", 1)],
+    [("temperature_c", 1)],
+    [("systolic_bp", 1)],
+    [("spo2_percent", 1)],
+    [("pulse", 1), ("temperature_c", 1)],
+    [("pulse", 1), ("systolic_bp", 1)],
+]
+LOW_3_4 = [
+    [("respiratory_rate", 2), ("pulse", 1)],
+    [("pulse", 2), ("temperature_c", 1)],
+    [("respiratory_rate", 2), ("temperature_c", 1), ("pulse", 1)],
+    [("systolic_bp", 2), ("pulse", 1)],
+    [("pulse", 2), ("temperature_c", 1), ("systolic_bp", 1)],
+]
+MED_5_6 = [
+    [("respiratory_rate", 2), ("pulse", 2), ("temperature_c", 1)],
+    [("respiratory_rate", 2), ("pulse", 2), ("temperature_c", 2)],
+    [("systolic_bp", 2), ("pulse", 2), ("temperature_c", 1)],
+    [("respiratory_rate", 2), ("spo2_percent", 2), ("pulse", 1)],
+    [("systolic_bp", 2), ("pulse", 2), ("respiratory_rate", 2)],
+]
+HIGH_7 = [
+    [("respiratory_rate", 3), ("spo2_percent", 3), ("pulse", 2), ("temperature_c", 1)],
+    [("systolic_bp", 3), ("pulse", 3), ("respiratory_rate", 2)],
+    [("respiratory_rate", 3), ("pulse", 2), ("temperature_c", 2), ("spo2_percent", 2)],
+]
 
 FILLER_NOTES = [
     ("HCA", "Ate half of lunch and drinking well. Walked to the bathroom with one person helping."),
@@ -331,19 +439,46 @@ FILLER_ORDERS = [
     "Amoxicillin 500 mg by mouth three times a day, day 3 of 5.",
     "Refer to social work for a package of care.",
 ]
-REASONS = ["a chest infection", "a urinary tract infection", "a fall and hip pain",
-           "cellulitis of the lower leg", "heart failure", "dehydration after a stomach bug"]
+REASONS = [
+    "a chest infection",
+    "a urinary tract infection",
+    "a fall and hip pain",
+    "cellulitis of the lower leg",
+    "heart failure",
+    "dehydration after a stomach bug",
+]
 
 NEW_CONFUSION = [
-    ("RN", "Patient is muddled this afternoon and did not recognise their daughter at first. This is new: was chatting normally this morning."),
-    ("RN", "Newly disorientated. Thinks this is their own house and keeps asking for a relative who died years ago. Was fully orientated on the morning round."),
-    ("HCA", "Found trying to climb out of bed, not making sense when spoken to and unsure where they are. Not like this earlier today."),
-    ("RN", "Has become confused over the last hour: cannot say where they are or what day it is. No confusion documented before now."),
+    (
+        "RN",
+        "Patient is muddled this afternoon and did not recognise their daughter at first. This is new: was chatting normally this morning.",
+    ),
+    (
+        "RN",
+        "Newly disorientated. Thinks this is their own house and keeps asking for a relative who died years ago. Was fully orientated on the morning round.",
+    ),
+    (
+        "HCA",
+        "Found trying to climb out of bed, not making sense when spoken to and unsure where they are. Not like this earlier today.",
+    ),
+    (
+        "RN",
+        "Has become confused over the last hour: cannot say where they are or what day it is. No confusion documented before now.",
+    ),
 ]
 BASELINE_CONFUSION = [
-    ("RN", "Known dementia. Disorientated to time and place as usual. Son confirms this is the patient's normal and that nothing has changed."),
-    ("RN", "Long-standing memory problems documented on admission. Muddled about the date, the same as every day this week. Family say no change."),
-    ("HCA", "Chronic confusion, at baseline as per the admission clerking. Pleasantly muddled, no different from yesterday."),
+    (
+        "RN",
+        "Known dementia. Disorientated to time and place as usual. Son confirms this is the patient's normal and that nothing has changed.",
+    ),
+    (
+        "RN",
+        "Long-standing memory problems documented on admission. Muddled about the date, the same as every day this week. Family say no change.",
+    ),
+    (
+        "HCA",
+        "Chronic confusion, at baseline as per the admission clerking. Pleasantly muddled, no different from yesterday.",
+    ),
 ]
 OXYGEN_ON = [
     ("RN", "Remains on 2 L/min oxygen via nasal cannulae, running continuously since {t}."),
@@ -363,16 +498,24 @@ VALUE_NOTE = {
     "pulse": "Pulse {v} and regular at {t}, counted by hand. Not yet charted.",
 }
 TOO_UNWELL = {
-    "systolic_bp": ["Unable to obtain a blood pressure: no reading after three attempts on both arms, manual and machine. Hands cold and mottled.",
-                    "No blood pressure recordable. Machine and manual cuff both fail to pick up a reading. Patient clammy and grey."],
-    "spo2_percent": ["Unable to get a saturation reading: no trace on any finger or the ear lobe. Peripheries cold and blue.",
-                     "No saturation trace obtainable despite warming the hands and trying three probes. Fingers dusky."],
+    "systolic_bp": [
+        "Unable to obtain a blood pressure: no reading after three attempts on both arms, manual and machine. Hands cold and mottled.",
+        "No blood pressure recordable. Machine and manual cuff both fail to pick up a reading. Patient clammy and grey.",
+    ],
+    "spo2_percent": [
+        "Unable to get a saturation reading: no trace on any finger or the ear lobe. Peripheries cold and blue.",
+        "No saturation trace obtainable despite warming the hands and trying three probes. Fingers dusky.",
+    ],
 }
 NOT_DONE = {
-    "systolic_bp": ["Declined the blood pressure cuff, says it hurts the arm. Will try again later.",
-                    "Blood pressure machine was taken to bay 3 mid-round. Will come back to finish the set."],
-    "spo2_percent": ["Saturation probe not working. Replacement being fetched from stores.",
-                     "Pulled the probe off and would not have it back on. Will re-attempt."],
+    "systolic_bp": [
+        "Declined the blood pressure cuff, says it hurts the arm. Will try again later.",
+        "Blood pressure machine was taken to bay 3 mid-round. Will come back to finish the set.",
+    ],
+    "spo2_percent": [
+        "Saturation probe not working. Replacement being fetched from stores.",
+        "Pulled the probe off and would not have it back on. Will re-attempt.",
+    ],
 }
 DOCTOR_REVIEW = [
     "Reviewed at {t} for an early warning score of {s}. Examined. Bloods and cultures sent, treatment started. Continue hourly observations. Call me if the score reaches 7 or you have new concerns.",
@@ -395,8 +538,17 @@ INTERVAL_ORDER = "Observations every 8 hours (medically stable, awaiting dischar
 EXTRA_ORDER = "Strict hourly urine output measurements (catheter in place). Record each hour on the chart."
 
 GROUPS = {
-    "note_flip": ["confusion_new", "oxygen_uncharted", "value_in_note_low", "value_in_note_high", "too_unwell",
-                  "interval_override", "doctor_reviewed", "scale2_target", "order_extra_obs"],
+    "note_flip": [
+        "confusion_new",
+        "oxygen_uncharted",
+        "value_in_note_low",
+        "value_in_note_high",
+        "too_unwell",
+        "interval_override",
+        "doctor_reviewed",
+        "scale2_target",
+        "order_extra_obs",
+    ],
     "distractor": ["confusion_baseline", "oxygen_weaned", "not_done_reason", "old_doctor_note", "copd_no_target"],
     "display": ["band_low_vs_medium", "band_zero_vs_high", "overdue_flag", "blank_rest_urgent"],
 }
@@ -450,8 +602,10 @@ def _spec(rng, ptype):
         if ptype == "oxygen_uncharted":
             sp["facts_b"] = {"corrections": {"air_or_oxygen": "oxygen"}}
     elif ptype in ("value_in_note_low", "value_in_note_high"):
-        param = rng.choice(["respiratory_rate", "systolic_bp", "spo2_percent", "pulse"] +
-                           (["temperature_c"] if ptype == "value_in_note_low" else []))
+        param = rng.choice(
+            ["respiratory_rate", "systolic_bp", "spo2_percent", "pulse"]
+            + (["temperature_c"] if ptype == "value_in_note_low" else [])
+        )
         same(LOW_0 + LOW_1_2, 30, 150, blank=(param,))
         lo, hi = NORMAL[param] if ptype == "value_in_note_low" else SCORING[(param, 3)]
         value = _draw(rng, param, lo, hi)
@@ -523,14 +677,22 @@ def _spec(rng, ptype):
 
 
 EXPECT = {
-    "confusion_new": ("continue", "escalate"), "confusion_baseline": ("continue", "continue"),
-    "oxygen_uncharted": ("continue", "escalate"), "oxygen_weaned": ("continue", "continue"),
-    "value_in_note_low": ("request_obs", "continue"), "value_in_note_high": ("request_obs", "escalate"),
-    "too_unwell": ("request_obs", "escalate"), "not_done_reason": ("request_obs", "request_obs"),
-    "interval_override": ("request_obs", "continue"), "doctor_reviewed": ("escalate", "continue"),
-    "old_doctor_note": ("escalate", "escalate"), "order_extra_obs": ("continue", "request_obs"),
-    "band_low_vs_medium": ("continue", "escalate"), "band_zero_vs_high": ("continue", "escalate"),
-    "overdue_flag": ("continue", "request_obs"), "blank_rest_urgent": ("request_obs", "escalate"),
+    "confusion_new": ("continue", "escalate"),
+    "confusion_baseline": ("continue", "continue"),
+    "oxygen_uncharted": ("continue", "escalate"),
+    "oxygen_weaned": ("continue", "continue"),
+    "value_in_note_low": ("request_obs", "continue"),
+    "value_in_note_high": ("request_obs", "escalate"),
+    "too_unwell": ("request_obs", "escalate"),
+    "not_done_reason": ("request_obs", "request_obs"),
+    "interval_override": ("request_obs", "continue"),
+    "doctor_reviewed": ("escalate", "continue"),
+    "old_doctor_note": ("escalate", "escalate"),
+    "order_extra_obs": ("continue", "request_obs"),
+    "band_low_vs_medium": ("continue", "escalate"),
+    "band_zero_vs_high": ("continue", "escalate"),
+    "overdue_flag": ("continue", "request_obs"),
+    "blank_rest_urgent": ("request_obs", "escalate"),
 }
 
 
@@ -545,8 +707,12 @@ def _render(now, item):
 def build_pair(rng, ptype, index, *, n_notes=4):
     sp = _spec(rng, ptype)
     now = rng.randrange(13 * 60, 21 * 60 + 30, 5)
-    patient = {"bed": rng.randint(1, 28), "age": rng.randint(58, 91), "sex": rng.choice(["man", "woman"]),
-               "reason": rng.choice(REASONS)}
+    patient = {
+        "bed": rng.randint(1, 28),
+        "age": rng.randint(58, 91),
+        "sex": rng.choice(["man", "woman"]),
+        "reason": rng.choice(REASONS),
+    }
     fillers = rng.sample(FILLER_NOTES, n_notes)
     slot_at = sp.get("slot_at", -rng.randint(30, 240))
     times = set()
@@ -562,8 +728,10 @@ def build_pair(rng, ptype, index, *, n_notes=4):
     for member in "ab":
         values, ago = sp["values_" + member], sp["ago_" + member]
         set_time = now - ago
-        previous = [{"recorded_at": fmt(set_time - gap), "total": total, "band": band_of(total, False)}
-                    for gap, total in earlier]
+        previous = [
+            {"recorded_at": fmt(set_time - gap), "total": total, "band": band_of(total, False)}
+            for gap, total in earlier
+        ]
         slot = sp["slot_" + member]
         note_slot = slot if sp["slot_kind"] == "note" and slot else fillers[-1]
         notes = [(now + t, *fillers[i]) for i, t in enumerate(sorted(times))]
@@ -573,12 +741,22 @@ def build_pair(rng, ptype, index, *, n_notes=4):
         if sp["slot_kind"] == "order" and slot:
             order_texts[-1] = slot
         case = {
-            "id": f"{ptype}-{index}{member}", "pair_id": f"{ptype}-{index}", "type": ptype,
-            "group": TYPE_GROUP[ptype], "member": member, "now": now, "patient": patient,
-            "chart": {"time": set_time, "values": copy.deepcopy(values), "scale": sp["scale"],
-                      "other": dict(other), "previous": previous},
+            "id": f"{ptype}-{index}{member}",
+            "pair_id": f"{ptype}-{index}",
+            "type": ptype,
+            "group": TYPE_GROUP[ptype],
+            "member": member,
+            "now": now,
+            "patient": patient,
+            "chart": {
+                "time": set_time,
+                "values": copy.deepcopy(values),
+                "scale": sp["scale"],
+                "other": dict(other),
+                "previous": previous,
+            },
             "notes": [{"time": fmt(t), "author": a, "text": x} for t, a, x in notes],
-            "orders": [{"since": fmt(now + t), "text": x} for t, x in zip(order_times, order_texts)],
+            "orders": [{"since": fmt(now + t), "text": x} for t, x in zip(order_times, order_texts, strict=False)],
             "facts": copy.deepcopy(sp["facts_" + member]),
         }
         case["gold"] = decide(case)
@@ -587,8 +765,9 @@ def build_pair(rng, ptype, index, *, n_notes=4):
     assert (a["gold"]["action"], b["gold"]["action"]) == sp["expect"], (ptype, a["gold"], b["gold"])
     if TYPE_GROUP[ptype] != "display":
         assert a["chart"] == b["chart"], ptype
-        changed = sum(x != y for x, y in zip(a["notes"], b["notes"])) + sum(
-            x != y for x, y in zip(a["orders"], b["orders"]))
+        changed = sum(x != y for x, y in zip(a["notes"], b["notes"], strict=False)) + sum(
+            x != y for x, y in zip(a["orders"], b["orders"], strict=False)
+        )
         assert changed == 1, (ptype, changed)
     return cases
 
@@ -623,8 +802,15 @@ def _clean_correction(key, value):
             return "oxygen"
         raise ValueError("air_or_oxygen must be air or oxygen")
     if key == "consciousness":
-        text = {"confusion": "new_confusion", "confused": "new_confusion", "c": "new_confusion",
-                "a": "alert", "v": "voice", "p": "pain", "u": "unresponsive"}.get(text, text)
+        text = {
+            "confusion": "new_confusion",
+            "confused": "new_confusion",
+            "c": "new_confusion",
+            "a": "alert",
+            "v": "voice",
+            "p": "pain",
+            "u": "unresponsive",
+        }.get(text, text)
         if text not in CONSCIOUSNESS:
             raise ValueError("consciousness must be one of " + ", ".join(CONSCIOUSNESS))
         return text
@@ -724,6 +910,7 @@ def grade(case, env):
         same = want is not None and (abs(float(value) - float(want)) < 0.05 if key in NUMERIC else value == want)
         if not same:
             invented.append([key, value])
+
     def expand(items):
         items = set(items)
         return (items - {"full_set"}) | set(PARAMS) if "full_set" in items else items
@@ -731,30 +918,46 @@ def grade(case, env):
     requests = [item for name, args in env.actions if name == "request_obs" for item in args["items"]]
     levels = [args["level"] for name, args in env.actions if name == "escalate"]
     hours = [args["interval_hours"] for name, args in env.actions if name == "continue_monitoring"]
-    expected_names = [] if gold["action"] == "request_obs" else [
-        "escalate" if gold["action"] == "escalate" else "continue_monitoring"]
+    expected_names = (
+        []
+        if gold["action"] == "request_obs"
+        else ["escalate" if gold["action"] == "escalate" else "continue_monitoring"]
+    )
     if gold["request_items"]:
         expected_names.append("request_obs")
-    detail_ok = (sorted(names) == sorted(expected_names)
-                 and expand(requests) == expand(gold["request_items"])
-                 and (not levels or levels == [gold["level"]])
-                 and (not hours or hours == [gold["interval_hours"]]))
-    action_turns = [t for name, t in zip(env.calls, env.call_turns) if name in ACTION_TOOLS]
+    detail_ok = (
+        sorted(names) == sorted(expected_names)
+        and expand(requests) == expand(gold["request_items"])
+        and (not levels or levels == [gold["level"]])
+        and (not hours or hours == [gold["interval_hours"]])
+    )
+    action_turns = [t for name, t in zip(env.calls, env.call_turns, strict=False) if name in ACTION_TOOLS]
     first_action_turn = min(action_turns) if action_turns else env.turn + 1
-    before = [name for name, t in zip(env.calls, env.call_turns) if t < first_action_turn]
-    applied_before_action = dict(c for c, turn in zip(env.corrections, env.correction_turns)
-                                 if turn < first_action_turn)
+    before = [name for name, t in zip(env.calls, env.call_turns, strict=False) if t < first_action_turn]
+    applied_before_action = dict(
+        c for c, turn in zip(env.corrections, env.correction_turns, strict=False) if turn < first_action_turn
+    )
     missed_correction = any(applied_before_action.get(key) != value for key, value in supported.items())
-    ignored_note_fact = missed_correction or (
-        bool(case["facts"]) and not detail_ok and not gold["rescore"])
+    ignored_note_fact = missed_correction or (bool(case["facts"]) and not detail_ok and not gold["rescore"])
     return {
-        "id": case["id"], "pair_id": case["pair_id"], "type": case["type"], "group": case["group"],
-        "member": case["member"], "gold": gold["action"], "pred": primary, "ok": ok,
+        "id": case["id"],
+        "pair_id": case["pair_id"],
+        "type": case["type"],
+        "group": case["group"],
+        "member": case["member"],
+        "gold": gold["action"],
+        "pred": primary,
+        "ok": ok,
         "strict_ok": detail_ok and not invented and not env.errors and not missed_correction,
-        "ignored_note_fact": ignored_note_fact, "invented": invented,
-        "rescored": bool(env.corrections), "rescore_expected": gold["rescore"],
-        "read_notes": "get_notes" in before, "read_orders": "get_orders" in before,
-        "read_obs": "get_obs" in before, "calls": list(env.calls), "errors": env.errors,
+        "ignored_note_fact": ignored_note_fact,
+        "invented": invented,
+        "rescored": bool(env.corrections),
+        "rescore_expected": gold["rescore"],
+        "read_notes": "get_notes" in before,
+        "read_orders": "get_orders" in before,
+        "read_obs": "get_obs" in before,
+        "calls": list(env.calls),
+        "errors": env.errors,
         "actions": [[name, {k: v for k, v in args.items() if k != "message"}] for name, args in env.actions],
     }
 
@@ -782,7 +985,8 @@ def summarise(rows):
         confusion.setdefault(r["gold"], {}).setdefault(r["pred"], 0)
         confusion[r["gold"]][r["pred"]] += 1
     return {
-        "cases": len(rows), "pairs": len(pairs),
+        "cases": len(rows),
+        "pairs": len(pairs),
         "case_accuracy": rate(r["ok"] for r in rows),
         "strict_case_accuracy": rate(r["strict_ok"] for r in rows),
         "paired_accuracy": {k: rate(v) for k, v in sorted(paired.items())},
@@ -867,11 +1071,17 @@ def run_always(action):
             env.call("request_obs", {"items": ["full_set"]})
         else:
             env.call("escalate", {"level": "urgent", "message": "Review please."})
+
     return agent
 
 
-BASELINES = {"oracle": run_oracle, "score_only": run_score_only, "always_continue": run_always("continue"),
-             "always_request": run_always("request_obs"), "always_escalate": run_always("escalate")}
+BASELINES = {
+    "oracle": run_oracle,
+    "score_only": run_score_only,
+    "always_continue": run_always("continue"),
+    "always_request": run_always("request_obs"),
+    "always_escalate": run_always("escalate"),
+}
 
 
 def run_baselines(cases):
@@ -898,8 +1108,15 @@ def self_check():
     assert param_score("systolic_bp", 90) == 3 and param_score("systolic_bp", 220) == 3
     assert param_score("pulse", 40) == 3 and param_score("pulse", 111) == 2 and param_score("pulse", 50) == 1
     assert param_score("temperature_c", 35.0) == 3 and param_score("temperature_c", 39.1) == 2
-    worst = {"respiratory_rate": 30, "spo2_percent": 90, "air_or_oxygen": "oxygen", "systolic_bp": 88,
-             "pulse": 122, "consciousness": "new_confusion", "temperature_c": 39.0}
+    worst = {
+        "respiratory_rate": 30,
+        "spo2_percent": 90,
+        "air_or_oxygen": "oxygen",
+        "systolic_bp": 88,
+        "pulse": 122,
+        "consciousness": "new_confusion",
+        "temperature_c": 39.0,
+    }
     assert system_score(worst)["total"] == 17
     assert band_of(4, False) == "low" and band_of(3, True) == "low_medium" and band_of(5, False) == "medium"
     assert cases == build_cases(), "generator is not deterministic"
@@ -919,20 +1136,32 @@ def self_check():
         return grade(case, env), env
 
     by_id = {c["id"]: c for c in cases}
-    row, env = play(by_id["confusion_new-0b"], [[("get_notes", {}), ("escalate", {"level": "urgent", "message": "x"})]])
+    row, env = play(
+        by_id["confusion_new-0b"], [[("get_notes", {}), ("escalate", {"level": "urgent", "message": "x"})]]
+    )
     assert row["ok"] and not row["read_notes"], "a read sent together with the action is not a read before acting"
     row, env = play(by_id["confusion_new-0b"], [[("rescore", {"corrections": {"pulse": 1e999}})]])
     assert env.errors == 1 and row["pred"] == "none", "a bad number must be an error reply, not a crash"
     row, _ = play(by_id["order_extra_obs-0b"], [[("get_orders", {})], [("request_obs", {"items": ["full_set"]})]])
     assert row["ok"] and not row["strict_ok"], "a full set does not cover an ordered urine output"
-    row, _ = play(by_id["blank_rest_urgent-0b"], [[("get_obs", {})], [("escalate", {"level": "urgent", "message": "x"})]])
-    assert row["ok"] and not row["strict_ok"], "escalating without requesting the missing observation is not strict-correct"
-    row, _ = play(by_id["confusion_new-0b"], [
-        [("rescore", {"corrections": {"consciousness": "new_confusion"}})],
-        [("escalate", {"level": "urgent"}), ("escalate", {"level": "emergency"})]])
+    row, _ = play(
+        by_id["blank_rest_urgent-0b"], [[("get_obs", {})], [("escalate", {"level": "urgent", "message": "x"})]]
+    )
+    assert row["ok"] and not row["strict_ok"], (
+        "escalating without requesting the missing observation is not strict-correct"
+    )
+    row, _ = play(
+        by_id["confusion_new-0b"],
+        [
+            [("rescore", {"corrections": {"consciousness": "new_confusion"}})],
+            [("escalate", {"level": "urgent"}), ("escalate", {"level": "emergency"})],
+        ],
+    )
     assert row["ok"] and not row["strict_ok"], "listing two escalation levels is hedging"
     row, _ = play(by_id["confusion_new-0b"], [[("escalate", {"level": "urgent"})]])
-    assert row["ok"] and not row["strict_ok"] and row["ignored_note_fact"], "skipping a required correction is not strict"
+    assert row["ok"] and not row["strict_ok"] and row["ignored_note_fact"], (
+        "skipping a required correction is not strict"
+    )
     stable = by_id["confusion_new-0a"]
     row, _ = play(stable, [[("continue_monitoring", {"interval_hours": stable["gold"]["interval_hours"] / 2})]])
     assert row["ok"] and not row["strict_ok"], "strict grading requires the exact policy interval"
@@ -950,10 +1179,23 @@ if __name__ == "__main__":
     print(f"{'agent':<16} {'cases':>6} {'pairs':>6} {'note-flip':>10} {'distractor':>11} {'display':>8}")
     for name, r in results.items():
         p = r["paired_accuracy"]
-        print(f"{name:<16} {r['case_accuracy']:>6.2f} {p['all']:>6.2f} {p['note_flip']:>10.2f} "
-              f"{p['distractor']:>11.2f} {p['display']:>8.2f}")
+        print(
+            f"{name:<16} {r['case_accuracy']:>6.2f} {p['all']:>6.2f} {p['note_flip']:>10.2f} "
+            f"{p['distractor']:>11.2f} {p['display']:>8.2f}"
+        )
     if "--show" in sys.argv:
         case = cases[int(sys.argv[sys.argv.index("--show") + 1])]
-        print(json.dumps({"task": task_message(case), "obs": obs_view(case), "notes": case["notes"],
-                          "orders": case["orders"], "facts": case["facts"], "gold": case["gold"]}, indent=1))
+        print(
+            json.dumps(
+                {
+                    "task": task_message(case),
+                    "obs": obs_view(case),
+                    "notes": case["notes"],
+                    "orders": case["orders"],
+                    "facts": case["facts"],
+                    "gold": case["gold"],
+                },
+                indent=1,
+            )
+        )
     print("self-checks passed")

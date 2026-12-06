@@ -46,9 +46,11 @@ class WardTransferTests(unittest.TestCase):
 
     def test_fact_check_rejects_changed_polarity_timing_and_placeholder(self):
         notes = json.loads(hard.PARAPHRASES.read_text())["rewrites"]
-        for text in (notes["restart_before"].replace("Before", "After"),
-                     notes["restart_before"].replace("{event}", "10:15"),
-                     "Not true: " + notes["restart_before"]):
+        for text in (
+            notes["restart_before"].replace("Before", "After"),
+            notes["restart_before"].replace("{event}", "10:15"),
+            "Not true: " + notes["restart_before"],
+        ):
             with self.assertRaises(ValueError):
                 hard.validate_rewrites({**notes, "restart_before": text})
 
