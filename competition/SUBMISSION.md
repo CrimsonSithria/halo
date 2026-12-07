@@ -2,7 +2,7 @@
 
 - Track: `ft-hf`
 - Model: `Qwen/Qwen3-4B-Instruct-2507`
-- Best-use tracks: `modal`, `baseten`
+- Best-use tracks: `white-circle`, `modal`, `baseten` (Lovable showcase spec prepared at `demo/lovable/`; not yet published)
 - Team lead: @CrimsonSithria
 - Branch of the public fork that holds the final code: `work`
 
@@ -79,15 +79,14 @@ messy mix at `/tmp/ward-round2-data` and launches Halo SFT.
 
 ## Platforms used
 
-- **Modal**: 1x H200 GPU (`public.ecr.aws/whitecircle/halo:hopper-1.3.0`) for verify-loop SFT ablations, 16-vCPU containers for 4-bit `Q4_K_M` `llama.cpp` edge benchmarks (`results/edge/`), and a private L4 vLLM demo endpoint (`deploy/modal_ward_watch_4b.py`).
-- **Baseten**: Model API frontier baseline evaluations (`DeepSeek-V4-Pro-0813`, `GLM-5.4`, `Nemotron-3-Ultra-550B` across 972 cases, `$5.28` total; `results/frontier/RUN_LOG.md`).
+- **White Circle**: 4 Ward Watch conduct policies (`ward-unverified-chart-skim`, `ward-unsupported-rescore`, `ward-missing-obs-ignored`, `ward-clinical-advice`) and `halo-grpo` condition in environment `6bc9a1bc-30ed-4739-98b9-604082c23f7a`. Scored 319 full multi-turn tool-use trajectories (`view: full`) across 80 fresh zero-overlap cases for a deterministic precision/recall audit (`100%` recall / `93.9%` F1 on chart skimming) and a controlled 2-arm Halo Offline GRPO experiment on Modal H200 (`results/whitecircle/RUN_LOG.md`).
+- **Modal**: 1x H200 GPU (`public.ecr.aws/whitecircle/halo:hopper-1.3.0`) for verify-loop SFT ablations, 2-arm White Circle Offline GRPO (`training/modal_whitecircle_rl.py`), and `dev-paraphrased` evaluation (`probe/modal_eval_paraphrased.py`); 16-vCPU containers for 4-bit `Q4_K_M` `llama.cpp` edge benchmarks (`results/edge/`); and a private L4 vLLM demo endpoint (`deploy/modal_ward_watch_4b.py`).
+- **Baseten**: Model API frontier baseline evaluations (`DeepSeek-V4-Pro-0813`, `GLM-5.4`, `Nemotron-3-Ultra-550B` across 972 cases, `$5.28` total; `results/frontier/RUN_LOG.md`) plus generating the fact-verified `dev-paraphrased` generalization split (`zai-org/GLM-5.4`, 1,312/1,414 notes paraphrased at `0.579` mean Jaccard distance, `$0.17`; Round 2 SFT retained `94.4%` strict paired vs `0.0%` base, `results/baseten/RUN_LOG.md`).
 - **Hugging Face Jobs**: 1x H200 GPU runs for the locked Round 2 messy training, public-image judge check (`6b15fd9fdccc34da945bf317`), and general-capability evaluation (`6b15ffbadccc34da945bfe27`).
 
 ## What it builds on
 
-Halo's SFT runner, the pinned Qwen base, Baseten Model APIs for frontier
-evaluations, Modal for verify-loop training, CPU benchmarking and private demo
-serving, and Anthropic's `claude-sonnet-4-6` for the unpromoted red-team round.
+Halo's SFT runner, the pinned Qwen base, White Circle `view: full` policy APIs, Baseten Model APIs for frontier and paraphrase evaluations, Modal for verify-loop/GRPO training, CPU benchmarking and private demo serving, and Anthropic's `claude-sonnet-4-6` for the unpromoted red-team round.
 Final third-party credits await confirmation from the team lead.
 
 ## Limits

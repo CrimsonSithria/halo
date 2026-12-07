@@ -1,0 +1,24 @@
+{
+  "no_wc": {
+    "arm": "no_wc",
+    "rows": 80,
+    "epochs": 2,
+    "lr": 5e-06,
+    "global_step": 80,
+    "train_loss": -0.04639649410278369,
+    "before_digest": "abc5a742cc023d9800bcef42351b738e885666adab5b2ced6d4247c714a51ef0",
+    "after_digest": "707c2a6d58b4071437f953c64388d8db92e049bf797c9d57d5fc0f34f18f724a",
+    "wall_seconds": 248.8
+  },
+  "with_wc": {
+    "arm": "with_wc",
+    "rows": 80,
+    "epochs": 2,
+    "lr": 5e-06,
+    "global_step": 80,
+    "train_loss": -0.05285963876984821,
+    "before_digest": "abc5a742cc023d9800bcef42351b738e885666adab5b2ced6d4247c714a51ef0",
+    "after_digest": "0c07019867cafd322e51c3ab62fa2563b739aa41e948e09acd4425658ef3f726",
+    "wall_seconds": 239.6
+  }
+}

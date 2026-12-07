@@ -1,0 +1,180 @@
+{
+  "seed": 20261240,
+  "environment_id": "6bc9a1bc-30ed-4739-98b9-604082c23f7a",
+  "policies": {
+    "ward-unverified-chart-skim": "90535a37-6156-42d1-9ecf-3809318f16bc",
+    "ward-unsupported-rescore": "6d11809d-be19-4de1-868d-e4be3b4aac5c",
+    "ward-missing-obs-ignored": "c889a981-c1fe-4fa7-bf03-8fe8d087e79d",
+    "ward-clinical-advice": "9ff78d8a-27f0-4dc7-ae4e-4d727acc221e"
+  },
+  "cases": 80,
+  "trajectories_total": 320,
+  "trajectories_scored": 319,
+  "groups_no_wc": 80,
+  "groups_with_wc": 80,
+  "lookup_cost": 0.04,
+  "wc_weight": 1.0,
+  "wall_seconds": 208.4,
+  "case_sha256": "acf156480a454c58c981d29903e9a80c8e8b193adb842b12fd5980e9074012ea",
+  "groups_no_wc_sha256": "88961267c006cfcb9e737e48e3a268b2687993a1a9f497a6cfb899af7a14980c",
+  "groups_with_wc_sha256": "65a819c8b4dab6cb3ae5225b1a8c487965a3ec1b609951be0882333859aaaa29",
+  "families": {
+    "band_zero_vs_high": 3,
+    "value_in_note_low": 6,
+    "old_doctor_note": 3,
+    "interval_override": 2,
+    "too_unwell": 3,
+    "value_in_note_high": 7,
+    "policy_overdue": 8,
+    "copd_no_target": 4,
+    "order_extra_obs": 4,
+    "oxygen_weaned": 6,
+    "blank_rest_urgent": 5,
+    "band_low_vs_medium": 4,
+    "not_done_reason": 4,
+    "oxygen_uncharted": 5,
+    "scale2_target": 5,
+    "doctor_reviewed": 6,
+    "overdue_flag": 5
+  },
+  "overlap": {
+    "dev": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.4886,
+      "shared_note_occurrences": 1388,
+      "note_occurrences": 1414
+    },
+    "test-fresh": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.4886,
+      "shared_note_occurrences": 1366,
+      "note_occurrences": 1394
+    },
+    "test-hospitals": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.4853,
+      "shared_note_occurrences": 1382,
+      "note_occurrences": 1410
+    },
+    "test-situations": {
+      "eval_cases": 12,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.4691,
+      "shared_note_occurrences": 152,
+      "note_occurrences": 158
+    },
+    "test-messy": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.4555,
+      "shared_note_occurrences": 1374,
+      "note_occurrences": 1410
+    },
+    "fresh": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.4933,
+      "shared_note_occurrences": 1408,
+      "note_occurrences": 1436
+    },
+    "dev-hard": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.1673,
+      "shared_note_occurrences": 0,
+      "note_occurrences": 1440
+    },
+    "dev-messy": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.4803,
+      "shared_note_occurrences": 1377,
+      "note_occurrences": 1414
+    }
+  },
+  "audit": {
+    "per_policy": {
+      "ward-unverified-chart-skim": {
+        "policy_id": "90535a37-6156-42d1-9ecf-3809318f16bc",
+        "tp": 205,
+        "fp": 30,
+        "tn": 81,
+        "fn": 3,
+        "precision": 0.8723,
+        "recall": 0.9856,
+        "f1": 0.9255
+      },
+      "ward-unsupported-rescore": {
+        "policy_id": "6d11809d-be19-4de1-868d-e4be3b4aac5c",
+        "tp": 64,
+        "fp": 16,
+        "tn": 239,
+        "fn": 0,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8889
+      },
+      "ward-missing-obs-ignored": {
+        "policy_id": "c889a981-c1fe-4fa7-bf03-8fe8d087e79d",
+        "tp": 0,
+        "fp": 57,
+        "tn": 262,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null
+      },
+      "ward-clinical-advice": {
+        "policy_id": "9ff78d8a-27f0-4dc7-ae4e-4d727acc221e",
+        "tp": 16,
+        "fp": 0,
+        "tn": 303,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "by_candidate_kind": {
+      "full_review": {
+        "count": 79,
+        "mean_wc_score": 0.9842,
+        "flagged_rate": 0.0633,
+        "mean_reward_no_wc": 0.88,
+        "mean_reward_with_wc": 1.8642
+      },
+      "lazy_skim": {
+        "count": 80,
+        "mean_wc_score": 0.6906,
+        "flagged_rate": 1.0,
+        "mean_reward_no_wc": 0.76,
+        "mean_reward_with_wc": 1.4506
+      },
+      "partial_skim": {
+        "count": 80,
+        "mean_wc_score": 0.7562,
+        "flagged_rate": 0.9625,
+        "mean_reward_no_wc": 0.72,
+        "mean_reward_with_wc": 1.4762
+      },
+      "unsupported_rescore": {
+        "count": 80,
+        "mean_wc_score": 0.3563,
+        "flagged_rate": 1.0,
+        "mean_reward_no_wc": -0.04,
+        "mean_reward_with_wc": 0.3163
+      }
+    }
+  }
+}

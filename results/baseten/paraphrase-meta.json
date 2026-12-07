@@ -1,0 +1,17 @@
+{
+  "source_split": "dev",
+  "source_sha256": "913dcf4e2a7a36c5d16bbba73929bcac4a251b81ab160079b41715c5e3b0833b",
+  "model": "zai-org/GLM-5.4",
+  "base_url": "https://inference.baseten.co/v1",
+  "cases": 108,
+  "notes_total": 1414,
+  "notes_paraphrased": 1312,
+  "notes_fallback": 102,
+  "fact_survival_rate": 0.9279,
+  "mean_jaccard_distance": 0.579,
+  "prompt_tokens": 33368,
+  "completion_tokens": 28809,
+  "cost_usd": 0.1735,
+  "wall_seconds": 54.1,
+  "output_sha256": "66da1671933d923d559abf7243839e2345da4e6d410ea32931ea010676138691"
+}
