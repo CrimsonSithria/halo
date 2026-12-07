@@ -2,9 +2,9 @@
 
 - Track: `ft-hf`
 - Model: `Qwen/Qwen3-4B-Instruct-2507`
-- Best-use tracks: none
+- Best-use tracks: `modal`, `baseten`
 - Team lead: @CrimsonSithria
-- Intended public fork branch: `work` (not yet published)
+- Branch of the public fork that holds the final code: `work`
 
 ## Method
 
@@ -74,9 +74,14 @@ python -B probe/eval_ward.py --split dev --prompt plain --seed 20261204 20261205
 Run on one H200 in `public.ecr.aws/whitecircle/halo:hopper-1.3.0`; measured
 tuned runtime was 3.92 minutes. No credentials, installation, or uploads are
 needed. For the base, run the same evaluator without the adapter flags. For
-retraining, regenerate the Round 2 messy mix at `/tmp/ward-round2-data` with
-`PYTHONPATH=probe python -m training.ward_round2 --out /tmp/ward-round2-data --messy-frac 0.3`
-and run the manifest's training command.
+retraining, run the manifest's `finetune.command`, which generates the Round 2
+messy mix at `/tmp/ward-round2-data` and launches Halo SFT.
+
+## Platforms used
+
+- **Modal**: 1x H200 GPU (`public.ecr.aws/whitecircle/halo:hopper-1.3.0`) for verify-loop SFT ablations, 16-vCPU containers for 4-bit `Q4_K_M` `llama.cpp` edge benchmarks (`results/edge/`), and a private L4 vLLM demo endpoint (`deploy/modal_ward_watch_4b.py`).
+- **Baseten**: Model API frontier baseline evaluations (`DeepSeek-V4-Pro-0813`, `GLM-5.4`, `Nemotron-3-Ultra-550B` across 972 cases, `$5.28` total; `results/frontier/RUN_LOG.md`).
+- **Hugging Face Jobs**: 1x H200 GPU runs for the locked Round 2 messy training, public-image judge check (`6b15fd9fdccc34da945bf317`), and general-capability evaluation (`6b15ffbadccc34da945bfe27`).
 
 ## What it builds on
 
