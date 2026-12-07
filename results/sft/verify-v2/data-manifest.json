@@ -1,0 +1,85 @@
+{
+  "data_seed": 20261230,
+  "messy_fraction": 0.3,
+  "messy_rows": 652,
+  "family_counts": {
+    "replay": 1536,
+    "oxygen_timeline_contrast": 256,
+    "scoped_partial_contrast": 128,
+    "review_timing_contrast": 256
+  },
+  "variants": {
+    "full": {
+      "sha256": "9d20d5a791e614a1f9fabedd4a256a695d3391b82cd7f93b1a49342fbb5f81a0",
+      "rows": 2176,
+      "overlap": {
+        "dev": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.2036,
+          "shared_note_occurrences": 13,
+          "note_occurrences": 1414
+        },
+        "test-fresh": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1993,
+          "shared_note_occurrences": 15,
+          "note_occurrences": 1394
+        },
+        "test-hospitals": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1942,
+          "shared_note_occurrences": 14,
+          "note_occurrences": 1410
+        },
+        "test-situations": {
+          "eval_cases": 12,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1811,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 158
+        },
+        "test-messy": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1957,
+          "shared_note_occurrences": 10,
+          "note_occurrences": 1410
+        },
+        "fresh": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1938,
+          "shared_note_occurrences": 14,
+          "note_occurrences": 1436
+        },
+        "dev-hard": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.2013,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 1440
+        },
+        "dev-messy": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1992,
+          "shared_note_occurrences": 10,
+          "note_occurrences": 1414
+        }
+      }
+    }
+  },
+  "replay_seed": 20261215,
+  "replay_rows": 1536
+}

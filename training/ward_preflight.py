@@ -80,7 +80,12 @@ def mask_audit(tok, row):
     reasons = {
         message["content"]
         for message in row["messages"]
-        if message["role"] == "assistant" and message["content"].startswith("Observation set: ")
+        if message["role"] == "assistant"
+        and (
+            message["content"].startswith("Observation set: ")
+            or message["content"].startswith("Timeline:\n")
+            or message["content"].startswith("After rescore: ")
+        )
     }
     if reasons:
         indices = []

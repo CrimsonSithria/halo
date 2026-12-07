@@ -1,0 +1,28 @@
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+model_revision: cdbee75f17c01a7cc42f958dc650907174af0554
+init_adapter: saaaxxx/ward-watch-round2-messy
+init_adapter_revision: b2a31f978778bc06d43e841574b59aa91cc79b0d
+assistant_message_template: "<|im_start|>assistant\n"
+
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+bf16: true
+max_steps: 48
+learning_rate: 0.00002
+lr_scheduler_type: cosine
+warmup_steps: 8
+max_length: 4096
+seed: 20261211
+
+eval_strategy: "no"
+save_strategy: steps
+save_steps: 48
+save_total_limit: 1
+save_only_model: true
+logging_steps: 1
+report_to: none
+dataloader_num_workers: 0
+remove_unused_columns: false

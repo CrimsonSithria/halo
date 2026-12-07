@@ -638,3 +638,58 @@ Report file SHA-256 (`results/sft/redteam/`):
 | `general-tuned.json` | `d9be0aba7a9f7776d61b05f279a33f5858c05a7f7da9be7e057559954670c907` |
 | `generation-meta.json` | `bb45fbf3cb8a9281b483270a3e0e78fb3b9b2bf4011dfce524ef943b7a937c1b` |
 | `mining-report.json` | `f423cf28b505cbe3c93320c57ffa297820dfac2d23e1381a91cdda3d423ecc0c` |
+
+## Explicit verify-loop SFT (Modal H200, continued from Qwen Round 2 messy)
+
+Trained an explicit pre-action verification loop (`training/ward_verify.py`,
+`training/run_verify_sft.py`, `training/modal_verify_loop.py`) on Modal H200
+using `public.ecr.aws/whitecircle/halo:hopper-1.3.0`. Before every mutating tool
+call, the model writes a 4-line timeline covering observation times/score,
+oxygen/correction supersession, doctor-review timing, and the action verdict
+matching its emitted tool call(s), plus a 1-line post-rescore verification turn.
+
+- Starting checkpoint: `Qwen/Qwen3-4B-Instruct-2507` (`cdbee75f17c01a7cc42f958dc650907174af0554`)
+  with Round 2 messy adapter `saaaxxx/ward-watch-round2-messy` (`b2a31f978778bc06d43e841574b59aa91cc79b0d`).
+- Training set: 2,176 rows (data seed `20261230`): 1,536 Round 2 replay rows plus
+  640 timeline-contrast rows (`oxygen_timeline_contrast` 256, `review_timing_contrast`
+  256, `scoped_partial_contrast` 128 using non-dev-hard scopes; 30% messy notes).
+  No `dev-hard` or frozen test rows were used in training; overlap audit found
+  0 exact and 0 near matches across all 8 splits (`max_similarity <= 0.2036`).
+- Preflight + Halo completion-only mask audit passed (`max_len=2991 <= 4096`;
+  101 tool-call tokens trained, 86 reasoning tokens trained, 761 tool-response
+  tokens masked). Both runs passed a 10-step smoke before full training.
+- Two schedules were evaluated on Modal H200 (greedy Hermes, batch 32, 3 seeds
+  `20261204/20261205/20261206`, plain + careful prompts):
+  - `verify-v1` (`results/sft/verify/`): 1 epoch (136 steps), lr `5e-5` cosine, warmup 20.
+  - `verify-v2` (`results/sft/verify-v2/`): 48 steps, lr `2e-5` cosine, warmup 8,
+    plus explicit overdue state in `verify_post_rescore`.
+
+| Split (strict paired, plain / careful) | Round 2 messy | `verify-v1` (136 steps, 5e-5) | `verify-v2` (48 steps, 2e-5) |
+| --- | ---: | ---: | ---: |
+| Dev | 54/54 / 54/54 | 50/54 / 51/54 (92.6% / 94.4%) | 36/54 / 38/54 (66.7% / 70.4%) |
+| Messy dev | 52/54 / 52/54 | 47/54 / 48/54 (87.0% / 88.9%) | 39/54 / 39/54 (72.2% / 72.2%) |
+| Hard dev | 13/54 / 5/54 | 7/54 / 7/54 (13.0% / 13.0%) | 2/54 / 4/54 (3.7% / 7.4%) |
+| Hard dev (non-strict paired, plain / careful) | — | 9/54 / 19/54 (16.7% / 35.2%) | 5/54 / 6/54 (9.3% / 11.1%) |
+| Hard reasoning/action agreement (plain / careful) | — | 119/119 (100.0%) / 127/127 (100.0%) | 108/123 (87.8%) / 104/116 (89.7%) |
+
+### Verify-loop general checks and promotion verdict
+
+| Check | Same-job base | Round 2 messy | `verify-v1` | `verify-v2` |
+| --- | ---: | ---: | ---: | ---: |
+| IFEval, prompt-level strict | 425/541 | 446/541 | 436/541 | 432/541 |
+| MMLU-Pro, fixed subset | 115/280 | 128/280 | 126/280 | 126/280 |
+| GSM8K, fixed subset | 164/200 | 176/200 | 169/200 | 170/200 |
+| BFCL v3 simple, Hermes-call proxy | 91/100 | 92/100 | 83/100 | 89/100 |
+
+- **Reasoning/action agreement**: `verify-v1` eliminated Round 5's reasoning/action
+  disconnect (100.0% agreement across all 246 mutating turns on `dev-hard`;
+  [hard-agreement.json](verify/hard-agreement.json)). Under the careful prompt,
+  non-strict paired accuracy on `dev-hard` reached 19/54 (`oxygen_supersession`
+  8/18, `allowed_partial` 7/18, `post_set_plan` 4/18), but strict paired remained
+  7/54 because after rescoring to medium on a complete set the model emitted an
+  extraneous `request_obs(full_set)`.
+- **Promotion verdict: keep Round 2 messy.** Neither `verify-v1` nor `verify-v2`
+  beat Round 2 messy on strict paired accuracy (`dev`, `dev-messy`, or `dev-hard`
+  plain), and `verify-v1` regressed BFCL (`83/100` vs `92/100`).
+  `competition/submission.yaml` and `competition/SUBMISSION.md` were left
+  unchanged. Adapter weights remain on Modal volume `ward-verify-runs`.

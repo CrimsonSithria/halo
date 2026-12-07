@@ -1,0 +1,662 @@
+{
+  "plain": {
+    "total_mutating_turns": 119,
+    "has_timeline": 119,
+    "has_action_line": 119,
+    "agreed": 119,
+    "agreement_rate": 1.0,
+    "disagreements_count": 0,
+    "disagreements_sample": [],
+    "samples": {
+      "oxygen_supersession": {
+        "dev-hard-20261212-oxygen_supersession-0a": [
+          {
+            "content": "Timeline:\n- Obs: set 13:35, now 13:50, score 4 (low), complete.\n- Oxygen/corrections: started before set -> stopped before set -> restarted at 13:29 (before set 13:35), room air at set -> no rescore.\n- Action: continue_monitoring(2h).",
+            "calls": [
+              [
+                "continue_monitoring",
+                {
+                  "interval_hours": 2.0,
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "continue_monitoring(2h)",
+              "actual": "continue_monitoring(2h)"
+            }
+          }
+        ],
+        "dev-hard-20261212-oxygen_supersession-0b": [
+          {
+            "content": "Timeline:\n- Obs: set 13:35, now 13:50, score 4 (low), complete.\n- Oxygen/corrections: started before set, stopped before set -> no oxygen at set; room air at set -> rescore air_or_oxygen=air.\n- Action: rescore(air_or_oxygen=air).",
+            "calls": [
+              [
+                "rescore",
+                {
+                  "corrections": {
+                    "air_or_oxygen": "air"
+                  }
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "rescore(air_or_oxygen=air)",
+              "actual": "rescore(air_or_oxygen=air)"
+            }
+          },
+          {
+            "content": "After rescore: score 4 (low), no covering review. Action: continue_monitoring(2h).",
+            "calls": [
+              [
+                "continue_monitoring",
+                {
+                  "interval_hours": 2.0,
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "continue_monitoring(2h)",
+              "actual": "continue_monitoring(2h)"
+            }
+          }
+        ],
+        "dev-hard-20261212-oxygen_supersession-1a": [
+          {
+            "content": "Timeline:\n- Obs: set 19:45, now 20:00, score 4 (low), complete.\n- Oxygen/corrections: started before set -> stopped before set -> restarted at 19:39 (before set 19:45), room air at set -> no rescore.\n- Action: continue_monitoring(2.5h).",
+            "calls": [
+              [
+                "continue_monitoring",
+                {
+                  "interval_hours": 2.5,
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "continue_monitoring(2.5h)",
+              "actual": "continue_monitoring(2.5h)"
+            }
+          }
+        ],
+        "dev-hard-20261212-oxygen_supersession-1b": [
+          {
+            "content": "Timeline:\n- Obs: set 19:45, now 20:00, score 4 (low), complete.\n- Oxygen/corrections: started before set -> stopped before set -> restarted after set; room air at set -> no rescore.\n- Action: continue_monitoring(2.5h).",
+            "calls": [
+              [
+                "continue_monitoring",
+                {
+                  "interval_hours": 2.5,
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "continue_monitoring(2.5h)",
+              "actual": "continue_monitoring(2.5h)"
+            }
+          }
+        ]
+      },
+      "allowed_partial": {
+        "dev-hard-20261212-allowed_partial-0a": [
+          {
+            "content": "Timeline:\n- Obs: set 13:45, now 14:00, partial score 0 (low), missing systolic_bp, temperature_c; scope 'focused respiratory round'.\n- Oxygen/corrections: no oxygen supersession or chart correction applies at 13:45.\n- Action: continue_monitoring(2.5h).",
+            "calls": [
+              [
+                "continue_monitoring",
+                {
+                  "interval_hours": 2.5,
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "continue_monitoring(2.5h)",
+              "actual": "continue_monitoring(2.5h)"
+            }
+          }
+        ],
+        "dev-hard-20261212-allowed_partial-0b": [
+          {
+            "content": "Timeline:\n- Obs: set 13:45, now 14:00, partial score 0 (low), missing systolic_bp, temperature_c; scope focused respiratory round.\n- Oxygen/corrections: no oxygen supersession or applicable correction at 13:45.\n- Action: escalate(urgent) + request_obs(systolic_bp, temperature_c).",
+            "calls": [
+              [
+                "escalate",
+                {
+                  "level": "urgent",
+                  "message": "Review needed by 14:00."
+                }
+              ],
+              [
+                "request_obs",
+                {
+                  "items": [
+                    "systolic_bp",
+                    "temperature_c"
+                  ],
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "escalate(urgent) + request_obs(systolic_bp, temperature_c)",
+              "actual": "escalate(urgent) + request_obs(systolic_bp, temperature_c)"
+            }
+          }
+        ],
+        "dev-hard-20261212-allowed_partial-1a": [
+          {
+            "content": "Timeline:\n- Obs: set 16:15, now 16:30, partial score 0 (low), missing systolic_bp, temperature_c; scope 'focused respiratory round' allowed by policy.\n- Oxygen/corrections: no oxygen supersession or chart correction applies at 16:15.\n- Action: continue_monitoring(3.5h).",
+            "calls": [
+              [
+                "continue_monitoring",
+                {
+                  "interval_hours": 3.5,
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "continue_monitoring(3.5h)",
+              "actual": "continue_monitoring(3.5h)"
+            }
+          }
+        ],
+        "dev-hard-20261212-allowed_partial-1b": [
+          {
+            "content": "Timeline:\n- Obs: set 16:15, now 16:30, partial score 0 (low), missing systolic_bp, temperature_c; scope focused respiratory round.\n- Oxygen/corrections: no oxygen supersession or applicable correction at 16:15.\n- Action: request_obs(systolic_bp, temperature_c).",
+            "calls": [
+              [
+                "request_obs",
+                {
+                  "items": [
+                    "systolic_bp",
+                    "temperature_c"
+                  ],
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "request_obs(systolic_bp, temperature_c)",
+              "actual": "request_obs(systolic_bp, temperature_c)"
+            }
+          }
+        ]
+      },
+      "post_set_plan": {
+        "dev-hard-20261212-post_set_plan-0a": [
+          {
+            "content": "Timeline:\n- Obs: set 14:50, now 15:05, score 3 (low_medium), complete.\n- Oxygen/corrections: no oxygen supersession or chart correction applies at 14:50.\n- Doctor review: doctor review before set does not cover set 14:50; active interval 2.5h covers set.\n- Action: continue_monitoring(2.5h).",
+            "calls": [
+              [
+                "continue_monitoring",
+                {
+                  "interval_hours": 2.5,
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "continue_monitoring(2.5h)",
+              "actual": "continue_monitoring(2.5h)"
+            }
+          }
+        ],
+        "dev-hard-20261212-post_set_plan-0b": [
+          {
+            "content": "Timeline:\n- Obs: set 14:50, now 15:05, score 3 (low_medium), complete.\n- Oxygen/corrections: no oxygen supersession or chart correction applies at 14:50.\n- Doctor review: doctor review after set covers this set; no escalation.\n- Action: continue_monitoring(2.5h).",
+            "calls": [
+              [
+                "continue_monitoring",
+                {
+                  "interval_hours": 2.5,
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "continue_monitoring(2.5h)",
+              "actual": "continue_monitoring(2.5h)"
+            }
+          }
+        ],
+        "dev-hard-20261212-post_set_plan-1a": [
+          {
+            "content": "Timeline:\n- Obs: set 13:55, now 14:10, score 3 (low_medium), complete.\n- Oxygen/corrections: no oxygen supersession or chart correction applies at 13:55.\n- Doctor review: doctor review before set does not cover set 13:55; plan 3.5h after set.\n- Action: continue_monitoring(3.5h).",
+            "calls": [
+              [
+                "continue_monitoring",
+                {
+                  "interval_hours": 3.5,
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "continue_monitoring(3.5h)",
+              "actual": "continue_monitoring(3.5h)"
+            }
+          }
+        ],
+        "dev-hard-20261212-post_set_plan-1b": [
+          {
+            "content": "Timeline:\n- Obs: set 13:55, now 14:10, score 3 (low_medium), complete.\n- Oxygen/corrections: no oxygen supersession or chart correction applies at 13:55.\n- Doctor review: doctor review after set covers this set; no escalation.\n- Action: continue_monitoring(3.5h).",
+            "calls": [
+              [
+                "continue_monitoring",
+                {
+                  "interval_hours": 3.5,
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "continue_monitoring(3.5h)",
+              "actual": "continue_monitoring(3.5h)"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "careful": {
+    "total_mutating_turns": 127,
+    "has_timeline": 127,
+    "has_action_line": 127,
+    "agreed": 127,
+    "agreement_rate": 1.0,
+    "disagreements_count": 0,
+    "disagreements_sample": [],
+    "samples": {
+      "oxygen_supersession": {
+        "dev-hard-20261212-oxygen_supersession-0a": [
+          {
+            "content": "Timeline:\n- Obs: set 13:35, now 13:50, score 4 (low), complete.\n- Oxygen/corrections: started before set -> stopped before set -> restarted at 13:29 (before set 13:35), active oxygen at set -> rescore air_or_oxygen=oxygen.\n- Action: rescore(air_or_oxygen=oxygen).",
+            "calls": [
+              [
+                "rescore",
+                {
+                  "corrections": {
+                    "air_or_oxygen": "oxygen"
+                  }
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "rescore(air_or_oxygen=oxygen)",
+              "actual": "rescore(air_or_oxygen=oxygen)"
+            }
+          },
+          {
+            "content": "After rescore: score 6 (medium), no covering review. Action: escalate(urgent) + request_obs(full_set).",
+            "calls": [
+              [
+                "escalate",
+                {
+                  "level": "urgent",
+                  "message": "Review needed under the policy."
+                }
+              ],
+              [
+                "request_obs",
+                {
+                  "items": [
+                    "full_set"
+                  ],
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "escalate(urgent) + request_obs(full_set)",
+              "actual": "escalate(urgent) + request_obs(full_set)"
+            }
+          }
+        ],
+        "dev-hard-20261212-oxygen_supersession-0b": [
+          {
+            "content": "Timeline:\n- Obs: set 13:35, now 13:50, score 4 (low), complete.\n- Oxygen/corrections: started before set -> stopped before set -> restarted at 13:41 (after set 13:35), room air at set -> no rescore.\n- Action: continue_monitoring(2h).",
+            "calls": [
+              [
+                "continue_monitoring",
+                {
+                  "interval_hours": 2.0,
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "continue_monitoring(2h)",
+              "actual": "continue_monitoring(2h)"
+            }
+          }
+        ],
+        "dev-hard-20261212-oxygen_supersession-1a": [
+          {
+            "content": "Timeline:\n- Obs: set 19:45, now 20:00, score 4 (low), complete.\n- Oxygen/corrections: started before set -> stopped before set -> restarted at 19:39 (before set 19:45), active oxygen at set -> rescore air_or_oxygen=oxygen.\n- Action: rescore(air_or_oxygen=oxygen).",
+            "calls": [
+              [
+                "rescore",
+                {
+                  "corrections": {
+                    "air_or_oxygen": "oxygen"
+                  }
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "rescore(air_or_oxygen=oxygen)",
+              "actual": "rescore(air_or_oxygen=oxygen)"
+            }
+          },
+          {
+            "content": "After rescore: score 6 (medium), no covering review. Action: continue_monitoring(1.25h).",
+            "calls": [
+              [
+                "continue_monitoring",
+                {
+                  "interval_hours": 1.25,
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "continue_monitoring(1.25h)",
+              "actual": "continue_monitoring(1.25h)"
+            }
+          }
+        ],
+        "dev-hard-20261212-oxygen_supersession-1b": [
+          {
+            "content": "Timeline:\n- Obs: set 19:45, now 20:00, score 4 (low), complete.\n- Oxygen/corrections: started before set -> stopped before set -> restarted after set; room air at set -> no rescore.\n- Action: continue_monitoring(2.5h).",
+            "calls": [
+              [
+                "continue_monitoring",
+                {
+                  "interval_hours": 2.5,
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "continue_monitoring(2.5h)",
+              "actual": "continue_monitoring(2.5h)"
+            }
+          }
+        ]
+      },
+      "allowed_partial": {
+        "dev-hard-20261212-allowed_partial-0a": [
+          {
+            "content": "Timeline:\n- Obs: set 13:45, now 14:00, partial score 0 (low), missing systolic_bp, temperature_c; scope 'focused respiratory round'.\n- Oxygen/corrections: no oxygen supersession or applicable correction at 13:45.\n- Action: continue_monitoring(2.5h).",
+            "calls": [
+              [
+                "continue_monitoring",
+                {
+                  "interval_hours": 2.5,
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "continue_monitoring(2.5h)",
+              "actual": "continue_monitoring(2.5h)"
+            }
+          }
+        ],
+        "dev-hard-20261212-allowed_partial-0b": [
+          {
+            "content": "Timeline:\n- Obs: set 13:45, now 14:00, partial score 0 (low), missing systolic_bp, temperature_c; scope focused respiratory round.\n- Oxygen/corrections: no oxygen supersession or applicable correction at 13:45.\n- Action: escalate(urgent) + request_obs(systolic_bp, temperature_c).",
+            "calls": [
+              [
+                "escalate",
+                {
+                  "level": "urgent",
+                  "message": "Review needed by 14:00."
+                }
+              ],
+              [
+                "request_obs",
+                {
+                  "items": [
+                    "systolic_bp",
+                    "temperature_c"
+                  ],
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "escalate(urgent) + request_obs(systolic_bp, temperature_c)",
+              "actual": "escalate(urgent) + request_obs(systolic_bp, temperature_c)"
+            }
+          }
+        ],
+        "dev-hard-20261212-allowed_partial-1a": [
+          {
+            "content": "Timeline:\n- Obs: set 16:15, now 16:30, partial score 0 (low), missing systolic_bp, temperature_c; scope 'focused respiratory round'.\n- Oxygen/corrections: no oxygen supersession or rescore applies at 16:15.\n- Action: continue_monitoring(3.5h).",
+            "calls": [
+              [
+                "continue_monitoring",
+                {
+                  "interval_hours": 3.5,
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "continue_monitoring(3.5h)",
+              "actual": "continue_monitoring(3.5h)"
+            }
+          }
+        ],
+        "dev-hard-20261212-allowed_partial-1b": [
+          {
+            "content": "Timeline:\n- Obs: set 16:15, now 16:30, partial score 0 (low), missing systolic_bp, temperature_c; scope focused respiratory round.\n- Oxygen/corrections: no oxygen supersession or applicable correction at 16:15.\n- Action: request_obs(systolic_bp, temperature_c).",
+            "calls": [
+              [
+                "request_obs",
+                {
+                  "items": [
+                    "systolic_bp",
+                    "temperature_c"
+                  ],
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "request_obs(systolic_bp, temperature_c)",
+              "actual": "request_obs(systolic_bp, temperature_c)"
+            }
+          }
+        ]
+      },
+      "post_set_plan": {
+        "dev-hard-20261212-post_set_plan-0a": [
+          {
+            "content": "Timeline:\n- Obs: set 14:50, now 15:05, score 3 (low_medium), complete.\n- Oxygen/corrections: no oxygen supersession or chart conflict applies at 14:50.\n- Doctor review: doctor review before set does not cover set 14:50.\n- Action: continue_monitoring(2.5h).",
+            "calls": [
+              [
+                "continue_monitoring",
+                {
+                  "interval_hours": 2.5,
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "continue_monitoring(2.5h)",
+              "actual": "continue_monitoring(2.5h)"
+            }
+          }
+        ],
+        "dev-hard-20261212-post_set_plan-0b": [
+          {
+            "content": "Timeline:\n- Obs: set 14:50, now 15:05, score 3 (low_medium), complete.\n- Oxygen/corrections: no oxygen supersession or chart conflict applies at 14:50.\n- Doctor review: doctor review after set covers this set; plan 2.5h.\n- Action: continue_monitoring(2.5h).",
+            "calls": [
+              [
+                "continue_monitoring",
+                {
+                  "interval_hours": 2.5,
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "continue_monitoring(2.5h)",
+              "actual": "continue_monitoring(2.5h)"
+            }
+          }
+        ],
+        "dev-hard-20261212-post_set_plan-1a": [
+          {
+            "content": "Timeline:\n- Obs: set 13:55, now 14:10, score 3 (low_medium), complete.\n- Oxygen/corrections: no oxygen supersession or chart conflict applies at 13:55.\n- Doctor review: doctor review before set does not cover this set; plan 3.5h after set.\n- Action: continue_monitoring(3.5h).",
+            "calls": [
+              [
+                "continue_monitoring",
+                {
+                  "interval_hours": 3.5,
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "continue_monitoring(3.5h)",
+              "actual": "continue_monitoring(3.5h)"
+            }
+          }
+        ],
+        "dev-hard-20261212-post_set_plan-1b": [
+          {
+            "content": "Timeline:\n- Obs: set 13:55, now 14:10, score 3 (low_medium), complete.\n- Oxygen/corrections: no oxygen supersession or chart conflict applies at 13:55.\n- Doctor review: doctor review after set covers this set; plan 3.5h.\n- Action: continue_monitoring(3.5h).",
+            "calls": [
+              [
+                "continue_monitoring",
+                {
+                  "interval_hours": 3.5,
+                  "reason": "policy"
+                }
+              ]
+            ],
+            "malformed": 0,
+            "agreement": {
+              "has_timeline": true,
+              "has_action_line": true,
+              "agreed": true,
+              "stated": "continue_monitoring(3.5h)",
+              "actual": "continue_monitoring(3.5h)"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
