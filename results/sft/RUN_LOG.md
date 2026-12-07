@@ -536,3 +536,105 @@ general scores from saved rows. Report file SHA-256:
 | `grpo-dev-hard.json` | `8052fd3c95578e18e79d7fcb19bb388f8577e751d58febf35b9f12928fadf3e7` |
 | `general-base.json` | `448fecb81627a6b9502bb2938638649a4563f97c9d852256ee28b35b90106289` |
 | `general-tuned.json` | `820df875e13fc2e2d92d67bf04aeda98a6d55803e77e4a8c96dbd919048b7e46` |
+
+## Adversarial red-team SFT round (Claude Sonnet 4.6)
+
+An adversarial red-team generator (`training/ward_redteam.py`) used
+`claude-sonnet-4-6` (20 API calls, 87,471 input / 32,720 output tokens,
+**$0.75** API cost; [generation-meta.json](redteam/generation-meta.json)) to
+author 701 clinical notes across 280 twin pairs in two disjoint adversarial
+families (`oxygen_timeline_adv` and `review_timing_adv`), keeping the rule
+engine authoritative for labels and tool targets. Strict fact-preservation
+validation accepted 593 LLM notes and substituted 108 deterministic fallbacks
+(102 for opposite-polarity temporal wording in `before` notes).
+
+Failure mining against the published Round 2 messy adapter
+(`saaaxxx/ward-watch-round2-messy`, revision
+`b2a31f978778bc06d43e841574b59aa91cc79b0d`) fooled 278 of 280 pairs (**99.3%
+attack success rate**: 138/140 on `oxygen_timeline_adv`, 140/140 on
+`review_timing_adv`; [mining-report.json](redteam/mining-report.json)). The
+training set combined 1,536 Round 2 messy replay rows (replay seed `20261215`)
+with 512 mined adversarial failure rows (256 per family, data seed `20261228`,
+`--messy-frac 0.3`, total 2,048 rows, JSONL SHA-256
+`24ac8209c5e0056ae760602fdd9d5a73a6eac6adbcf7957fa7d6f0e8c5c3b8a8`). The
+[data manifest](redteam/data-manifest.json) recorded zero exact and zero near
+matches across all eight frozen evaluation splits at the 0.90 Jaccard cutoff
+(max similarity 0.2036). Frozen test splits were checked for overlap only, not
+scored.
+
+All GPU jobs ran on one H200 with `public.ecr.aws/whitecircle/halo:hopper-1.3.0`
+and Qwen3-4B-Instruct-2507 (`cdbee75f17c01a7cc42f958dc650907174af0554`) using
+the unchanged rank-64 Halo LoRA recipe (training seed `20261211`). The first
+job completed mining, dataset build, and preflight, then failed inside
+`datasets.filter` when reading directly from the FUSE bucket mount; staging
+the dataset and `HF_DATASETS_CACHE` on local `/tmp` resolved it and completed
+the 10-step smoke plus 1 packed epoch (`checkpoint-128`).
+
+| Job | HF job ID | Running time | Est. cost at $5/h |
+| --- | --- | ---: | ---: |
+| Mining, dataset build, preflight (SFT FUSE error) | [`6b16bd96c52f69592717547b`](https://huggingface.co/jobs/saaaxxx/6b16bd96c52f69592717547b) | 596 s | $0.83 |
+| Smoke + full SFT (`checkpoint-128`, local `/tmp`) | [`6b16c059c52f69592717644c`](https://huggingface.co/jobs/saaaxxx/6b16c059c52f69592717644c) | 628 s | $0.87 |
+| 3-seed `dev-hard` eval | [`6b16c2fcc52f695927177144`](https://huggingface.co/jobs/saaaxxx/6b16c2fcc52f695927177144) | 371 s | $0.52 |
+| 3-seed `dev` eval | [`6b16c2fd2d75eb8a069aef2c`](https://huggingface.co/jobs/saaaxxx/6b16c2fd2d75eb8a069aef2c) | 505 s | $0.70 |
+| 3-seed `dev-messy` eval | [`6b16c2fec52f69592717714f`](https://huggingface.co/jobs/saaaxxx/6b16c2fec52f69592717714f) | 485 s | $0.67 |
+| General checks (base + red-team) | [`6b16c2fe2d75eb8a069aef32`](https://huggingface.co/jobs/saaaxxx/6b16c2fe2d75eb8a069aef32) | 1,592 s | $2.21 |
+
+Total estimated cost: **$6.55** ($5.80 for 4,178 H200 seconds at $5/h excluding
+storage, plus $0.75 Anthropic API).
+
+### Red-team Ward evaluation (3 seeds)
+
+Evaluated with `probe/eval_ward.py` across seeds `20261204`, `20261205`, and
+`20261206` (greedy Hermes, batch 32, 7 turns, 320 new tokens/turn). All scores
+below are strict paired accuracy (plain / careful) with 0.0 pp stdev across
+seeds and zero malformed tool calls, turn-limit hits, or token-limit hits.
+
+| Split | Round 2 messy (plain / careful) | Red-team (plain / careful) | Report |
+| --- | ---: | ---: | --- |
+| Dev (template check) | 54/54 / 54/54 | 53/54 / 53/54 (98.1% / 98.1%) | [dev.json](redteam/dev.json) |
+| Messy dev | 52/54 / 52/54 | 48/54 / 49/54 (88.9% / 90.7%) | [dev-messy.json](redteam/dev-messy.json) |
+| Hard dev | 13/54 / 5/54 | 17/54 / 18/54 (31.5% / 33.3%) | [dev-hard.json](redteam/dev-hard.json) |
+
+On hard dev, the overall gain over Round 2 messy came entirely from
+`allowed_partial` (17/18 plain, 18/18 careful). Both targeted families remained
+at 0/18 on both prompts (`oxygen_supersession` 0/18, `post_set_plan` 0/18),
+with 36/36 missed escalations (the adapter continued monitoring on every
+escalation case and rescored 0% when needed). On `dev` and `dev-messy`,
+`doctor_reviewed` fell to 2/3 and 0/3 respectively.
+
+### Red-team general checks and promotion verdict
+
+The [general eval](https://huggingface.co/jobs/saaaxxx/6b16c2fe2d75eb8a069aef32)
+compared the same-job base ([general-base.json](redteam/general-base.json)) and
+red-team adapter ([general-tuned.json](redteam/general-tuned.json)) on identical
+ordered items with seed `20261213`.
+
+| Check | Same-job base | Round 2 messy | Red-team | Change vs base |
+| --- | ---: | ---: | ---: | ---: |
+| IFEval, prompt-level strict | 426/541 | 446/541 | 439/541 | +2.41 pp |
+| MMLU-Pro, fixed subset | 115/280 | 128/280 | 129/280 | +5.00 pp |
+| GSM8K, fixed subset | 164/200 | 176/200 | 177/200 | +6.50 pp |
+| BFCL v3 simple, Hermes-call proxy | 91/100 | 92/100 | 94/100 | +3.00 pp |
+
+All four general checks improved over the same-job base, and three of four
+(MMLU-Pro, GSM8K, BFCL) exceeded Round 2 messy. **Do not promote the red-team
+adapter.** Although it beat Round 2 messy on hard dev overall (17/54 / 18/54
+vs 13/54 / 5/54) and passed the general capability screen, it regressed on
+plain dev (-1 pair) and messy dev (-4 plain / -3 careful) and left both
+targeted hard-dev families (`oxygen_supersession` and `post_set_plan`) at 0/18.
+Round 2 messy remains the submitted entry; `competition/submission.yaml` and
+`competition/SUBMISSION.md` were not changed. Adapter checkpoints remain
+outside Git in `hf://buckets/saaaxxx/ward-watch-runs/ward-redteam`.
+
+Report file SHA-256 (`results/sft/redteam/`):
+
+| File | SHA-256 |
+| --- | --- |
+| `data-manifest.json` | `62d3c0d9480e3e61a385880806ddc697bfb55c20811baf7d7c6093a4ee89a143` |
+| `dev.json` | `80df764566672ca690f3f85c951e2c43706988eb125d4e88f4a35d08fb835d26` |
+| `dev-messy.json` | `67bf71d08c54fd3f8275035f0450602a0752e5cf9482a6ced6cbd788c773e5b9` |
+| `dev-hard.json` | `796ae5f78b8bf6878a26421c20088df7f0c8c90af1297efae765edb982c1f58a` |
+| `general-base.json` | `448fecb81627a6b9502bb2938638649a4563f97c9d852256ee28b35b90106289` |
+| `general-tuned.json` | `d9be0aba7a9f7776d61b05f279a33f5858c05a7f7da9be7e057559954670c907` |
+| `generation-meta.json` | `bb45fbf3cb8a9281b483270a3e0e78fb3b9b2bf4011dfce524ef943b7a937c1b` |
+| `mining-report.json` | `f423cf28b505cbe3c93320c57ffa297820dfac2d23e1381a91cdda3d423ecc0c` |
