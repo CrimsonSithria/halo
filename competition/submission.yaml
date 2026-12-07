@@ -81,8 +81,8 @@ result:
   # and 128k.
   points:
     - {label: "dev / careful", baseline: 0.111, value: 1.0}
-    - {label: "dev-messy / plain", baseline: 0.093, value: 0.926}
-    - {label: "dev-hard / plain", baseline: 0.0, value: 0.0}
+    - {label: "dev-messy / plain", baseline: 0.093, value: 0.981}
+    - {label: "dev-hard / plain", baseline: 0.0, value: 0.333}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -107,9 +107,9 @@ optimization:
 finetune:
   checkpoint: ""
   recipe: "training/ministral-sft.yaml"
-  command: "python training/run_sft.py --data /tmp/ward-data --config training/ministral-sft.yaml --output /tmp/ward-ministral-train"
-  dataset: "https://huggingface.co/datasets/saaaxxx/ward-watch-round2-messy/tree/1b0e82bbf59e97630a7c4b9ab043e47863048e84"
-  dataset_code: "training/ward_round2.py"
+  command: "PYTHONPATH=probe python -m training.ward_round2 --out /tmp/ward-data --messy-frac 0.3 && PYTHONPATH=probe python training/ward_retention_mix.py /tmp/ward-data /tmp/ward-mixed training/ministral-sft.yaml && python training/run_sft.py --data /tmp/ward-mixed --config training/ministral-sft.yaml --output /tmp/ward-ministral-train"
+  dataset: ""
+  dataset_code: "training/ward_retention_mix.py"
   generated_with: []    # models that generated the data, each as "<service>: <model>"
   eval_command: "python -B probe/eval_ward.py --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --revision fb3313d27dd71163eb24636a1845883489b542f2 --split dev --prompt plain --seed 20261204 20261205 20261206 --output /tmp/ward-ministral-base.json"
   eval_data: "probe/ward_splits.json"
@@ -160,12 +160,12 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
 artifacts: ["results/ministral"]
 agents: [{name: "Devin", model: "Not recorded"}]
 notes: >-
-  Round 2 messy uses 1,536 rule-engine trajectories (460 with deterministic note noise).
+  The retention recipe adds 384 pinned Databricks Dolly examples to the original
+  1,536 Round 2 messy trajectories (460 with deterministic note noise).
   Uses Ministral's native tool-call syntax. A VLM loss-mask audit showed that
   post-tool assistant calls trained and all tool results were excluded from loss.
-  No gain in strict paired accuracy on hard dev. MMLU-Pro subset accuracy
-  dropped by 3.93 percentage points; the other three headline general checks improved.
-  See results/ministral/RUN_LOG.md for job provenance and the complete dev screen.
+  Strict paired accuracy improved on hard dev, and all four general checks improved.
+  See results/ministral/RETENTION.md for job provenance and the complete dev screen.
 limitations: >-
   Synthetic benchmark, not for clinical use. The dev headline measures template learning,
   not transfer. The checkpoint is not yet public.
