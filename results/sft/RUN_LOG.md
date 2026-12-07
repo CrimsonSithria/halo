@@ -406,3 +406,48 @@ The targeted families show real but incomplete transfer. The loss on
 allowed partial sets offsets that progress, the plain hard-dev score is
 below Round 2, and hard-dev improvement over base is still below PLAN stop
 rule 2's approximately 30-point gate.
+
+## GRPO on reasoning–action consistency
+
+Continued the Round 5 plain LoRA adapter from `checkpoint-128` (not the
+submitted Round 2 messy adapter). The base model, image, and hardware were
+unchanged: Qwen revision `cdbee75f17c01a7cc42f958dc650907174af0554`,
+`public.ecr.aws/whitecircle/halo:hopper-1.3.0`, one H200 at $5/hr.
+The [recipe](../../training/README.md#ward-watch-consistency-grpo) uses
+single-turn Halo offline GRPO groups scored by the completed simulator
+episode. Strict correctness pays 1, increased to 1.2 for grounded
+pre-action reasoning consistent with the calls. Malformed or invalid
+tool interactions and token caps pay -1; other incorrect or incomplete
+episodes pay 0. No hard-dev or test cases are rollout inputs.
+
+The [first smoke](https://huggingface.co/jobs/saaaxxx/6b166e575f905d980064286d)
+(`1dfa24e194fb5421582ec567885280d45d39cee3`, smoke seed `20261223`)
+ended before any optimizer steps: all 80 groups were duplicates within
+the group, and all 480 episodes got 1.2. There were no malformed calls
+or cap hits. The collector correctly refused the zero-advantage groups.
+It used 467 running seconds ($0.65 estimated GPU cost). The revised
+recipe adds counterfactual branches using sampled reasoning and tool
+calls from the opposite training twin, including swapping just one
+part so that the action and reasoning terms can be tested separately.
+
+The [contrast smoke](https://huggingface.co/jobs/saaaxxx/6b1670a55f905d9800642a59)
+(`455ecb24`) returned `COMPLETED` in 839 running seconds ($1.17).
+It retained all 80 groups on 64 cases; no exact or near matches were
+found across eight held-out comparisons. Grouped JSONL SHA-256:
+`3a80ec701b09283509ebf954ffbbb8bbcf51f3b222afefdd15aeeac851fcfca6`.
+The 720 branch scores were 479 at 1.2, 77 at 1.0, and 164 at 0. All
+positive branches passed strict correctness without malformed calls or caps.
+In one glucose-review branch, substituting the wrong review time before
+the correct call dropped reward from 1.2 to 1.0; continuing monitoring
+incorrectly scored 0 even with the right stated review time. The
+temperature sample also got 0 for skipping the needed rescore or claiming
+no correction when attempting one. The smoke finished 10 optimizer steps,
+changed the trainable adapter digest, and saved `checkpoint-10` with
+optimizer state. No evaluation split was scored during either smoke.
+
+Seed adapter weight-file SHA-256:
+`afe9ff843fbfaf69e04268569b6dd10bfb5b1110bdf8634c52b29a5b60909e69`.
+The [full job](https://huggingface.co/jobs/saaaxxx/6b1674105f905d9800643294)
+uses the same recipe from the Round 5 seed (not from the smoke adapter),
+training-data seed `20261222` and 64 pairs per family. No promotion
+decision is made until the matched Ward and general evaluations finish.
