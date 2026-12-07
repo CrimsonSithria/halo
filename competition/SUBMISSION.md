@@ -25,8 +25,11 @@ passed 52/54 messy-dev pairs under either prompt, but hard dev was only 13/54
 plain and 5/54 careful. Rounds 3 and 4 scored lower on both hard-dev prompts.
 Round 5 improved correction and timing pairs but lost the partial-set gains:
 it scored 12/54 plain and 8/54 careful. Round 2 messy remains the fallback.
-The [run log](../results/sft/RUN_LOG.md) links per-case evidence and general
-checks for other adapters; the fallback itself has no completed general check.
+The [fallback's general check](https://huggingface.co/jobs/saaaxxx/6b15ffbadccc34da945bfe27)
+improved on the same-job base for IFEval strict (425/541 → 446/541),
+MMLU-Pro subset (115/280 → 128/280), GSM8K subset (164/200 → 176/200), and
+the BFCL simple tool-call proxy (91/100 → 92/100). The
+[run log](../results/sft/RUN_LOG.md) records settings and evidence.
 
 ## Reproduce
 

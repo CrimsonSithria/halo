@@ -144,9 +144,39 @@ template dev. All hard-dev gains came from permitted partial sets (13/18 plain,
 5/18 careful). Oxygen supersession and pre/post-set doctor reviews remained
 0/18 on each prompt. Worse, the noisy arm continued monitoring on every one of
 the 36 hard-dev cases requiring escalation; the clean arm missed 35/36 plain
-and 36/36 careful. Hard transfer therefore still fails stop rule 2. No new
-general-capability scores were measured for these adapters; the prior
-adapter's screens do not establish that either new arm retains those scores.
+and 36/36 careful. Hard transfer therefore still fails stop rule 2.
+
+### Round 2 messy fallback: general-capability check
+
+[HF job `6b15ffbadccc34da945bfe27`](https://huggingface.co/jobs/saaaxxx/6b15ffbadccc34da945bfe27)
+completed in 1,653 running seconds on one H200 in
+`public.ecr.aws/whitecircle/halo:hopper-1.3.0`: approximately **$2.30**
+at $5/hour, excluding storage. No training ran.
+
+The job compared the pinned Qwen base to the published Round 2 messy
+adapter at revision `b2a31f978778bc06d43e841574b59aa91cc79b0d`. It used
+`probe/run_general.sh` and the existing seed (`20261213`), dataset and
+scorer revisions, prompts, greedy decoding, token limits, and batch size
+from `probe/eval_general.py`. Both arms used identical ordered items.
+
+| General screen | Same-job base | Round 2 messy | Change |
+| --- | ---: | ---: | ---: |
+| IFEval, prompt-level strict | 425/541 | 446/541 | +3.88 pp |
+| MMLU-Pro, fixed subset | 115/280 | 128/280 | +4.64 pp |
+| GSM8K, fixed subset | 164/200 | 176/200 | +6.00 pp |
+| BFCL v3 simple, Hermes-call proxy | 91/100 | 92/100 | +1.00 pp |
+
+None of the four measured screens declined, so the fallback did not
+trigger stop rule 4. This does not change the hard-dev verdict. The clean
+Round 2 adapter was not evaluated here.
+
+Summaries were recomputed from the per-item reports in the private
+`hf://buckets/saaaxxx/ward-watch-runs/entry-public/general` directory:
+
+| Report | SHA-256 |
+| --- | --- |
+| `general-base.json` | `04b5bae4b88d820f7e95e5927166708a5c7168a519e5ec3a6aab8d022a3bdc13` |
+| `general-tuned.json` | `dc4a09e2c540aff57ffcdb453a54f4382037e6e2e75f8c44d434d713f04c33a8` |
 
 ## Round 3: composed policy rules
 

@@ -167,11 +167,15 @@ notes: >-
   1/54 and 3/54 for Round 3, 0/54 and 1/54 for Round 4, and 12/54 and 8/54 for
   Round 5. Round 5 gained on correction and timing pairs but passed no
   allowed-partial pairs. Round 2 messy remains the fallback.
+  The fallback general evaluation at https://huggingface.co/jobs/saaaxxx/6b15ffbadccc34da945bfe27
+  compared same-job base to Round 2 messy: IFEval strict 425/541 to 446/541,
+  MMLU-Pro subset 115/280 to 128/280, GSM8K subset 164/200 to 176/200, and
+  BFCL simple tool-call proxy 91/100 to 92/100.
 limitations: >-
   Synthetic benchmark, not for clinical use. The dev headline measures template learning,
   not transfer. Superseding readings and doctor-review timing remain known failure modes.
-  There is no completed general-capability screen for this adapter; the linked general
-  results apply to other adapters.
+  The general checks use fixed items and the BFCL score is a tool-call proxy,
+  not the official leaderboard evaluation.
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
