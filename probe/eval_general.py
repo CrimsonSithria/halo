@@ -11,8 +11,8 @@ from pathlib import Path
 from string import ascii_uppercase
 from urllib.request import urlopen
 
-from eval_ward import DEFAULT_MODEL, QWEN_REVISION
-from run_model import HFModel, parse_hermes
+from eval_ward import DEFAULT_MODEL, MODEL_REVISIONS
+from run_model import FORMATS, HFModel, parse_hermes, tool_format_for
 
 SEED = 20261213
 IFEVAL = "966cd89545d6b6acfd7638bc708b98261ca58e84"
@@ -29,8 +29,8 @@ def read_jsonl(repo, revision, path):
         return [json.loads(line) for line in response if line.strip()]
 
 
-def bfcl_score(text, gold):
-    _, calls, malformed = parse_hermes(text)
+def bfcl_score(text, gold, parse=parse_hermes):
+    _, calls, malformed = parse(text)
     if malformed or len(calls) != 1:
         return False
     name, args = calls[0]
@@ -89,7 +89,7 @@ def messages(name, row):
     return [{"role": "user", "content": prompt}], None
 
 
-def score(name, row, response):
+def score(name, row, response, parse=parse_hermes):
     if name == "ifeval":
         from lm_eval.tasks.ifeval.utils import process_results  # noqa: PLC0415
 
@@ -100,25 +100,34 @@ def score(name, row, response):
     if name == "gsm8k":
         answer = gsm_answer(response)
         return {"correct": answer is not None and answer == gsm_answer(row["answer"])}
-    return {"correct": bfcl_score(response, row["gold"])}
+    return {"correct": bfcl_score(response, row["gold"], parse)}
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--model", default=DEFAULT_MODEL)
+    ap.add_argument("--revision")
     ap.add_argument("--adapter")
+    ap.add_argument("--adapter-revision")
     ap.add_argument("--output", required=True, type=Path)
     args = ap.parse_args()
+    if args.adapter_revision and not args.adapter:
+        ap.error("--adapter-revision requires --adapter")
     import nltk  # noqa: PLC0415
     from transformers import set_seed  # noqa: PLC0415
 
     for name in ("punkt", "punkt_tab"):
         nltk.download(name, quiet=True, raise_on_error=True)
     set_seed(SEED)
-    model = HFModel(DEFAULT_MODEL, 32, "hermes", revision=QWEN_REVISION, adapter=args.adapter)
+    fmt = tool_format_for(args.model)
+    revision = args.revision or MODEL_REVISIONS.get(args.model)
+    model = HFModel(
+        args.model, 32, fmt, revision=revision, adapter=args.adapter, adapter_revision=args.adapter_revision
+    )
     report = {
         "seed": SEED,
-        "model": DEFAULT_MODEL,
-        "revision": QWEN_REVISION,
+        "model": args.model,
+        "revision": revision,
         "adapter": args.adapter,
         "batch_size": 32,
         "do_sample": False,
@@ -127,6 +136,8 @@ def main():
         "dataset_revisions": {"ifeval": IFEVAL, "mmlu-pro": MMLU, "gsm8k": GSM, "bfcl-v3-simple": BFCL},
         "checks": {},
     }
+    if args.adapter_revision:
+        report["adapter_revision"] = args.adapter_revision
     for label, rows in cases():
         prompts = [model.render(*messages(label, row)) for row in rows]
         responses = model.generate(prompts, LIMITS[label])
@@ -134,7 +145,7 @@ def main():
             {
                 "id": row.get("id", row.get("question_id", row.get("key"))),
                 "response": response,
-                **score(label, row, response),
+                **score(label, row, response, FORMATS[fmt]["parse"]),
             }
             for row, response in zip(rows, responses, strict=True)
         ]

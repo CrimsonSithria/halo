@@ -38,7 +38,62 @@ def log(*parts):
 
 
 def tool_format_for(model_id):
-    return "gemma4" if "gemma-4" in model_id.lower() else "hermes"
+    model_id = model_id.lower()
+    if "ministral-3-" in model_id:
+        return "mistral"
+    return "gemma4" if "gemma-4" in model_id else "hermes"
+
+
+MISTRAL_TOOL_CALL = "[TOOL_CALLS]"
+MISTRAL_RESPONSE_MARKER = "[/INST]"
+MISTRAL_CALL_HEADER = re.compile(r"\s*([\w.\-]+)\s*\[ARGS\]\s*")
+
+
+def parse_mistral(text):
+    calls, content, malformed, start = [], [], 0, 0
+    decoder = json.JSONDecoder()
+    while (marker := text.find(MISTRAL_TOOL_CALL, start)) != -1:
+        content.append(text[start:marker])
+        start = marker + len(MISTRAL_TOOL_CALL)
+        header = MISTRAL_CALL_HEADER.match(text, start)
+        if header:
+            try:
+                args, end = decoder.raw_decode(text, header.end())
+                if isinstance(args, dict):
+                    calls.append((header.group(1), args))
+                    start = end
+                    continue
+            except ValueError:
+                pass
+        malformed += 1
+        next_marker = text.find(MISTRAL_TOOL_CALL, start)
+        start = next_marker if next_marker != -1 else len(text)
+    content.append(text[start:])
+    return "".join(content).strip(), calls, malformed
+
+
+def write_mistral(calls):
+    return "".join(f"{MISTRAL_TOOL_CALL}{name}[ARGS]{json.dumps(args)}" for name, args in calls)
+
+
+def mistral_ward_template(template):
+    tool_result = "{{- '[TOOL_RESULTS]' ~ message['content']|string ~ '[/TOOL_RESULTS]' }}"
+    if template.count(tool_result) != 1:
+        raise ValueError("Expected exactly one Ministral tool-result render expression")
+    return template.replace(
+        tool_result,
+        tool_result + "\n"
+        "{%- if (loop.last and add_generation_prompt) or "
+        "(not loop.last and loop.nextitem['role'] == 'assistant') %}"
+        "{{- '[/INST]' }}{%- endif %}",
+    )
+
+
+def render_prompt(tokenizer, messages, tools, fmt):
+    kwargs = {}
+    if fmt == "mistral" and messages[-1]["role"] == "tool":
+        kwargs["chat_template"] = mistral_ward_template(tokenizer.chat_template)
+    return tokenizer.apply_chat_template(messages, tools=tools, add_generation_prompt=True, tokenize=False, **kwargs)
 
 
 # ------------------------------------------------------------ hermes (Qwen) calls
@@ -171,6 +226,13 @@ def write_gemma4(calls):
 
 FORMATS = {
     "hermes": {"parse": parse_hermes, "write": write_hermes, "keep_special": False, "stops": (), "end": ""},
+    "mistral": {
+        "parse": parse_mistral,
+        "write": write_mistral,
+        "keep_special": True,
+        "stops": ("</s>", "[TOOL_RESULTS]", "[INST]"),
+        "end": "</s>",
+    },
     "gemma4": {
         "parse": parse_gemma4,
         "write": write_gemma4,
@@ -204,6 +266,11 @@ class HFModel:
         from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: PLC0415
 
         self.torch, self.batch_size, self.fmt, self.device = torch, batch_size, fmt, device
+        model_class = AutoModelForCausalLM
+        if tool_format_for(model_id) == "mistral":
+            from transformers import AutoModelForImageTextToText  # noqa: PLC0415
+
+            model_class = AutoModelForImageTextToText
         self.tok = AutoTokenizer.from_pretrained(model_id, revision=revision)
         self.tok.padding_side = "left"
         if self.tok.pad_token_id is None:
@@ -218,7 +285,7 @@ class HFModel:
         ]
         for i, kwargs in enumerate(attempts):
             try:
-                self.model, info = AutoModelForCausalLM.from_pretrained(
+                self.model, info = model_class.from_pretrained(
                     model_id, revision=revision, output_loading_info=True, **kwargs
                 )
                 break
@@ -253,7 +320,7 @@ class HFModel:
         )
 
     def render(self, messages, tools=None):
-        return self.tok.apply_chat_template(messages, tools=tools, add_generation_prompt=True, tokenize=False)
+        return render_prompt(self.tok, messages, tools, self.fmt)
 
     def generate(self, prompts, max_new_tokens, episodes=None):
         torch, out = self.torch, [None] * len(prompts)
@@ -291,14 +358,14 @@ class HFModel:
 class DryRun:
     """Stands in for the model: follows the rule engine and writes in the model's own format."""
 
-    def __init__(self, tokenizer_dir, fmt):
+    def __init__(self, tokenizer_dir, fmt, *, revision=None):
         from transformers import AutoTokenizer  # noqa: PLC0415
 
-        self.tok, self.fmt = AutoTokenizer.from_pretrained(tokenizer_dir), fmt
+        self.tok, self.fmt = AutoTokenizer.from_pretrained(tokenizer_dir, revision=revision), fmt
         self.generated_tokens, self.longest_prompt = 0, 0
 
     def render(self, messages, tools=None):
-        text = self.tok.apply_chat_template(messages, tools=tools, add_generation_prompt=True, tokenize=False)
+        text = render_prompt(self.tok, messages, tools, self.fmt)
         self.longest_prompt = max(self.longest_prompt, len(self.tok(text, add_special_tokens=False)["input_ids"]))
         return text
 
@@ -350,6 +417,10 @@ class DryRun:
                     tokenize=False,
                 )
                 start = max(text.rfind("<|turn>model"), text.rfind("<|im_start|>assistant"))
+                if self.fmt == "mistral":
+                    start = text.rindex(MISTRAL_RESPONSE_MARKER) + len(MISTRAL_RESPONSE_MARKER)
+                    text = clean_output(text[start:], self.fmt, self.tok.pad_token)
+                    start = 0
                 _, parsed, malformed = FORMATS[self.fmt]["parse"](text[start:])
                 assert malformed == 0 and norm(parsed) == norm([[n, a] for n, a in calls]), (text[start:], parsed)
                 checked += len(calls)
@@ -393,12 +464,13 @@ class Episode:
             )
 
 
-def run_ward(model, cases, prompt_name, prefetch, max_turns, max_new_tokens, *, build_prompt=None):
+def run_ward(model, cases, prompt_name, prefetch, max_turns, max_new_tokens, *, build_prompt=None, trace_pairs=0):
     parse = FORMATS[model.fmt]["parse"]
     episodes = [
         Episode(case, build_prompt(case, prompt_name) if build_prompt else wp.SYSTEM_PROMPTS[prompt_name], prefetch)
         for case in cases
     ]
+    traces = {e: [] for e in episodes[: 2 * trace_pairs]}
     for turn in range(max_turns):
         active = [e for e in episodes if not e.done]
         if not active:
@@ -407,6 +479,8 @@ def run_ward(model, cases, prompt_name, prefetch, max_turns, max_new_tokens, *, 
         outputs = model.generate(prompts, max_new_tokens, episodes=active)
         for episode, text in zip(active, outputs, strict=False):
             content, calls, malformed = parse(text)
+            if episode in traces:
+                traces[episode].append({"reply": text, "calls": calls, "malformed": malformed})
             episode.turns += 1
             episode.malformed += malformed
             if calls:
@@ -428,6 +502,8 @@ def run_ward(model, cases, prompt_name, prefetch, max_turns, max_new_tokens, *, 
         )
         if episode.malformed:
             row["strict_ok"] = False
+        if episode in traces:
+            row["transcript"] = traces[episode]
         rows.append(row)
     return rows
 
@@ -529,7 +605,7 @@ def run_heb(model, heb_dir, condition, split, max_new_tokens):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="Qwen/Qwen3-4B-Instruct-2507")
-    ap.add_argument("--tool-format", default="auto", choices=["auto", "hermes", "gemma4"])
+    ap.add_argument("--tool-format", default="auto", choices=("auto", *FORMATS))
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--tokenizer", help="tokenizer directory for --dry-run")
     ap.add_argument("--n-per-type", type=int, default=3)
