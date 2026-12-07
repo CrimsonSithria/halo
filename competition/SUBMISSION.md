@@ -2,7 +2,7 @@
 
 - Track: `ft-mistral`
 - Model: `mistralai/Ministral-3-8B-Instruct-2512-BF16` at `fb3313d2`
-- Best-use tracks: none
+- Best-use tracks: `modal`
 - Team lead: @CrimsonSithria
 - Intended public fork branch: `ft-mistral` (draft; not published)
 
@@ -67,6 +67,11 @@ generator, data recipe, and evaluator. The mix uses
 [Databricks Dolly 15k](https://huggingface.co/datasets/databricks/databricks-dolly-15k)
 at `bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a`, under CC BY-SA 3.0.
 Final third-party credits await confirmation from the team lead.
+
+## Platforms used
+
+- **Modal**: 1x H200 GPU running `public.ecr.aws/whitecircle/halo:hopper-1.3.0` (`ap-qIEkljgXC6iHFZ161qb76q`) with private volume `ward-ministral-retention` for the winning Ministral-3-8B + Databricks Dolly 15k retention SFT run and Ward Watch / general-capability evaluations.
+- **Hugging Face Jobs**: 1x H200 GPU runs for the initial Ministral-3-8B SFT baseline and earlier learning-rate/rank retention sweeps (details and costs in `results/ministral/RETENTION.md`).
 
 ## Limits
 
