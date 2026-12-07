@@ -10,20 +10,40 @@
 
 Ward Watch tests whether a model can read synthetic notes, charts and local
 policies and take exactly the required observation and escalation actions.
-This entry applies language-tower LoRA with Halo SFT to the existing Round 2
-messy rule-engine trajectories, plus context-grounded summarization and
+This entry applies language-tower LoRA with Halo SFT to the 1,536 Round 2
+messy rule-engine trajectories, plus 384 context-grounded summarization and
 extraction examples from Databricks Dolly 15k. Deterministic note noise
-preserves the gold actions. Ward Watch renders and scores native Ministral tool calls. The Halo
-collator audit verified that tool results are masked and assistant calls
-after tool results are trained.
+preserves the gold actions. Ward Watch renders and scores native Ministral
+tool calls, and the Halo collator audit verified that tool results are masked
+and post-tool assistant calls are trained.
 
 ## Results
 
 Strict paired accuracy requires both twins to pass exact tool-action grading.
-Across three greedy dev repeats, plain dev improved from 3.7% to 100% and
-messy dev from 9.3% to 98.1%. Hard dev improved from 0% to 33.3%.
-See the [retention run log](../results/ministral/RETENTION.md) for settings,
-dev results, general screens, costs, and evidence.
+Across three greedy dev repeats with 0.00 spread, the `dolly-v1` adapter
+improved plain dev from 3.7% to 100.0% (careful 11.1% to 100.0%), messy dev
+from 9.3% to 98.1% (53/54 pairs), and hard dev from 0.0% to 33.3% (18/54
+pairs), clearing the 30-point transfer gate. All 18 hard-dev passes came from
+`allowed_partial` (18/18), while `oxygen_supersession` and `post_set_plan`
+remained at 0/18.
+
+Round 1 dropped MMLU-Pro by 3.93 pp (131/280 to 120/280), and three HF Jobs
+retention ablations (`lr3e5`, `r16`, `lr1e5`) failed to recover all four
+screens while keeping messy dev above 90%. Adding the 384 pinned Dolly rows
+with zero lexical overlap against the general screens improved every check
+over the same-job base: IFEval strict 299/541 to 307/541, MMLU-Pro subset
+131/280 to 134/280, GSM8K subset 118/200 to 147/200, and BFCL v3 simple proxy
+86/100 to 94/100.
+
+Compared with our companion `ft-hf` entry on branch `work` (Qwen3-4B Round 2
+messy at 100.0% dev, 96.3% messy dev, 24.1% hard dev BF16 and 13.0% hard dev
+in 4-bit `Q4_K_M` CPU) and three frontier cloud models scored via Baseten
+Model APIs (`DeepSeek-V4-Pro-0813` 81.5% / 85.2% / 46.3%, `GLM-5.4` 51.9% /
+53.7% / 31.5%, and `Nemotron-3-Ultra-550B` 50.0% / 37.0% / 0.0% strict),
+Ministral `dolly-v1` leads on messy dev and trails only `DeepSeek-V4-Pro-0813`
+on strict hard dev. See the
+[retention run log](../results/ministral/RETENTION.md) for settings, dev
+results, general screens, costs, and evidence.
 
 ## Reproduce
 
@@ -37,8 +57,8 @@ Run on one H200 in `public.ecr.aws/whitecircle/halo:hopper-1.3.0`. For the
 tuned run, add `--adapter` pointing at the checkpoint and change the output
 path. The manifest's training command generates Round 2 messy, adds the
 pinned Dolly rows, and trains the adapter. The mix ran on Modal using
-one H200; the earlier adapter and retention comparisons used HF Jobs.
-This draft does not publish the adapter or the mixed dataset.
+one H200 ($5.08 estimated); the earlier adapter and retention comparisons used
+HF Jobs. This draft does not publish the adapter or the mixed dataset.
 
 ## What it builds on
 
@@ -46,14 +66,14 @@ Halo's SFT runner, the pinned Ministral base, and the team's Ward Watch
 generator, data recipe, and evaluator. The mix uses
 [Databricks Dolly 15k](https://huggingface.co/datasets/databricks/databricks-dolly-15k)
 at `bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a`, under CC BY-SA 3.0.
-Final third-party credits await
-confirmation from the team lead.
+Final third-party credits await confirmation from the team lead.
 
 ## Limits
 
 This is a synthetic benchmark artifact, not for clinical use. Plain dev
-measures template learning; it does not establish transfer to new policies
-or clinical settings. The BFCL result is a simple tool-call proxy.
+measures template learning, and `dolly-v1` still misses `oxygen_supersession`
+and `post_set_plan` under strict grading. The BFCL result is a simple
+tool-call proxy.
 
 ## Acknowledgment
 
