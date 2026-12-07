@@ -406,3 +406,133 @@ The targeted families show real but incomplete transfer. The loss on
 allowed partial sets offsets that progress, the plain hard-dev score is
 below Round 2, and hard-dev improvement over base is still below PLAN stop
 rule 2's approximately 30-point gate.
+
+## GRPO on reasoning–action consistency
+
+Continued the Round 5 plain LoRA adapter from `checkpoint-128` (not the
+submitted Round 2 messy adapter). The base model, image, and hardware were
+unchanged: Qwen revision `cdbee75f17c01a7cc42f958dc650907174af0554`,
+`public.ecr.aws/whitecircle/halo:hopper-1.3.0`, one H200 at $5/hr.
+The [recipe](../../training/README.md#ward-watch-consistency-grpo) uses
+single-turn Halo offline GRPO groups scored by the completed simulator
+episode. Strict correctness pays 1, increased to 1.2 for grounded
+pre-action reasoning consistent with the calls. Malformed or invalid
+tool interactions and token caps pay -1; other incorrect or incomplete
+episodes pay 0. No hard-dev or test cases are rollout inputs.
+
+The [first smoke](https://huggingface.co/jobs/saaaxxx/6b166e575f905d980064286d)
+(`1dfa24e194fb5421582ec567885280d45d39cee3`, smoke seed `20261223`)
+ended before any optimizer steps: all 80 groups were duplicates within
+the group, and all 480 episodes got 1.2. There were no malformed calls
+or cap hits. The collector correctly refused the zero-advantage groups.
+It used 467 running seconds ($0.65 estimated GPU cost). The revised
+recipe adds counterfactual branches using sampled reasoning and tool
+calls from the opposite training twin, including swapping just one
+part so that the action and reasoning terms can be tested separately.
+
+The [contrast smoke](https://huggingface.co/jobs/saaaxxx/6b1670a55f905d9800642a59)
+(`455ecb24`) returned `COMPLETED` in 839 running seconds ($1.17).
+It retained all 80 groups on 64 cases; no exact or near matches were
+found across eight held-out comparisons. Grouped JSONL SHA-256:
+`3a80ec701b09283509ebf954ffbbb8bbcf51f3b222afefdd15aeeac851fcfca6`.
+The 720 branch scores were 479 at 1.2, 77 at 1.0, and 164 at 0. All
+positive branches passed strict correctness without malformed calls or caps.
+In one glucose-review branch, substituting the wrong review time before
+the correct call dropped reward from 1.2 to 1.0; continuing monitoring
+incorrectly scored 0 even with the right stated review time. The
+temperature sample also got 0 for skipping the needed rescore or claiming
+no correction when attempting one. The smoke finished 10 optimizer steps,
+changed the trainable adapter digest, and saved `checkpoint-10` with
+optimizer state. No evaluation split was scored during either smoke.
+
+Seed adapter weight-file SHA-256:
+`afe9ff843fbfaf69e04268569b6dd10bfb5b1110bdf8634c52b29a5b60909e69`.
+The [full job](https://huggingface.co/jobs/saaaxxx/6b1674105f905d9800643294)
+returned `COMPLETED` in 4,063 running seconds ($5.64 estimated GPU cost).
+Source: `455ecb244243661d13d744f1346759f71397809b`. It used the Round 5
+seed (not the smoke adapter), training-data seed `20261222`, 64 pairs
+per family, and `--messy-frac 0.3`. The 512 cases yielded 640 non-tied
+groups. There were zero exact or near case matches in all eight audited
+evaluation splits; the frozen test splits were not scored.
+
+- Case SHA-256: `b2f406c979c4e281247739eac32ee4d597e4551c2a06877808d7249cc69b53bc`.
+- Grouped JSONL SHA-256: `c683acca203a67f4c576f5dbd9475091256e4fdfc308a94bafdbbf630295d452`.
+- Scores: 3,838 at 1.2, 636 at 1.0, and 1,284 at 0; no malformed calls,
+  invalid tool interactions, or token/turn cap hits. Every positive
+  branch passed strict correctness. Natural samples got 1.2 in
+  3,837/3,840 cases; the three failures all continued monitoring on a
+  covered glucose-order case and called a later review “predating” the
+  set. Twin-derived branches supplied 1,281 of the 1,284 zero rewards
+  and all 636 correctness-only rewards. This made the offline groups
+  trainable, but the contrasts are mostly constructed, not naturally
+  sampled errors; they do not establish improved reasoning on held-out data.
+- A total of 320 optimizer steps ran, and the trainable parameter
+  digest changed from `36d3a1267a5e1f0eb62e47add5636100fb30a7113a088ff9d2b2c9f88b68b79c`
+  to `d578ce02efffea97fdded30cd0848eaad7a9a983fd4f1ce1c9fadab18c9894d7`.
+  Checkpoints were saved every 25 steps with the last two
+  (`checkpoint-300`, `checkpoint-320`) retained. The final adapter
+  weight-file SHA-256 is
+  `66229ce0fa696ac92f0369a2605cc7575af5ca233211269ee02debf70c4fb402`.
+  Checkpoints, final adapter, and raw rollouts are outside Git in
+  `hf://buckets/saaaxxx/ward-watch-runs/ward-grpo/full`.
+
+### GRPO Ward evaluation
+
+The unchanged evaluator ran both prompts on seeds `20261204`,
+`20261205`, and `20261206` with greedy decoding, batch 32, seven
+turns, and 320 new tokens per turn. All scores below are strict pairs,
+plain / careful, and held on each seed (0.0 pp spread).
+
+| Split | Round 2 messy | Round 5 seed | GRPO | GPU seconds |
+| --- | ---: | ---: | ---: | ---: |
+| [Dev](https://huggingface.co/jobs/saaaxxx/6b16840edccc34da945cd43f), template check | 54/54 / 54/54 | 52/54 / 52/54 | 43/54 / 42/54 | 523 |
+| [Messy dev](https://huggingface.co/jobs/saaaxxx/6b16840e5f905d980064444b) | 52/54 / 52/54 | 52/54 / 53/54 | 47/54 / 42/54 | 520 |
+| [Hard dev](https://huggingface.co/jobs/saaaxxx/6b16840e5f905d980064444c) | 13/54 / 5/54 | 12/54 / 8/54 | 3/54 / 0/54 | 483 |
+
+There were zero recorded malformed calls, token cap hits, and turn cap
+hits across all 18 runs. On hard dev, oxygen supersession fell from
+9/18 / 7/18 with Round 5 to 2/18 / 0/18; review timing fell from
+3/18 / 1/18 to 1/18 / 0/18; allowed partial sets remained at zero,
+requesting observations in all 18 permitted partial-set cases on both
+prompts. The model continued monitoring in 9/18 plain and 15/18 careful
+pre-set review cases that required escalation. These are saved action
+traces, not full pre-action generations; they cannot show whether the
+model's reasoning agreed with its calls.
+
+### GRPO general checks and promotion verdict
+
+The [general eval](https://huggingface.co/jobs/saaaxxx/6b16840edccc34da945cd43e)
+returned `COMPLETED` in 1,728 running seconds. It used the unchanged
+pinned evaluator, dataset revisions, and ordered items. Compare GRPO
+to its same-job base; the two historical adapters are reference scores,
+not additional arms of this job.
+
+| Check | Same-job base | Round 2 messy | Round 5 seed | GRPO |
+| --- | ---: | ---: | ---: | ---: |
+| IFEval, prompt-level strict | 426/541 | 446/541 | 438/541 | 439/541 |
+| MMLU-Pro, fixed subset | 115/280 | 128/280 | 125/280 | 125/280 |
+| GSM8K, fixed subset | 164/200 | 176/200 | 168/200 | 170/200 |
+| BFCL v3 simple, Hermes-call proxy | 91/100 | 92/100 | 93/100 | 93/100 |
+
+All four checks improved over the same-job base, but three remained below
+Round 2 messy. **Do not promote GRPO.** It lost to both Round 2 messy and
+Round 5 on hard dev for both prompts and regressed on both easier splits.
+Round 2 messy remains the submitted entry; the competition manifest and
+judge command were not changed. The run shows that the reward distinguished
+correctness from consistency on the generated contrasts, not that optimizing
+it improved out-of-template policy reading. Total GPU time was 8,623 seconds
+($11.98 estimated at $5/hr, excluding storage), including both smokes, full
+training, and all four eval jobs.
+
+The per-case and per-item reports are stored under
+`hf://buckets/saaaxxx/ward-watch-runs/ward-grpo` (outside Git). Validation
+recomputed the Ward summaries and aggregates for all 18 runs and the
+general scores from saved rows. Report file SHA-256:
+
+| File | SHA-256 |
+| --- | --- |
+| `grpo-dev.json` | `2e751eedae52d23f482302f52b9a4ad6f215b31d37e4cbb06a57032ccfcb525d` |
+| `grpo-dev-messy.json` | `26ad25f0d4794e07ce3b466295f4dc31a102db8cc7ba8ed8a7c1e2da7d85b5b2` |
+| `grpo-dev-hard.json` | `8052fd3c95578e18e79d7fcb19bb388f8577e751d58febf35b9f12928fadf3e7` |
+| `general-base.json` | `448fecb81627a6b9502bb2938638649a4563f97c9d852256ee28b35b90106289` |
+| `general-tuned.json` | `820df875e13fc2e2d92d67bf04aeda98a6d55803e77e4a8c96dbd919048b7e46` |

@@ -123,3 +123,42 @@ set. Tool calls still come from the rule engine. On all rows, the assistant
 states the set time, review coverage, and whether a correction applies
 in the same turn as its first rescore or action. The reasoning text precedes the
 Hermes call; it does not introduce another turn or change the evaluation prompt.
+
+## Ward Watch consistency GRPO
+
+Continue the Round 5 `checkpoint-128` PEFT adapter against the same pinned
+Qwen3-4B base. Run in the Halo Hopper image with one H200:
+
+```bash
+bash training/run_grpo.sh /scratch/ward-grpo/smoke /path/to/round5/checkpoint-128 smoke
+bash training/run_grpo.sh /scratch/ward-grpo/full /path/to/round5/checkpoint-128 full
+```
+
+This uses Halo's **offline GRPO** because Ward Watch is a multi-turn tool
+environment and no rollout-server pair is required for this experiment. The
+collector samples six continuations of each shared prefix from the Round 5
+policy. It also replays the opposite twin's sampled turn, and swaps the sampled
+reasoning and tool calls between twins to create additional off-policy
+branches. These are scored on the current case, not on the opposite twin.
+Prefixes contain the observation, note, and order responses, and
+corrected cases also supply a second prefix after the oracle rescore. The model
+samples subsequent turns to finish each episode, but only its first sampled
+assistant turn is passed to the trainer as a completion. Tool responses and
+other prefix tokens do not receive policy gradient. Identical-reward groups
+are excluded and duplicate first turns are collapsed with their mean episode
+reward. The KL anchor is the unadapted Qwen policy; it is not Round 5.
+
+Rewards are `-1` for malformed calls, invalid tool interactions, or token
+caps, `0` for incomplete or incorrect episodes, `1` for strict rule-engine
+correctness and `1.2` if the correct episode also states the correct set
+time, review time and coverage, and correction applicability before acting.
+The bonus requires the actual action sequence to agree, so a plausible
+explanation cannot earn more than the right action.
+
+The data use freshly seeded Round 5 analogue contrasts and `--messy-frac 0.3`
+on whole pairs. Hard dev and test families are not used as rollout inputs;
+held-out splits are used only in the pre-collection overlap audit. The
+output directory contains the seed-adapter digests, data manifest, sampled
+turn traces, grouped training examples, and adapter checkpoints. Review
+the smoke traces before starting the full run. Keep Round 2 messy as the
+submitted entry unless hard dev improves with general checks holding.
