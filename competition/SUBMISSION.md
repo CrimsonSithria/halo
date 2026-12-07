@@ -1,45 +1,57 @@
-# Submission
+# Ward Watch: policy-conditioned observation review
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
-
-## Track
-
-- Track: ft-hf
-- Model: Qwen/Qwen3-4B-Instruct-2507
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
+- Track: `ft-hf`
+- Model: `Qwen/Qwen3-4B-Instruct-2507`
+- Best-use tracks: none
 - Team lead: @CrimsonSithria
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Intended public fork branch: `work` (not yet published)
 
-## What changed and why
+## Method
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Ward Watch tests whether a model can read synthetic notes, charts and local
+policies and take exactly the required observation and escalation actions.
+We trained a LoRA adapter with Halo SFT on paired rule-engine trajectories:
+replay from the original generator plus new policy and timing variants.
+Deterministic note perturbations add shorthand, typos and dictation noise
+without changing gold actions. Training and eval splits were audited for overlap.
 
-## Result
+## Results
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Strict paired accuracy requires both twins to pass exact tool-action grading.
+In the [public-image judge check](https://huggingface.co/jobs/saaaxxx/6b15fd9fdccc34da945bf317),
+the base passed 1/54 and the adapter passed 54/54 on each of three plain dev
+repeats. Ordinary dev measures template learning, not generalization. Round 2 messy
+passed 52/54 messy-dev pairs under either prompt, but hard dev was only 13/54
+plain and 5/54 careful. Rounds 3 and 4 scored lower on both hard-dev prompts.
+Round 5 improved correction and timing pairs but lost the partial-set gains:
+it scored 12/54 plain and 8/54 careful. Round 2 messy remains the fallback.
+The [run log](../results/sft/RUN_LOG.md) links per-case evidence and general
+checks for other adapters; the fallback itself has no completed general check.
 
-## How to reproduce
+## Reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+python -B probe/eval_ward.py --split dev --prompt plain --seed 20261204 20261205 20261206 --adapter saaaxxx/ward-watch-round2-messy --adapter-revision b2a31f978778bc06d43e841574b59aa91cc79b0d --output /tmp/ward-round2-tuned.json
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+Run on one H200 in `public.ecr.aws/whitecircle/halo:hopper-1.3.0`; measured
+tuned runtime was 3.92 minutes. No credentials, installation, or uploads are needed.
+For the base, run the same evaluator without the adapter flags. For retraining,
+regenerate the Round 2 messy mix at `/tmp/ward-round2-data` with
+`PYTHONPATH=probe python -m training.ward_round2 --out /tmp/ward-round2-data --messy-frac 0.3`
+and run the manifest's training command.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+Halo's SFT runner and the pinned Qwen base. Final third-party credits await
+confirmation from the team lead.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+The adapter still misses superseding readings and reviews that predate the
+triggering observation set. It is a synthetic benchmark artifact, not for
+clinical use.
 
 ## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
 - Rules read and accepted by: @CrimsonSithria, 2026-12-07
