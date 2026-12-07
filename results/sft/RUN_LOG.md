@@ -281,3 +281,98 @@ trigger stop rule 4.
 | MMLU-Pro, fixed subset | 115/280 | 128/280 | +4.64 pp |
 | GSM8K, fixed subset | 164/200 | 176/200 | +6.00 pp |
 | BFCL v3 simple, Hermes-call proxy | 91/100 | 94/100 | +3.00 pp |
+
+## Round 5: evidence checkpoints and single-timestamp twins
+
+Round 5 trained a rank-64 LoRA from the same pinned Qwen base. The data
+uses 1,536 Round 2 messy replay rows, preserving their inputs, tool calls,
+and tool responses, plus 512 new rows (128 each for glucose and output
+order reviews and pressure and temperature amendments). Within each new
+pair, only the time in one note changes. A doctor review before versus
+after the set flips eligibility for the supplemental order; a measurement
+from the current versus an earlier set flips correction applicability.
+None of the hard-dev families were used in training.
+
+Every trajectory states the observation set time, review coverage, and
+correction applicability before a rescore or action. The checkpoint is
+assistant text before the Hermes call in the same turn; no extra
+inference turn, prompt instruction, or grading change is required.
+
+The [data manifest](round5/data-manifest.json) records training data seed
+`20261218`, replay seed `20261215`, 2,048 rows, and 614 noisy rows
+(`--messy-frac 0.3`). JSONL SHA-256:
+`e12e6b04d14905c88c3a5c420600140dcadef195ac039f0368805934bcbce82b`.
+The eight overlap comparisons found zero exact or near matches at the
+0.90 threshold (max 0.2036). Frozen test data was audited, not scored.
+
+Training and evaluation source: `184f045e384b60f406eb1d2300d8f954445cded5`.
+All jobs used one H200 on `public.ecr.aws/whitecircle/halo:hopper-1.3.0` and
+Qwen revision `cdbee75f17c01a7cc42f958dc650907174af0554`; the training
+seed was `20261211`. Preflight found a longest rendered row of 2,929
+tokens against the 4,096 cap. On the audited row, Halo trained 30 reasoning
+and 101 tool-call tokens while masking 761 tool-response tokens. The
+10-step smoke saved its adapter and ran two dev pairs under each prompt
+without malformed calls or token/turn caps (0/2 strict pairs on both
+prompts). The full run then saved `checkpoint-128`.
+
+| Job | HF job ID | Timeout | Running time | Est. cost at $5/h |
+| --- | --- | ---: | ---: | ---: |
+| Preflight, smoke, train | [6b15f2f8dccc34da945bd11d](https://huggingface.co/jobs/saaaxxx/6b15f2f8dccc34da945bd11d) | 25 min | 559 s | $0.78 |
+| Dev | [6b15f5375f905d9800636079](https://huggingface.co/jobs/saaaxxx/6b15f5375f905d9800636079) | 25 min | 500 s | $0.69 |
+| Messy dev | [6b15f5375f905d9800636077](https://huggingface.co/jobs/saaaxxx/6b15f5375f905d9800636077) | 25 min | 464 s | $0.64 |
+| Hard dev | [6b15f5375f905d980063607a](https://huggingface.co/jobs/saaaxxx/6b15f5375f905d980063607a) | 25 min | 421 s | $0.58 |
+| Reasoning trace sample | [6b15f5365f905d9800636070](https://huggingface.co/jobs/saaaxxx/6b15f5365f905d9800636070) | 8 min | 169 s | $0.23 |
+| General capability | [6b15f5365f905d9800636075](https://huggingface.co/jobs/saaaxxx/6b15f5365f905d9800636075) | 55 min | 1,673 s | $2.32 |
+
+All six jobs returned `COMPLETED`. Total estimated GPU cost was $5.26
+from 3,786 running seconds, excluding storage.
+
+Strict paired accuracy, plain / careful. Round 5 used unchanged evaluation
+prompts, parser, and decoding with greedy seeds `20261204`, `20261205`, and
+`20261206`. Every split/prompt score was identical across seeds. Round 2
+messy figures are historical and used one seed.
+
+| Split | Round 2 messy | Round 4 | Round 5 |
+| --- | ---: | ---: | ---: |
+| Dev (template check) | 54/54 / 54/54 | 53/54 / 53/54 | [52/54 / 52/54](round5/dev.json) |
+| Messy dev | 52/54 / 52/54 | 52/54 / 52/54 | [52/54 / 53/54](round5/dev-messy.json) |
+| Hard dev | 13/54 / 5/54 | 0/54 / 1/54 | [12/54 / 8/54](round5/dev-hard.json) |
+
+Hard-dev strict pairs were 9/18 plain and 7/18 careful for oxygen
+supersession, 3/18 and 1/18 for review timing, and 0/18 on both prompts
+for allowed partial sets. Compared with Round 2 messy, the two targeted
+families improved from zero while allowed-partial accuracy fell from
+13/18 plain and 5/18 careful. Round 5 missed 18/36 plain and 22/36 careful
+required escalations, down from 36/36 on both prompts for Round 2 messy.
+It still continued incorrectly on 15/18 plain and 17/18 careful cases
+whose doctor review predated the set.
+
+There were zero malformed calls and zero token or turn cap hits in all
+18 official runs. The separate trace sample used the first two hard
+pairs from each targeted family at one seed and both prompts. In all
+16 sampled case/prompt traces the unchanged Hermes parser preserved the
+set-time, review, and correction text before the first mutating tool
+call. All four sampled pre-set doctor-review traces called
+`continue_monitoring` despite saying the review did not cover the set.
+Three gave the correct review time; the fourth cited 14:08 and called
+it earlier than 13:55. The model can state the comparison without
+applying it, and it can also state the comparison incorrectly. The
+official reports retain calls and counters but not all raw generations.
+
+General screens compared the [same-job base](round5/general-base.json)
+with [Round 5](round5/general-tuned.json) on identical ordered items
+and settings. None declined, so the measured screens did not trigger
+stop rule 4.
+
+| General screen | Base | Round 5 | Change |
+| --- | ---: | ---: | ---: |
+| IFEval, prompt-level strict | 425/541 | 438/541 | +2.40 pp |
+| MMLU-Pro, fixed subset | 115/280 | 125/280 | +3.57 pp |
+| GSM8K, fixed subset | 164/200 | 168/200 | +2.00 pp |
+| BFCL v3 simple, Hermes-call proxy | 91/100 | 93/100 | +2.00 pp |
+
+**Keep Round 2 messy as the fallback entry; do not advance Round 5 to RL.**
+The targeted families show real but incomplete transfer. The loss on
+allowed partial sets offsets that progress, the plain hard-dev score is
+below Round 2, and hard-dev improvement over base is still below PLAN stop
+rule 2's approximately 30-point gate.
