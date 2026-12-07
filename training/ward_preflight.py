@@ -72,11 +72,31 @@ def mask_audit(tok, row):
             raise ValueError(f"No {tag} spans found in {row['id']}")
         return sum(sizes)
 
-    return {
+    result = {
         "row": row["id"],
         "tool_call_tokens_trained": check("tool_call", False),
         "tool_response_tokens_masked": check("tool_response", True),
     }
+    reasons = {
+        message["content"]
+        for message in row["messages"]
+        if message["role"] == "assistant" and message["content"].startswith("Observation set: ")
+    }
+    if reasons:
+        indices = []
+        for reason in reasons:
+            for match in re.finditer(re.escape(reason), text):
+                indices.extend(
+                    i
+                    for i, (start, end) in enumerate(tokens["offset_mapping"])
+                    if match.start() <= start < end <= match.end()
+                )
+            if reason not in text:
+                raise ValueError(f"Reasoning checkpoint lost on render in {row['id']}")
+        if not indices or any(labels[i] == -100 for i in indices):
+            raise ValueError(f"Incorrect loss mask on reasoning checkpoint in {row['id']}")
+        result["reasoning_tokens_trained"] = len(indices)
+    return result
 
 
 def main():
