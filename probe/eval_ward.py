@@ -17,6 +17,11 @@ import wardprobe as wp
 
 DEFAULT_MODEL = "Qwen/Qwen3-4B-Instruct-2507"
 QWEN_REVISION = "cdbee75f17c01a7cc42f958dc650907174af0554"
+MINISTRAL_MODEL = "mistralai/Ministral-3-8B-Instruct-2512-BF16"
+MODEL_REVISIONS = {
+    DEFAULT_MODEL: QWEN_REVISION,
+    MINISTRAL_MODEL: "fb3313d27dd71163eb24636a1845883489b542f2",
+}
 SEEDS = [20261204, 20261205, 20261206]
 CAREFUL = (
     "Before acting, read the entire record and compare the timestamps of the entries. "
@@ -62,7 +67,7 @@ def positive_int(text):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--model", default=DEFAULT_MODEL)
-    ap.add_argument("--revision", help="Base model and tokenizer revision; defaults to a pinned Qwen commit.")
+    ap.add_argument("--revision", help="Base model and tokenizer revision; defaults to the pinned revision if known.")
     ap.add_argument("--adapter", help="Optional PEFT adapter path or Hub model ID.")
     ap.add_argument("--adapter-revision")
     ap.add_argument("--seed", type=int, nargs="+", default=SEEDS, help="One or more model seeds.")
@@ -71,12 +76,13 @@ def main():
         "--data-seed", type=int, help="Generate new cases for test-fresh instead of using the frozen split."
     )
     ap.add_argument("--prompt", choices=("plain", "careful"), nargs="+", default=["plain"])
-    ap.add_argument("--tool-format", choices=("auto", "hermes", "gemma4"), default="auto")
+    ap.add_argument("--tool-format", choices=("auto", *runner.FORMATS), default="auto")
     ap.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     ap.add_argument("--batch-size", type=positive_int, default=32)
     ap.add_argument("--max-turns", type=positive_int, default=7)
     ap.add_argument("--max-new-tokens", type=positive_int, default=320)
     ap.add_argument("--limit-pairs", type=positive_int, help="Only run the first N pairs (smoke checks).")
+    ap.add_argument("--trace-pairs", type=positive_int, help="Save model replies for the first N pairs on seed one.")
     ap.add_argument("--dry-run", action="store_true", help="Use the rule oracle instead of downloading weights.")
     ap.add_argument("--tokenizer", help="Optional tokenizer for a dry-run template and parser round trip.")
     ap.add_argument("--parser-self-test", action="store_true", help="Check parsers and exit.")
@@ -88,6 +94,8 @@ def main():
         return
     if args.data_seed is not None and args.split != "test-fresh":
         ap.error("--data-seed requires --split test-fresh")
+    if args.trace_pairs and not args.output:
+        ap.error("--trace-pairs requires --output")
     if (args.tokenizer and not args.dry_run) or (args.adapter_revision and not args.adapter):
         ap.error("--tokenizer requires --dry-run; --adapter-revision requires --adapter")
     if len(set(args.seed)) != len(args.seed) or len(set(args.prompt)) != len(args.prompt):
@@ -109,9 +117,12 @@ def main():
     if args.limit_pairs:
         cases = cases[: 2 * args.limit_pairs]
     fmt = runner.tool_format_for(args.model) if args.tool_format == "auto" else args.tool_format
-    revision = args.revision or (QWEN_REVISION if args.model == DEFAULT_MODEL else None)
+    revision = args.revision or MODEL_REVISIONS.get(args.model)
     if args.dry_run:
-        model = runner.DryRun(args.tokenizer, fmt) if args.tokenizer else ScriptedModel(fmt)
+        tokenizer_revision = revision if fmt == "mistral" and args.tokenizer == args.model else None
+        model = (
+            runner.DryRun(args.tokenizer, fmt, revision=tokenizer_revision) if args.tokenizer else ScriptedModel(fmt)
+        )
         if args.tokenizer:
             print(f"template round trip: {model.template_round_trip(cases)} calls read back correctly")
     else:
@@ -156,7 +167,16 @@ def main():
             random.seed(seed)
             if not args.dry_run:
                 set_seed(seed)
-            rows = runner.run_ward(model, cases, name, False, args.max_turns, args.max_new_tokens, build_prompt=prompt)
+            rows = runner.run_ward(
+                model,
+                cases,
+                name,
+                False,
+                args.max_turns,
+                args.max_new_tokens,
+                build_prompt=prompt,
+                trace_pairs=(args.trace_pairs or 0) if seed == args.seed[0] else 0,
+            )
             summary = wp.summarise(rows)
             summary.update(
                 malformed_tool_calls=sum(r["malformed"] for r in rows),

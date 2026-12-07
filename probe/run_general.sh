@@ -4,6 +4,7 @@ set -euo pipefail
 source_dir=$(dirname "$0")
 root=$1
 adapter=$2
+shift 2
 deps=$(mktemp -d)
 trap 'rm -rf "$deps"' EXIT
 scorer="$deps/lm_eval/tasks/ifeval"
@@ -14,5 +15,5 @@ for file in instructions.py instructions_registry.py instructions_util.py utils.
 done
 uv pip install --target "$deps" langdetect==1.0.9 immutabledict==4.2.1 nltk==3.9.2
 export PYTHONPATH="$deps${PYTHONPATH:+:$PYTHONPATH}"
-python "$source_dir/eval_general.py" --output "$root/general-base.json"
-python "$source_dir/eval_general.py" --adapter "$adapter" --output "$root/general-tuned.json"
+python "$source_dir/eval_general.py" --output "$root/general-base.json" "$@"
+python "$source_dir/eval_general.py" --adapter "$adapter" --output "$root/general-tuned.json" "$@"
