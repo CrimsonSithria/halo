@@ -5,9 +5,10 @@ import argparse
 import hashlib
 import json
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from random import Random
+from statistics import mean
 
 import eval_ward
 import run_model as runner
@@ -90,19 +91,51 @@ def branch(case, stage, prompt):
     return episode
 
 
+def counterfactuals(own, twin):
+    own_reason, own_tag, own_tools = own.partition("<tool_call>")
+    twin_reason, twin_tag, twin_tools = twin.partition("<tool_call>")
+    if not own_tag or not twin_tag:
+        return []
+    return list(dict.fromkeys([twin, own_reason + twin_tag + twin_tools, twin_reason + own_tag + own_tools]))
+
+
 def collect(model, cases):
-    specs = [
-        (case, stage, "plain" if i % 4 < 2 else "careful")
-        for i, case in enumerate(cases)
-        for stage in (("first", "after_rescore") if case["facts"].get("corrections") else ("first",))
-    ]
-    for start in range(0, len(specs), 8):
-        block = specs[start : start + 8]
-        episodes = [branch(*spec) for spec in block for _ in range(GROUP_SIZE)]
-        prompts = [model.render(ep.messages, wp.TOOLS) for ep in episodes]
+    for start in range(0, len(cases), 4):
+        block = [
+            (case, stage, "plain" if i < 2 else "careful")
+            for i, case in enumerate(cases[start : start + 4])
+            for stage in (("first", "after_rescore") if case["facts"].get("corrections") else ("first",))
+        ]
+        sampled = [branch(*spec) for spec in block for _ in range(GROUP_SIZE)]
+        prompts = [model.render(ep.messages, wp.TOOLS) for ep in sampled]
         if max(map(len, model.tok(prompts, add_special_tokens=False)["input_ids"])) > MAX_PROMPT:
             raise ValueError("GRPO prefix exceeds the prompt budget")
-        first = model.generate(prompts, MAX_NEW, episodes=episodes)
+        natural = model.generate(prompts, MAX_NEW, episodes=sampled)
+        samples = [slice(i * GROUP_SIZE, (i + 1) * GROUP_SIZE) for i in range(len(block))]
+        proposals = [
+            next(
+                (
+                    t
+                    for t, ep in zip(natural[s], sampled[s], strict=True)
+                    if not ep.token_limit_turns and "<tool_call>" in t
+                ),
+                "",
+            )
+            for s in samples
+        ]
+        first, episodes, segments, sources = [], [], [], []
+        for i, (case, stage, prompt) in enumerate(block):
+            twin_idx = next(
+                j
+                for j, (other, other_stage, _) in enumerate(block)
+                if other_stage == "first" and other["pair_id"] == case["pair_id"] and other["id"] != case["id"]
+            )
+            alternatives = counterfactuals(proposals[i], proposals[twin_idx])
+            segments.append(slice(len(first), len(first) + GROUP_SIZE + len(alternatives)))
+            first.extend(natural[samples[i]] + alternatives)
+            episodes.extend(sampled[samples[i]] + [branch(case, stage, prompt) for _ in alternatives])
+            sources.extend(["sample"] * GROUP_SIZE + ["twin"] * len(alternatives))
+
         capped = [bool(episode.token_limit_turns) for episode in episodes]
         traces = [[text] for text in first]
         trace_by_episode = dict(zip(episodes, traces, strict=True))
@@ -117,10 +150,10 @@ def collect(model, cases):
                 trace_by_episode[episode].append(text)
                 episode.malformed += take_turn(episode, text)
         for i, (case, stage, _) in enumerate(block):
-            segment = slice(i * GROUP_SIZE, (i + 1) * GROUP_SIZE)
+            segment = segments[i]
             yield (
                 {
-                    "prompt": prompts[segment.start],
+                    "prompt": prompts[i * GROUP_SIZE],
                     "completions": first[segment],
                     "rewards": [score(episode) for episode in episodes[segment]],
                 },
@@ -129,6 +162,7 @@ def collect(model, cases):
                     "family": case["type"],
                     "stage": stage,
                     "traces": traces[segment],
+                    "sources": sources[segment],
                     "capped_first": capped[segment],
                     "strict": [wp.grade(ep.case, ep.env)["strict_ok"] for ep in episodes[segment]],
                     "malformed": [ep.malformed for ep in episodes[segment]],
@@ -192,7 +226,11 @@ def main():
             # EOS is reserved by Halo's offline trainer. Do not teach capped completions to stop.
             lengths = model.tok(row["completions"], add_special_tokens=False)["input_ids"]
             mask = [0 < len(ids) < MAX_NEW and not cap for ids, cap in zip(lengths, meta["capped_first"], strict=True)]
-            kept = [(c, r) for c, r, ok in zip(row["completions"], row["rewards"], mask, strict=True) if ok]
+            by_completion = defaultdict(list)
+            for completion, reward, keep in zip(row["completions"], row["rewards"], mask, strict=True):
+                if keep:
+                    by_completion[completion].append(reward)
+            kept = [(completion, mean(scores)) for completion, scores in by_completion.items()]
             rewards.update(row["rewards"])
             groups["sampled"] += 1
             inspect.write(json.dumps({**meta, "completions": row["completions"], "rewards": row["rewards"]}) + "\n")
@@ -200,11 +238,11 @@ def main():
                 row["completions"], row["rewards"] = map(list, zip(*kept, strict=True))
                 stream.write(json.dumps(row) + "\n")
                 groups["retained"] += 1
-    if not groups["retained"]:
-        raise ValueError("No non-tied rollout groups")
     report.update(groups=dict(groups), rewards=dict(rewards), sha256=hashlib.sha256(path.read_bytes()).hexdigest())
     (args.out / "manifest.json").write_text(json.dumps(report, indent=2) + "\n")
     print("GRPO_ROLLOUTS", json.dumps(report), flush=True)
+    if not groups["retained"]:
+        raise ValueError("No non-tied rollout groups")
 
 
 if __name__ == "__main__":

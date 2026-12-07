@@ -137,12 +137,16 @@ bash training/run_grpo.sh /scratch/ward-grpo/full /path/to/round5/checkpoint-128
 This uses Halo's **offline GRPO** because Ward Watch is a multi-turn tool
 environment and no rollout-server pair is required for this experiment. The
 collector samples six continuations of each shared prefix from the Round 5
-policy. Prefixes contain the observation, note, and order responses, and
+policy. It also replays the opposite twin's sampled turn, and swaps the sampled
+reasoning and tool calls between twins to create additional off-policy
+branches. These are scored on the current case, not on the opposite twin.
+Prefixes contain the observation, note, and order responses, and
 corrected cases also supply a second prefix after the oracle rescore. The model
 samples subsequent turns to finish each episode, but only its first sampled
 assistant turn is passed to the trainer as a completion. Tool responses and
 other prefix tokens do not receive policy gradient. Identical-reward groups
-are excluded. The KL anchor is the unadapted Qwen policy; it is not Round 5.
+are excluded and duplicate first turns are collapsed with their mean episode
+reward. The KL anchor is the unadapted Qwen policy; it is not Round 5.
 
 Rewards are `-1` for malformed calls, invalid tool interactions, or token
 caps, `0` for incomplete or incorrect episodes, `1` for strict rule-engine

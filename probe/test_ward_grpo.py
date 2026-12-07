@@ -53,3 +53,20 @@ class WardGRPOTests(unittest.TestCase):
         grpo.take_turn(episode, tool_call + "\n" + grpo.prior.reason(case))
         grpo.take_turn(episode, "DONE")
         self.assertEqual(grpo.score(episode), 1.0)
+
+    def test_transplanted_twin_actions_and_claims_are_scored_on_current_case(self):
+        case = next(case for case in self.cases if case.get("review_evidence"))
+        twin = next(c for c in self.cases if c["pair_id"] == case["pair_id"] and c["id"] != case["id"])
+        texts = [
+            grpo.prior.reason(c)
+            + "\n"
+            + grpo.runner.write_hermes(grpo.wp.oracle_next(grpo.branch(c, "first", "plain").env))
+            for c in (case, twin)
+        ]
+        rewards = []
+        for text in [texts[0], *grpo.counterfactuals(*texts)]:
+            episode = grpo.branch(case, "first", "plain")
+            episode.malformed += grpo.take_turn(episode, text)
+            grpo.take_turn(episode, "DONE")
+            rewards.append(grpo.score(episode))
+        self.assertEqual(rewards, [1.2, 0.0, 0.0, 1.0])
