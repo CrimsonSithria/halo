@@ -9,8 +9,9 @@ transformers, which is how a judge's rerun on the Halo image would run it.
     python run_model.py --model google/gemma-4-26B-A4B-it --batch-size 16 --heb-dir heb
     python run_model.py --dry-run --tokenizer DIR --heb-dir heb     # no GPU needed
 
-Two tool-call formats are read: the JSON-in-tags form Qwen writes ("hermes")
-and Gemma 4's own call:name{...} form ("gemma4").
+Tool-call formats include Qwen's JSON-in-tags ("hermes"), Gemma 4's
+call:name{...} ("gemma4"), and Ministral 3's [TOOL_CALLS]name[ARGS]{...}
+("mistral").
 
 --dry-run replaces the model with a scripted agent that follows the rule
 engine and writes in the model's own format, so the chat template, the
