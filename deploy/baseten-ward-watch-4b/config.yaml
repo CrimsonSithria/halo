@@ -1,0 +1,32 @@
+model_name: ward-watch-qwen3-4b-round2
+base_image:
+  image: vllm/vllm-openai:v0.11.0
+docker_server:
+  start_command: >-
+    sh -c "python3 -c \"from huggingface_hub import snapshot_download;
+    snapshot_download('saaaxxx/ward-watch-round2-messy',
+    revision='b2a31f978778bc06d43e841574b59aa91cc79b0d',
+    local_dir='/tmp/ward-watch-round2')\" &&
+    exec vllm serve Qwen/Qwen3-4B-Instruct-2507
+    --revision cdbee75f17c01a7cc42f958dc650907174af0554
+    --enable-lora
+    --lora-modules ward-watch-round2=/tmp/ward-watch-round2
+    --max-lora-rank 64
+    --enable-auto-tool-choice
+    --tool-call-parser hermes
+    --max-model-len 8192
+    --dtype bfloat16
+    --host 0.0.0.0
+    --port 8000"
+  readiness_endpoint: /health
+  liveness_endpoint: /health
+  predict_endpoint: /v1/chat/completions
+  server_port: 8000
+resources:
+  accelerator: L4
+  use_gpu: true
+runtime:
+  predict_concurrency: 16
+model_metadata:
+  tags:
+    - openai-compatible
