@@ -4,7 +4,7 @@
 - Model: `mistralai/Ministral-3-8B-Instruct-2512-BF16` at `fb3313d2`
 - Best-use tracks: `modal`
 - Team lead: @CrimsonSithria
-- Intended public fork branch: `ft-mistral` (draft; not published)
+- Branch of the public fork that holds the final code: `ft-mistral`
 
 ## Method
 
