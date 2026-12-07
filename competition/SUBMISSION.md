@@ -11,9 +11,9 @@
 Ward Watch tests whether a model can read synthetic notes, charts and local
 policies and take exactly the required observation and escalation actions.
 This entry applies language-tower LoRA with Halo SFT to the existing Round 2
-messy rule-engine trajectories: replay from the original generator plus new
-policy and timing variants. Deterministic note noise preserves the gold
-actions. Ward Watch renders and scores native Ministral tool calls. The Halo
+messy rule-engine trajectories, plus context-grounded summarization and
+extraction examples from Databricks Dolly 15k. Deterministic note noise
+preserves the gold actions. Ward Watch renders and scores native Ministral tool calls. The Halo
 collator audit verified that tool results are masked and assistant calls
 after tool results are trained.
 
@@ -21,9 +21,8 @@ after tool results are trained.
 
 Strict paired accuracy requires both twins to pass exact tool-action grading.
 Across three greedy dev repeats, plain dev improved from 3.7% to 100% and
-messy dev from 9.3% to 92.6%. Both arms scored 0% on hard dev. This is
-evidence of template learning, not robust transfer.
-See the [Ministral run log](../results/ministral/RUN_LOG.md) for settings,
+messy dev from 9.3% to 98.1%. Hard dev improved from 0% to 33.3%.
+See the [retention run log](../results/ministral/RETENTION.md) for settings,
 dev results, general screens, costs, and evidence.
 
 ## Reproduce
@@ -36,14 +35,18 @@ python -B probe/eval_ward.py --model mistralai/Ministral-3-8B-Instruct-2512-BF16
 
 Run on one H200 in `public.ecr.aws/whitecircle/halo:hopper-1.3.0`. For the
 tuned run, add `--adapter` pointing at the checkpoint and change the output
-path. To retrain, regenerate the Round 2 messy mix with
-`PYTHONPATH=probe python -m training.ward_round2 --out /tmp/ward-data --messy-frac 0.3`
-and run the manifest's training command. This draft does not publish the adapter.
+path. The manifest's training command generates Round 2 messy, adds the
+pinned Dolly rows, and trains the adapter. The mix ran on Modal using
+one H200; the earlier adapter and retention comparisons used HF Jobs.
+This draft does not publish the adapter or the mixed dataset.
 
 ## What it builds on
 
 Halo's SFT runner, the pinned Ministral base, and the team's Ward Watch
-generator, data recipe, and evaluator. Final third-party credits await
+generator, data recipe, and evaluator. The mix uses
+[Databricks Dolly 15k](https://huggingface.co/datasets/databricks/databricks-dolly-15k)
+at `bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a`, under CC BY-SA 3.0.
+Final third-party credits await
 confirmation from the team lead.
 
 ## Limits
