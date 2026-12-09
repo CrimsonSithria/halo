@@ -693,3 +693,86 @@ matching its emitted tool call(s), plus a 1-line post-rescore verification turn.
   plain), and `verify-v1` regressed BFCL (`83/100` vs `92/100`).
   `competition/submission.yaml` and `competition/SUBMISSION.md` were left
   unchanged. Adapter weights remain on Modal volume `ward-verify-runs`.
+
+## Temporal-ordering SFT (Modal H200, continued from Qwen Round 2 messy)
+
+Following the PR #25 activation probe finding that Round 2's `dev-hard`
+escalation misses are absent from its internal representations, ran one
+continual SFT round (`training/ward_temporal.py`,
+`training/qwen-temporal-sft.yaml`, `training/modal_temporal_sft.py`) on Modal
+H200 (`ap-2CnAr63DBBk9TWsattK7H6`, ephemeral `modal run`, stopped on exit,
+capped at 4 concurrent GPUs) using `public.ecr.aws/whitecircle/halo:hopper-1.3.0`.
+Unlike `verify-v1`/`v2`, this round preserved Round 2's exact concise
+`data.trajectory` output format and standard `splits.policy_text` (no extra
+`Local instruction:` clauses or multi-line reasoning templates).
+
+- Starting checkpoint: `Qwen/Qwen3-4B-Instruct-2507` (`cdbee75f17c01a7cc42f958dc650907174af0554`)
+  with Round 2 messy adapter `saaaxxx/ward-watch-round2-messy` (`b2a31f978778bc06d43e841574b59aa91cc79b0d`).
+- Training set: 2,304 rows (data seed `20261233`, JSONL SHA-256
+  `b88ac7c58307589f9f8b9eef97c7d0f738be38fbdcd961b73ea05c9c90a69dd8`): 1,536
+  Round 2 messy replay rows (replay seed `20261215`) plus 768 new varied
+  free-text temporal-ordering rows across four twin families
+  (`o2_state_timeline` 256, `review_order_timing` 256,
+  `vital_amendment_timing` 128, `composed_o2_and_review` 128; 30% messy notes,
+  690 noisy rows). No `dev-hard` or frozen test rows were used in training;
+  the [data manifest](temporal/data-manifest.json) recorded 0 exact and 0 near
+  matches across all 8 eval/test splits (`max_similarity <= 0.2036`, 0 shared
+  notes with `dev-hard`).
+- Preflight + Halo completion-only mask audit passed (`max_len=2871 <= 4096`;
+  101 tool-call tokens trained, 761 tool-response tokens masked). Ran a 10-step
+  smoke followed by 1 full epoch (`144` steps, lr `3e-5` cosine, warmup `15`,
+  mean train loss `0.0034`, wall time `1,465.3s` on 1x H200;
+  [train-meta.json](temporal/train-meta.json)).
+- Evaluated on 4 parallel Modal H200s (`dev` `460.5s`, `dev-messy` `477.7s`,
+  `dev-hard` `408.7s`, `general` `1,612.9s`; greedy Hermes, batch 32, 3 seeds
+  `20261204/20261205/20261206`, plain + careful prompts, 0.0 pp seed spread,
+  zero malformed calls / turn-cap / token-cap hits across all 18 runs).
+
+| Split (strict paired, plain / careful) | Round 2 messy | `temporal-v1` | Report |
+| --- | ---: | ---: | --- |
+| Dev | 54/54 / 54/54 (100.0% / 100.0%) | 54/54 / 54/54 (100.0% / 100.0%) | [dev.json](temporal/dev.json) |
+| Messy dev | 52/54 / 52/54 (96.3% / 96.3%) | 50/54 / 50/54 (92.6% / 92.6%) | [dev-messy.json](temporal/dev-messy.json) |
+| Hard dev | 13/54 / 5/54 (24.1% / 9.3%) | 7/54 / 2/54 (13.0% / 3.7%) | [dev-hard.json](temporal/dev-hard.json) |
+
+- On `dev-messy`, non-strict paired accuracy reached `54/54` (`100.0%`) on both
+  prompts, while strict paired dropped by 2 pairs (`oxygen_uncharted` `0/3`,
+  `value_in_note_high` `2/3`).
+- On held-out `dev-hard`, `oxygen_supersession` and `post_set_plan` remained at
+  `0/18` on both prompts (`allowed_partial`: `7/18` plain, `2/18` careful).
+  Missed escalations remained `35/36` (`97.2%`) plain and `34/36` (`94.4%`)
+  careful, with `18` invented corrections on `oxygen_supersession` air twins.
+
+### Temporal-ordering general checks and promotion verdict
+
+| Check | Same-job base | Round 2 messy | `temporal-v1` | Change vs base |
+| --- | ---: | ---: | ---: | ---: |
+| IFEval, prompt-level strict | 425/541 | 446/541 | 440/541 | +2.77 pp |
+| MMLU-Pro, fixed subset | 115/280 | 128/280 | 126/280 | +3.93 pp |
+| GSM8K, fixed subset | 164/200 | 176/200 | 174/200 | +5.00 pp |
+| BFCL v3 simple, Hermes-call proxy | 91/100 | 92/100 | 92/100 | +1.00 pp |
+
+- All four general checks improved over the same-job base
+  ([general-base.json](temporal/general-base.json),
+  [general-tuned.json](temporal/general-tuned.json)), and preserving Round 2's
+  format kept BFCL at `92/100` (matching Round 2 messy vs `verify-v1`'s
+  `83/100`).
+- **Promotion verdict: keep Round 2 messy.** `temporal-v1` matched Round 2 on
+  `dev` (`54/54`) and BFCL (`92/100`) but regressed strict paired accuracy on
+  `dev-messy` (`50/54` vs `52/54`) and held-out `dev-hard` (`7/54` / `2/54` vs
+  `13/54` / `5/54`), leaving both temporal-ordering `dev-hard` families at
+  `0/18`. `competition/submission.yaml` (`final_review: false`) and
+  `competition/SUBMISSION.md` remain unchanged, nothing was published, and
+  adapter weights stay on Modal volume `ward-temporal-runs`.
+
+Report file SHA-256 (`results/sft/temporal/`):
+
+| File | SHA-256 |
+| --- | --- |
+| `data-manifest.json` | `503ec1f0c68953a2e02e40ca6013c107632aaba38de0c0e223856d7f71715d21` |
+| `dev.json` | `a64399074eda2c4c68bda808dd7b5763d1e6a7bf88afa626a9c6adcb3123ab73` |
+| `dev-messy.json` | `2a00eaf91a31908d84fab683a53513e77c33b5dfeee63277c6853329c29c7f82` |
+| `dev-hard.json` | `a3006f40297b1e8c47e3f251ba19fdc8e0a285b40c57ad4419c4549d1bf81f41` |
+| `eval-timings.json` | `c82c2fc6fe42d3591e2836cf03705944673197b2216207e560170ea5786913b2` |
+| `general-base.json` | `04b5bae4b88d820f7e95e5927166708a5c7168a519e5ec3a6aab8d022a3bdc13` |
+| `general-tuned.json` | `b5f62753a2015b9b8193704ea4c2237a44a694585b9737810ba6eb2680f9e91b` |
+| `train-meta.json` | `b350621c123c97ae5890f356bd202c27b481ec32abd198b6995b359e411fcd7e` |
