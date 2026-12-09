@@ -54,11 +54,11 @@ base_commit: "4a6c0a60420262c1da8de11b32277a0d1bc1581b"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""
+  command: "python -B probe/eval_ward.py --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --revision fb3313d27dd71163eb24636a1845883489b542f2 --split dev --prompt plain --seed 20261204 20261205 20261206 --adapter saaaxxx/ward-watch-ministral-dolly-v1 --adapter-revision 946094cdb9650c38bdfdc098c619cbe1f0113741 --output /tmp/ward-ministral-tuned.json"
   config: ""
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"
-  minutes: null     # how long the command takes on that hardware
+  minutes: 4.53     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -105,10 +105,10 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""
+  checkpoint: "https://huggingface.co/saaaxxx/ward-watch-ministral-dolly-v1/tree/946094cdb9650c38bdfdc098c619cbe1f0113741"
   recipe: "training/ministral-sft.yaml"
   command: "PYTHONPATH=probe python -m training.ward_round2 --out /tmp/ward-data --messy-frac 0.3 && PYTHONPATH=probe python training/ward_retention_mix.py /tmp/ward-data /tmp/ward-mixed training/ministral-sft.yaml && python training/run_sft.py --data /tmp/ward-mixed --config training/ministral-sft.yaml --output /tmp/ward-ministral-train"
-  dataset: ""
+  dataset: "https://huggingface.co/datasets/saaaxxx/ward-watch-ministral-dolly-v1/tree/b338ea617471949d73b8e45d6cdc95bf548d0e73"
   dataset_code: "training/ward_retention_mix.py"
   generated_with: []    # models that generated the data, each as "<service>: <model>"
   eval_command: "python -B probe/eval_ward.py --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --revision fb3313d27dd71163eb24636a1845883489b542f2 --split dev --prompt plain --seed 20261204 20261205 20261206 --output /tmp/ward-ministral-base.json"
@@ -165,10 +165,13 @@ notes: >-
   Uses Ministral's native tool-call syntax. A VLM loss-mask audit showed that
   post-tool assistant calls trained and all tool results were excluded from loss.
   Strict paired accuracy improved on hard dev, and all four general checks improved.
+  Verified unauthenticated in public.ecr.aws/whitecircle/halo:hopper-1.3.0 on one
+  Modal H200 (ap-lL1MOvalzDGQT7nvNm6gst): 4.53 minutes wall time, 54/54 strict
+  paired accuracy across all three plain dev seeds.
   See results/ministral/RETENTION.md for job provenance and the complete dev screen.
 limitations: >-
   Synthetic benchmark, not for clinical use. The dev headline measures template learning,
-  not transfer. The checkpoint is not yet public.
+  not transfer.
   The general checks use fixed items and the BFCL score is a tool-call proxy,
   not the official leaderboard evaluation.
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same

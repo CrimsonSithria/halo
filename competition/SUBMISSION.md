@@ -50,15 +50,23 @@ results, general screens, costs, and evidence.
 ```bash
 python -B probe/eval_ward.py --model mistralai/Ministral-3-8B-Instruct-2512-BF16 \
   --revision fb3313d27dd71163eb24636a1845883489b542f2 --split dev --prompt plain \
-  --seed 20261204 20261205 20261206 --output /tmp/ward-ministral-base.json
+  --seed 20261204 20261205 20261206 \
+  --adapter saaaxxx/ward-watch-ministral-dolly-v1 \
+  --adapter-revision 946094cdb9650c38bdfdc098c619cbe1f0113741 \
+  --output /tmp/ward-ministral-tuned.json
 ```
 
-Run on one H200 in `public.ecr.aws/whitecircle/halo:hopper-1.3.0`. For the
-tuned run, add `--adapter` pointing at the checkpoint and change the output
-path. The manifest's training command generates Round 2 messy, adds the
-pinned Dolly rows, and trains the adapter. The mix ran on Modal using
-one H200 ($5.08 estimated); the earlier adapter and retention comparisons used
-HF Jobs. This draft does not publish the adapter or the mixed dataset.
+Run on one H200 in `public.ecr.aws/whitecircle/halo:hopper-1.3.0` without Hub
+credentials (4.53 minutes wall time, 54/54 strict paired accuracy across all
+three seeds in `ap-lL1MOvalzDGQT7nvNm6gst`). Omit `--adapter` and
+`--adapter-revision` for the base model run. The manifest's training command
+generates Round 2 messy, adds the pinned Dolly rows, and trains the adapter.
+The public adapter is at
+[`saaaxxx/ward-watch-ministral-dolly-v1`](https://huggingface.co/saaaxxx/ward-watch-ministral-dolly-v1/tree/946094cdb9650c38bdfdc098c619cbe1f0113741)
+and the 1,920-row mixed training dataset is at
+[`datasets/saaaxxx/ward-watch-ministral-dolly-v1`](https://huggingface.co/datasets/saaaxxx/ward-watch-ministral-dolly-v1/tree/b338ea617471949d73b8e45d6cdc95bf548d0e73).
+The mix ran on Modal using one H200 ($5.08 estimated); the earlier adapter and
+retention comparisons used HF Jobs.
 
 ## What it builds on
 
@@ -70,7 +78,7 @@ Final third-party credits await confirmation from the team lead.
 
 ## Platforms used
 
-- **Modal**: 1x H200 GPU running `public.ecr.aws/whitecircle/halo:hopper-1.3.0` (`ap-qIEkljgXC6iHFZ161qb76q`) with private volume `ward-ministral-retention` for the winning Ministral-3-8B + Databricks Dolly 15k retention SFT run and Ward Watch / general-capability evaluations.
+- **Modal**: 1x H200 GPU running `public.ecr.aws/whitecircle/halo:hopper-1.3.0` (`ap-qIEkljgXC6iHFZ161qb76q`) with private volume `ward-ministral-retention` for the winning Ministral-3-8B + Databricks Dolly 15k retention SFT run and Ward Watch / general-capability evaluations, plus an unauthenticated public-Hub rerun check (`ap-lL1MOvalzDGQT7nvNm6gst`, 272.1s / 4.53 min).
 - **Hugging Face Jobs**: 1x H200 GPU runs for the initial Ministral-3-8B SFT baseline and earlier learning-rate/rank retention sweeps (details and costs in `results/ministral/RETENTION.md`).
 
 ## Limits

@@ -198,3 +198,9 @@ formatting differs from the raw job files. Original reports remain in git.
 | [Dolly hard dev](retention/dolly-v1/ward-dev-hard.json) | `fa5dec04ebc101d2d481367c37d4420b813e1ec986def75e039ced80a988eede` |
 | [Dolly general base](retention/dolly-v1/general-base.json) | `f192f8d7fdc537336f00c92fc55a76811a0f549cc2209a5a5b023a06e13f9446` |
 | [Dolly general tuned](retention/dolly-v1/general-tuned.json) | `d08e77778b825c8b554d8b782a0fc4277850ae1ba3a4ce58e46ae0f2bd1ae02b` |
+
+## Public Hugging Face release and unauthenticated rerun
+
+- **Adapter**: [`saaaxxx/ward-watch-ministral-dolly-v1`](https://huggingface.co/saaaxxx/ward-watch-ministral-dolly-v1/tree/946094cdb9650c38bdfdc098c619cbe1f0113741) (`adapter_model.safetensors` SHA-256 `114e47f08f3b07018b173812a37cf9da2e7257f4df29ff20247d55a2efdcfed3`).
+- **Dataset**: [`saaaxxx/ward-watch-ministral-dolly-v1`](https://huggingface.co/datasets/saaaxxx/ward-watch-ministral-dolly-v1/tree/b338ea617471949d73b8e45d6cdc95bf548d0e73) (1,920 rows, `full.jsonl` SHA-256 `7b778739e9e394e312649e7bdd6a978ae65a3d4cc5bb14186d42d746f94a560f`, CC BY-SA 3.0).
+- **Unauthenticated `run.command` check**: Modal ephemeral app [`ap-lL1MOvalzDGQT7nvNm6gst`](https://modal.com/apps/crimsonsithria/main/ap-lL1MOvalzDGQT7nvNm6gst), 1x H200 in `public.ecr.aws/whitecircle/halo:hopper-1.3.0` with no Hub tokens and a fresh `HF_HOME`. Completed in 272.08 seconds (4.53 minutes) with 100.00% ± 0.00 strict paired accuracy (54/54 across seeds `20261204`, `20261205`, `20261206`).
