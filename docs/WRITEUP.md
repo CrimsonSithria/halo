@@ -2,7 +2,7 @@
 
 Team lead: @CrimsonSithria
 
-White Circle Halo Competition: `ft-hf` on branch `ft-hf`, `ft-mistral` on branch `ft-mistral`.
+White Circle Halo Competition: `ft-hf` on branch `ft-hf`, `ft-mistral` on branch `ft-ministral`.
 
 Ward Watch tests policy-conditioned tool use: a small model must follow a written local policy over messy evidence and call exactly the actions it requires. Ward rounds are the testbed, with synthetic notes, observation charts and active orders. I fine-tuned two models with Halo LoRA SFT. On the frozen held-out test splits, which no run was tuned or selected on, the Qwen3-4B `ft-hf` entry passes 90.7% to 98.1% of strict pairs and the Ministral-3-8B `ft-mistral` entry 98.1% to 100%, against 0% to 14.8% for their bases and 77.8% to 79.6% for DeepSeek-V4-Pro. Both entries improve all four general-capability screens over their same-job bases. The 4B entry, quantized to a 2.3 GiB GGUF on CPU, beats three frontier models on strict accuracy on ordinary and messy dev. Neither entry handles two hard timing rules, and I report that below.
 
@@ -115,7 +115,7 @@ python -B probe/eval_ward.py --split dev --prompt plain --seed 20261204 20261205
 PYTHONPATH=probe python -m training.ward_round2 --out /tmp/ward-round2-data --messy-frac 0.3
 python training/run_sft.py --data /tmp/ward-round2-data --output /tmp/ward-round2-train
 
-# Retrain ft-mistral (branch ft-mistral)
+# Retrain ft-mistral (branch ft-ministral)
 PYTHONPATH=probe python -m training.ward_round2 --out /tmp/ward-data --messy-frac 0.3
 PYTHONPATH=probe python training/ward_retention_mix.py /tmp/ward-data /tmp/ward-mixed training/ministral-sft.yaml
 python training/run_sft.py --data /tmp/ward-mixed --config training/ministral-sft.yaml --output /tmp/ward-ministral-train

@@ -33,7 +33,7 @@ The [unauthenticated public-image rerun](https://huggingface.co/jobs/saaaxxx/6b1
 
 On dev and dev-messy the adapter beats three frontier models on strict accuracy, and so does its 2.3 GiB `Q4_K_M` GGUF on CPU alone: DeepSeek-V4-Pro-0813 scores 81.5% and 85.2%, GLM-5.4 51.9% and 53.7%, Nemotron-3-Ultra-550B 50.0% and 37.0%. On dev-hard DeepSeek leads at 46.3%.
 
-Nine later rounds (more policy mixes, timing-targeted SFT, red-team SFT, verify-loop SFT, distillation and two GRPO runs) failed to beat this adapter and are tabled in the writeup. A linear probe on its activations explains why the timing rules fail: the model's internal state barely separates the twins on them. The companion `ft-mistral` entry is on branch `ft-mistral`.
+Nine later rounds (more policy mixes, timing-targeted SFT, red-team SFT, verify-loop SFT, distillation and two GRPO runs) failed to beat this adapter and are tabled in the writeup. A linear probe on its activations explains why the timing rules fail: the model's internal state barely separates the twins on them. The companion `ft-mistral` entry is on branch `ft-ministral`.
 
 ## Reproduce
 
