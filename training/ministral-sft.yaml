@@ -1,0 +1,35 @@
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+model_revision: fb3313d27dd71163eb24636a1845883489b542f2
+dataset: /outputs/ward-ministral/data/full.jsonl
+conversation_field: messages
+tools_field: tools
+train_on_completions_only: true
+train_on_last_assistant_only: false
+assistant_message_template: "[/INST]"
+use_liger_kernel: false
+
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+num_train_epochs: 1.0
+learning_rate: 0.0001
+lr_scheduler_type: cosine
+warmup_steps: 32
+max_length: 4096
+packing: false
+seed: 20261211
+
+output_dir: /outputs/ward-ministral/full
+eval_strategy: "no"
+save_strategy: epoch
+save_total_limit: 1
+save_only_model: true
+logging_steps: 1
+report_to: none
+dataloader_num_workers: 0
