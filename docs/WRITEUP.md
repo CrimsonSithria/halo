@@ -4,6 +4,11 @@ Team lead: @CrimsonSithria
 
 White Circle Halo Competition: `ft-hf` on branch `ft-hf`, `ft-mistral` on branch `ft-ministral`.
 
+**Trained models (LoRA adapters, pinned):**
+
+- `ft-hf` (Qwen3-4B-Instruct-2507): [saaaxxx/ward-watch-round2-messy](https://huggingface.co/saaaxxx/ward-watch-round2-messy/tree/b2a31f978778bc06d43e841574b59aa91cc79b0d), trained on [saaaxxx/ward-watch-round2-messy](https://huggingface.co/datasets/saaaxxx/ward-watch-round2-messy/tree/1b0e82bbf59e97630a7c4b9ab043e47863048e84)
+- `ft-mistral` (Ministral-3-8B): [saaaxxx/ward-watch-ministral-dolly-v1](https://huggingface.co/saaaxxx/ward-watch-ministral-dolly-v1/tree/946094cdb9650c38bdfdc098c619cbe1f0113741), trained on [saaaxxx/ward-watch-ministral-dolly-v1](https://huggingface.co/datasets/saaaxxx/ward-watch-ministral-dolly-v1/tree/b338ea617471949d73b8e45d6cdc95bf548d0e73)
+
 Ward Watch tests policy-conditioned tool use: a small model must follow a written local policy over messy evidence and call exactly the actions it requires. Ward rounds are the testbed, with synthetic notes, observation charts and active orders. I fine-tuned two models with Halo LoRA SFT. On the frozen held-out test splits, which no run was tuned or selected on, the Qwen3-4B `ft-hf` entry passes 90.7% to 98.1% of strict pairs and the Ministral-3-8B `ft-mistral` entry 98.1% to 100%, against 0% to 14.8% for their bases and 77.8% to 79.6% for DeepSeek-V4-Pro. Both entries improve all four general-capability screens over their same-job bases. The 4B entry, quantized to a 2.3 GiB GGUF on CPU, beats three frontier models on strict accuracy on ordinary and messy dev. Neither entry handles two hard timing rules, and I report that below.
 
 ## Task
