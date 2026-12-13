@@ -1,0 +1,200 @@
+{
+  "data_seed": 20261303,
+  "pairs": 6700,
+  "rows": 13400,
+  "family_pairs": {
+    "extra_order": 250,
+    "overdue": 250,
+    "o2_and_review": 600,
+    "review_pending": 600,
+    "review_timing": 600,
+    "missing_reason": 250,
+    "amend_timing": 600,
+    "policy_overdue": 250,
+    "partial_urgent": 250,
+    "two_missing": 250,
+    "o2_timeline": 600,
+    "scale2": 250,
+    "band_display": 250,
+    "scoped_round": 600,
+    "value_in_note": 250,
+    "o2_chart_wrong": 600,
+    "interval_override": 250
+  },
+  "gold_actions": {
+    "request_obs": 3093,
+    "continue": 5587,
+    "escalate": 4720
+  },
+  "policy_styles": {
+    "sop": 2516,
+    "quick_card": 2638,
+    "faq": 2764,
+    "numbered": 2730,
+    "handbook": 2752
+  },
+  "noise_levels": {
+    "3": 3920,
+    "1": 2674,
+    "2": 5374,
+    "0": 1432
+  },
+  "fact_checked_notes": 153579,
+  "notes_equal_to_an_eval_note": 0,
+  "near_threshold": 0.9,
+  "overlap": {
+    "dev": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.1725,
+      "shared_note_occurrences": 0,
+      "note_occurrences": 1414
+    },
+    "test-fresh": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.1758,
+      "shared_note_occurrences": 0,
+      "note_occurrences": 1394
+    },
+    "test-hospitals": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.1695,
+      "shared_note_occurrences": 0,
+      "note_occurrences": 1410
+    },
+    "test-situations": {
+      "eval_cases": 12,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.1564,
+      "shared_note_occurrences": 0,
+      "note_occurrences": 158
+    },
+    "test-messy": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.172,
+      "shared_note_occurrences": 0,
+      "note_occurrences": 1410
+    },
+    "fresh": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.1814,
+      "shared_note_occurrences": 0,
+      "note_occurrences": 1436
+    },
+    "dev-hard": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.1868,
+      "shared_note_occurrences": 0,
+      "note_occurrences": 1440
+    },
+    "dev-messy": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.1719,
+      "shared_note_occurrences": 0,
+      "note_occurrences": 1414
+    }
+  },
+  "files": {
+    "sft-plain.jsonl.gz": {
+      "sha256_uncompressed": "6f4510e89ebcb6f53aaca99772f7762ee416655ab8fb826df8958a799c8706c2",
+      "bytes_uncompressed": 136452688,
+      "rows": 13400
+    },
+    "sft-reasoned.jsonl.gz": {
+      "sha256_uncompressed": "2ba6ca217f33ff19ddb05c573caee1aac49d147a2bc8234b8ddf34ff8f0ad9f9",
+      "bytes_uncompressed": 138275060,
+      "rows": 13400
+    },
+    "cases.jsonl.gz": {
+      "sha256_uncompressed": "dfb65d3294eb8f5b82d1a9021862804f3530a337d4d5c78bd217d3f5fb450dac",
+      "bytes_uncompressed": 70235970,
+      "rows": 13400
+    },
+    "grpo-hard.jsonl.gz": {
+      "sha256_uncompressed": "66529243b75582022231aca98752aaee10172029eb2a976d0b4fa8ad028c18f1",
+      "bytes_uncompressed": 49853521,
+      "rows": 4200,
+      "seed": 20261304,
+      "overlap": {
+        "dev": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.184,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 1414
+        },
+        "test-fresh": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1592,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 1394
+        },
+        "test-hospitals": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1587,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 1410
+        },
+        "test-situations": {
+          "eval_cases": 12,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.158,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 158
+        },
+        "test-messy": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1561,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 1410
+        },
+        "fresh": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1507,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 1436
+        },
+        "dev-hard": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1836,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 1440
+        },
+        "dev-messy": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.16,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 1414
+        }
+      }
+    }
+  }
+}

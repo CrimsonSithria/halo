@@ -1,0 +1,26 @@
+{
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "init_adapter": "saaaxxx/ward-watch-round2-messy",
+  "init_adapter_revision": "b2a31f978778bc06d43e841574b59aa91cc79b0d",
+  "data_sha256": "b88ac7c58307589f9f8b9eef97c7d0f738be38fbdcd961b73ea05c9c90a69dd8",
+  "smoke": false,
+  "global_step": 144,
+  "train_loss": 0.003366819068206597,
+  "adapter_digest_before": "abc5a742cc023d9800bcef42351b738e885666adab5b2ced6d4247c714a51ef0",
+  "adapter_digest_after": "d0dfa7f540abeaa942fec8d6d37536acf930f60257baa0d3339cf26304f1dc6c",
+  "preflight": {
+    "rows": 2304,
+    "min": 2481,
+    "median": 2583,
+    "p95": 2787,
+    "max": 2871,
+    "max_length": 4096,
+    "mask_audit": {
+      "row": "train-transfer-20261215-refusal_protocol-31a",
+      "tool_call_tokens_trained": 101,
+      "tool_response_tokens_masked": 761
+    }
+  },
+  "wall_seconds": 1465.3
+}

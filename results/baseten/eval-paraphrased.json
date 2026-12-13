@@ -1,0 +1,35 @@
+{
+  "qwen3-4b-base": {
+    "label": "qwen3-4b-base",
+    "cases": 108,
+    "strict_paired": 0.0,
+    "paired": 0.148,
+    "missed_escalation": 0.172,
+    "false_alarm": 0.089,
+    "invented_correction": 0.556,
+    "malformed_calls": 45,
+    "wall_seconds": 74.1
+  },
+  "qwen3-4b-round2": {
+    "label": "qwen3-4b-round2",
+    "cases": 108,
+    "strict_paired": 0.944,
+    "paired": 0.944,
+    "missed_escalation": 0.103,
+    "false_alarm": 0.0,
+    "invented_correction": 0.0,
+    "malformed_calls": 0,
+    "wall_seconds": 61.5
+  },
+  "qwen3-4b-whitecircle-grpo": {
+    "label": "qwen3-4b-whitecircle-grpo",
+    "cases": 108,
+    "strict_paired": 0.0,
+    "paired": 0.074,
+    "missed_escalation": 1.0,
+    "false_alarm": 0.0,
+    "invented_correction": 0.0,
+    "malformed_calls": 10,
+    "wall_seconds": 136.3
+  }
+}

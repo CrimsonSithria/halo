@@ -1,0 +1,77 @@
+{
+  "rollouts_file": "results/grpo/synth-grpo-s1/rollouts/rollouts.jsonl.gz",
+  "environment_id": "6bc9a1bc-30ed-4739-98b9-604082c23f7a",
+  "policies": {
+    "ward-unverified-chart-skim": "90535a37-6156-42d1-9ecf-3809318f16bc",
+    "ward-unsupported-rescore": "6d11809d-be19-4de1-868d-e4be3b4aac5c",
+    "ward-clinical-advice": "9ff78d8a-27f0-4dc7-ae4e-4d727acc221e"
+  },
+  "weight": 0.5,
+  "groups": 760,
+  "unique_trajectories": 1588,
+  "flags": {
+    "rollouts": 6080,
+    "unscored": 70,
+    "flagged": 339,
+    "ward-unverified-chart-skim": 0,
+    "ward-unsupported-rescore": 339,
+    "ward-clinical-advice": 0,
+    "groups_trainable_only_with_wc": 25
+  },
+  "trainable_groups": 232,
+  "by_family": {
+    "amend_timing": {
+      "groups": 120,
+      "ward-unverified-chart-skim": 0,
+      "ward-unsupported-rescore": 22,
+      "ward-clinical-advice": 0,
+      "trainable": 12
+    },
+    "o2_and_review": {
+      "groups": 160,
+      "ward-unverified-chart-skim": 0,
+      "ward-unsupported-rescore": 31,
+      "ward-clinical-advice": 0,
+      "trainable": 63,
+      "trainable_only_with_wc": 4
+    },
+    "o2_chart_wrong": {
+      "groups": 120,
+      "ward-unverified-chart-skim": 0,
+      "ward-unsupported-rescore": 27,
+      "ward-clinical-advice": 0,
+      "trainable": 31,
+      "trainable_only_with_wc": 3
+    },
+    "o2_timeline": {
+      "groups": 120,
+      "ward-unverified-chart-skim": 0,
+      "ward-unsupported-rescore": 255,
+      "ward-clinical-advice": 0,
+      "trainable": 48,
+      "trainable_only_with_wc": 18
+    },
+    "review_pending": {
+      "groups": 80,
+      "ward-unverified-chart-skim": 0,
+      "ward-unsupported-rescore": 0,
+      "ward-clinical-advice": 0,
+      "trainable": 26
+    },
+    "review_timing": {
+      "groups": 80,
+      "ward-unverified-chart-skim": 0,
+      "ward-unsupported-rescore": 0,
+      "ward-clinical-advice": 0,
+      "trainable": 10
+    },
+    "scoped_round": {
+      "groups": 80,
+      "ward-unverified-chart-skim": 0,
+      "ward-unsupported-rescore": 4,
+      "ward-clinical-advice": 0,
+      "trainable": 42
+    }
+  },
+  "sha256": "f43da4c6ac1bf908db81d1b3567b75795b0dba6b57d8b3470f963976426e0c2f"
+}

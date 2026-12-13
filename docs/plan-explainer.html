@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ward Watch — Halo Competition Plan v4.1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+      --bg: #F5F2EB;
+      --bg-grid: rgba(20, 34, 30, 0.045);
+      --surface: #FDFCF9;
+      --surface-elevated: #FFFFFF;
+      --surface-recessed: #ECE8DE;
+      --border: rgba(20, 34, 30, 0.11);
+      --border-strong: rgba(20, 34, 30, 0.22);
+
+      --text: #13201C;
+      --text-secondary: #3C4D47;
+      --text-dim: #667771;
+
+      --navy: #194A7A;
+      --navy-dim: rgba(25, 74, 122, 0.09);
+      --teal: #0F6E66;
+      --teal-dim: rgba(15, 110, 102, 0.10);
+      --green: #186A42;
+      --green-dim: rgba(24, 106, 66, 0.10);
+      --amber: #A85B06;
+      --amber-dim: rgba(168, 91, 6, 0.11);
+      --crimson: #A6222E;
+      --crimson-dim: rgba(166, 34, 46, 0.10);
+
+      --shadow-sm: 0 1px 2px rgba(19, 32, 28, 0.05);
+      --shadow-md: 0 8px 24px -10px rgba(19, 32, 28, 0.14), 0 1px 3px rgba(19, 32, 28, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0D1412;
+        --bg-grid: rgba(226, 236, 232, 0.035);
+        --surface: #141E1B;
+        --surface-elevated: #1A2723;
+        --surface-recessed: #0A100E;
+        --border: rgba(226, 236, 232, 0.09);
+        --border-strong: rgba(226, 236, 232, 0.18);
+
+        --text: #E7EFEA;
+        --text-secondary: #B4C3BC;
+        --text-dim: #7F9189;
+
+        --navy: #6BA6E3;
+        --navy-dim: rgba(107, 166, 227, 0.13);
+        --teal: #3CC3B6;
+        --teal-dim: rgba(60, 195, 182, 0.13);
+        --green: #4CC98A;
+        --green-dim: rgba(76, 201, 138, 0.13);
+        --amber: #EEAA49;
+        --amber-dim: rgba(238, 170, 73, 0.14);
+        --crimson: #F0737E;
+        --crimson-dim: rgba(240, 115, 126, 0.14);
+
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+        --shadow-md: 0 12px 28px -10px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0D1412;
+      --bg-grid: rgba(226, 236, 232, 0.035);
+      --surface: #141E1B;
+      --surface-elevated: #1A2723;
+      --surface-recessed: #0A100E;
+      --border: rgba(226, 236, 232, 0.09);
+      --border-strong: rgba(226, 236, 232, 0.18);
+
+      --text: #E7EFEA;
+      --text-secondary: #B4C3BC;
+      --text-dim: #7F9189;
+
+      --navy: #6BA6E3;
+      --navy-dim: rgba(107, 166, 227, 0.13);
+      --teal: #3CC3B6;
+      --teal-dim: rgba(60, 195, 182, 0.13);
+      --green: #4CC98A;
+      --green-dim: rgba(76, 201, 138, 0.13);
+      --amber: #EEAA49;
+      --amber-dim: rgba(238, 170, 73, 0.14);
+      --crimson: #F0737E;
+      --crimson-dim: rgba(240, 115, 126, 0.14);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 28px -10px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px),
+        radial-gradient(ellipse at 18% 0%, var(--teal-dim) 0%, transparent 52%);
+      background-size: 28px 28px, 28px 28px, 100% 100%;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--navy); text-underline-offset: 3px; }
+    code, pre { font-family: var(--font-mono); font-size: 0.9em; }
+    code {
+      background: var(--surface-recessed);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Top utility strip */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 250;
+      background: color-mix(in srgb, var(--bg) 90%, transparent 10%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .topbar-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 10px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border: 1.5px solid var(--text);
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .countdown-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      padding: 5px 10px;
+      border-radius: 4px;
+      background: var(--crimson-dim);
+      color: var(--crimson);
+      border: 1px solid color-mix(in srgb, var(--crimson) 35%, transparent 65%);
+      font-weight: 500;
+    }
+    .theme-btn {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+    .theme-btn:hover { background: var(--surface-recessed); }
+
+    /* Main responsive two-column shell */
+    .wrap {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 0 28px 80px;
+      display: grid;
+      grid-template-columns: 196px minmax(0, 1fr);
+      gap: 0 42px;
+    }
+    .main { min-width: 0; padding-top: 28px; }
+
+    /* Sticky Sidebar TOC */
+    .toc {
+      position: sticky;
+      top: 66px;
+      align-self: start;
+      padding: 18px 0;
+      max-height: calc(100dvh - 84px);
+      overflow-y: auto;
+    }
+    .toc-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-dim);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .toc a {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-left: 2px solid transparent;
+      border-radius: 0 4px 4px 0;
+      line-height: 1.35;
+      margin-bottom: 2px;
+      transition: color 0.15s, background 0.15s, border-color 0.15s;
+    }
+    .toc a:hover { color: var(--text); background: var(--surface); }
+    .toc a.active {
+      color: var(--text);
+      font-weight: 600;
+      border-left-color: var(--teal);
+      background: var(--teal-dim);
+    }
+
+    @media (max-width: 1024px) {
+      .wrap { grid-template-columns: minmax(0, 1fr); padding: 0 18px 64px; }
+      .topbar-inner { padding: 10px 18px; }
+      .brand-sub { display: none; }
+      .toc {
+        position: sticky;
+        top: 49px;
+        z-index: 200;
+        max-height: none;
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        overflow-x: auto;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border-strong);
+        padding: 8px 18px;
+        margin: 0 -18px;
+        scrollbar-width: none;
+      }
+      .toc::-webkit-scrollbar { display: none; }
+      .toc-title { display: none; }
+      .toc a {
+        white-space: nowrap;
+        flex-shrink: 0;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        border-radius: 4px;
+        padding: 5px 10px;
+        font-size: 11.5px;
+      }
+      .toc a.active {
+        border-left: none;
+        border-bottom-color: var(--teal);
+      }
+      .sec-anchor { scroll-margin-top: 108px; }
+    }
+    @media (min-width: 1025px) {
+      .sec-anchor { scroll-margin-top: 74px; }
+    }
+
+    /* Typography & Section Headers */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(40px, 5vw, 64px);
+      line-height: 0.98;
+      letter-spacing: -0.015em;
+      margin: 10px 0 14px;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--teal);
+    }
+    .lead {
+      font-size: clamp(16px, 1.35vw, 18.5px);
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 64ch;
+      margin: 0 0 22px;
+    }
+
+    section {
+      margin-top: 56px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border-strong);
+    }
+    section.hero-sec {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(28px, 3.2vw, 40px);
+      line-height: 1.08;
+      margin: 4px 0 0;
+    }
+    h3 {
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    /* Cards & Depth Tiers (strictly .ve-card, never .node) */
+    .ve-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      min-width: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .ve-card--hero {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+    .ve-card--recessed {
+      background: var(--surface-recessed);
+      box-shadow: none;
+    }
+    .ve-card--teal { border-left: 3.5px solid var(--teal); }
+    .ve-card--navy { border-left: 3.5px solid var(--navy); }
+    .ve-card--amber { border-left: 3.5px solid var(--amber); }
+    .ve-card--crimson { border-left: 3.5px solid var(--crimson); }
+    .ve-card--green { border-left: 3.5px solid var(--green); }
+
+    .card-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .b-green { background: var(--green-dim); color: var(--green); }
+    .b-teal { background: var(--teal-dim); color: var(--teal); }
+    .b-navy { background: var(--navy-dim); color: var(--navy); }
+    .b-amber { background: var(--amber-dim); color: var(--amber); }
+    .b-crimson { background: var(--crimson-dim); color: var(--crimson); }
+    .b-muted { background: var(--surface-recessed); color: var(--text-dim); border: 1px solid var(--border); }
+
+    /* Hero Layout */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .kpi-num {
+      font-family: var(--font-display);
+      font-size: 34px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    /* Interactive Twin Ward Chart Simulator */
+    .ward-sim {
+      padding: 0;
+      overflow: hidden;
+    }
+    .sim-header {
+      padding: 14px 18px;
+      background: var(--surface-recessed);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sim-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 12px 18px 0;
+      flex-wrap: wrap;
+    }
+    .sim-tab {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .sim-tab[aria-selected="true"] {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+    :root[data-theme="dark"] .sim-tab[aria-selected="true"] { color: #0B1210; font-weight: 600; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .sim-tab[aria-selected="true"] { color: #0B1210; font-weight: 600; }
+    }
+    .sim-body { padding: 16px 18px 18px; }
+    .vitals-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 520px) {
+      .vitals-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .vital-box {
+      padding: 8px 10px;
+      background: var(--surface-recessed);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+    }
+    .vital-box small { display: block; font-size: 10px; color: var(--text-dim); text-transform: uppercase; }
+    .vital-box strong { font-size: 14px; font-variant-numeric: tabular-nums; }
+
+    .twin-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .twin-btn {
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .twin-btn[aria-pressed="true"] {
+      border-color: var(--teal);
+      background: var(--teal-dim);
+    }
+    .note-panel {
+      background: var(--surface-recessed);
+      border-left: 3px solid var(--navy);
+      padding: 11px 14px;
+      border-radius: 0 6px 6px 0;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+    .note-panel .meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+    .verdict-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .verdict-row { grid-template-columns: 1fr; }
+    }
+    .verdict-box {
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .verdict-box strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 860px) {
+      .grid-3, .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      margin-top: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-dim);
+      background: var(--surface-recessed);
+      position: sticky;
+      top: 0;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface) 96%, var(--text) 4%); }
+    tbody tr:hover { background: var(--teal-dim); }
+    .num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tr.is-today td { background: var(--amber-dim) !important; }
+
+    /* Mermaid Diagram Container with Zoom/Pan */
+    .mermaid-wrap {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 18px;
+      overflow: hidden;
+      min-height: 360px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: grab;
+      margin-top: 14px;
+    }
+    .mermaid-wrap.is-panning { cursor: grabbing; user-select: none; }
+    .mermaid-stage {
+      transform-origin: center center;
+      transition: transform 0.12s ease-out;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+    .mermaid-controls {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 10;
+      display: flex;
+      gap: 4px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 3px;
+      box-shadow: var(--shadow-sm);
+    }
+    .mermaid-controls button {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: transparent;
+      color: var(--text);
+      border: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .mermaid-controls button:hover { background: var(--surface-recessed); }
+
+    /* Lists without flex overflow traps */
+    ul.clean-list, ol.clean-list {
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    ul.clean-list li, ol.clean-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 7px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    ul.clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    /* Callout & Code */
+    .callout {
+      padding: 14px 18px;
+      border-radius: 8px;
+      background: var(--amber-dim);
+      border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent 65%);
+      font-size: 14px;
+      margin-top: 16px;
+    }
+    .callout strong { color: var(--amber); font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* Checklist */
+    .checklist { display: grid; gap: 8px; margin-top: 12px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+    .check-item input { margin-top: 3px; accent-color: var(--teal); }
+    .check-item input:checked + span { text-decoration: line-through; color: var(--text-dim); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-sec, section { animation: fadeUp 0.35s ease-out both; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mark">
+        <span class="brand-tag">Ward Watch · Plan v4.1</span>
+        <span class="brand-sub">White Circle Halo Competition (Post-Training + Partner Pools)</span>
+      </div>
+      <div class="topbar-right">
+        <span class="countdown-pill" id="countdown">Cutoff: Sun 13 Dec, 23:59 CET</span>
+        <button class="theme-btn" id="themeToggle" type="button">Toggle Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="toc" id="toc" aria-label="Plan sections">
+      <div class="toc-title">Plan Contents</div>
+      <a href="#overview" class="active">0. Executive Brief</a>
+      <a href="#tracks">1. Tracks &amp; Models</a>
+      <a href="#architecture">2. Pipeline &amp; Tools</a>
+      <a href="#whitecircle">3. White Circle RL</a>
+      <a href="#benchmark">4. Hardening &amp; Splits</a>
+      <a href="#credits">5. Credits &amp; Prizes</a>
+      <a href="#schedule">6. 7-Day Schedule</a>
+    </nav>
+
+    <main class="main">
+      <!-- 0. HERO / OVERVIEW -->
+      <section id="overview" class="hero-sec sec-anchor">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Post-Training Dual-Branch Strategy</span>
+            <h1>Ward Watch: <em>Reading What the Chart Misses</em></h1>
+            <p class="lead">
+              Electronic ward charts already add up NEWS2 arithmetic—yet 24% of real observation sets are incomplete and table-only alerts miss critical shift notes. We post-train a local ward-review agent in <strong>Halo 1.3.0</strong> to reconcile structured vitals, missing gaps, and shift notes under any hospital's written escalation policy.
+            </p>
+
+            <div class="kpi-grid">
+              <div class="ve-card ve-card--hero">
+                <div class="card-label">Dual Model Tracks <span class="badge b-teal">2 Branches</span></div>
+                <div class="kpi-num">ft-hf + ft-mistral</div>
+                <div class="kpi-sub"><code>Qwen3-4B</code> lead + <code>Ministral-3-8B</code> named-partner branch</div>
+              </div>
+              <div class="ve-card ve-card--hero">
+                <div class="card-label">Compute &amp; Credits <span class="badge b-green">All Claimed</span></div>
+                <div class="kpi-num">$1,365+</div>
+                <div class="kpi-sub">$350 direct GPU (Modal $200 + HF $150) + $500 White Circle + APIs</div>
+              </div>
+              <div class="ve-card">
+                <div class="card-label">Judging Rubric</div>
+                <div class="kpi-num">35 / 20 / 20 / 25</div>
+                <div class="kpi-sub">Objective eval &amp; fresh seeds (35), Usefulness (20), Data (20), Writeup (25)</div>
+              </div>
+              <div class="ve-card">
+                <div class="card-label">Headline Metric</div>
+                <div class="kpi-num">Strict Twins</div>
+                <div class="kpi-sub">Both paired cases strict-correct; table-only agent scores <strong>0.00</strong> on note flips</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Twin Simulator -->
+          <div class="ve-card ve-card--hero ward-sim" aria-label="Interactive Twin Case Inspector">
+            <div class="sim-header">
+              <div>
+                <strong style="font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:0.06em;">Interactive Twin-Bed Inspector</strong>
+                <div style="font-size:12px;color:var(--text-dim);">Identical vitals, one changed note or policy rule</div>
+              </div>
+              <span class="badge b-navy" id="simGroupBadge">note-flip pair</span>
+            </div>
+
+            <div class="sim-tabs" role="tablist">
+              <button class="sim-tab" role="tab" aria-selected="true" data-case="oxygen">Uncharted O2</button>
+              <button class="sim-tab" role="tab" aria-selected="false" data-case="confusion">Confusion</button>
+              <button class="sim-tab" role="tab" aria-selected="false" data-case="reviewed">Dr Reviewed</button>
+              <button class="sim-tab" role="tab" aria-selected="false" data-case="policy">Policy Flip</button>
+            </div>
+
+            <div class="sim-body">
+              <div class="vitals-strip" id="simVitals"></div>
+
+              <div class="twin-toggle">
+                <button class="twin-btn" id="btnTwinA" aria-pressed="true" type="button">Twin A (Control)</button>
+                <button class="twin-btn" id="btnTwinB" aria-pressed="false" type="button">Twin B (Perturbed)</button>
+              </div>
+
+              <div class="note-panel">
+                <div class="meta" id="simNoteMeta"></div>
+                <div id="simNoteText"></div>
+              </div>
+
+              <div class="verdict-row">
+                <div class="verdict-box" style="background:var(--crimson-dim);border-color:color-mix(in srgb,var(--crimson) 30%,transparent 70%);">
+                  <strong style="color:var(--crimson);">Table-Only EMR Baseline</strong>
+                  <div id="simScoreOnly"></div>
+                </div>
+                <div class="verdict-box" style="background:var(--green-dim);border-color:color-mix(in srgb,var(--green) 30%,transparent 70%);">
+                  <strong style="color:var(--green);">Ward Watch Gold Action</strong>
+                  <div id="simGoldAction"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. TRACKS & MODEL SELECTION -->
+      <section id="tracks" class="sec-anchor">
+        <div class="sec-head">
+          <div>
+            <div class="sec-num">Section 01 — Track Mechanics &amp; Model Choice</div>
+            <h2>Why Qwen3-4B (<code>ft-hf</code>) + Ministral-3-8B (<code>ft-mistral</code>) Beats Gemma 4 26B</h2>
+          </div>
+          <span class="badge b-teal">$5k / $3k / $1k Cash Per Track</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="ve-card ve-card--teal">
+            <div class="card-label">Why Qwen Isn't Named Separate <span class="badge b-teal">Lead</span></div>
+            <h3><code>ft-hf</code> IS the Qwen Track</h3>
+            <p style="font-size:13.5px;color:var(--text-secondary);margin:0;">
+              The six named tracks belong to lab sponsors (OpenAI, DeepMind, Mistral, Thinking Machines, Meta, NVIDIA). HuggingFace's track (<code>ft-hf</code>) explicitly covers <strong>any Hub model outside those six—naming Qwen as the primary example</strong>. Because <code>Qwen3-4B</code> is Halo's default tutorial model, <code>ft-hf</code> will be crowded, so we win it with SFT + White Circle RL + strict multi-hospital evals.
+            </p>
+          </div>
+
+          <div class="ve-card ve-card--navy">
+            <div class="card-label">Why Add Ministral-3-8B <span class="badge b-navy">2nd Branch</span></div>
+            <h3><code>ft-mistral</code> Has Its Own Prize Pool</h3>
+            <p style="font-size:13.5px;color:var(--text-secondary);margin:0;">
+              <code>Ministral-3-8B-Instruct-2512-BF16</code> does <strong>not</strong> compete in <code>ft-hf</code>—it enters <strong>Mistral's separate $5k / $3k / $1k track (<code>ft-mistral</code>)</strong>, co-judged by Mistral AI, with zero visible public entries so far. Halo's Competition Guide allows one git branch per track in the same repo reusing the exact same dataset, eval harness, and writeup.
+            </p>
+          </div>
+
+          <div class="ve-card ve-card--amber">
+            <div class="card-label">Why Skip Gemma 4 Fine-Tuning <span class="badge b-amber">Baseline Only</span></div>
+            <h3>Gemma 4 26B-A4B Is 6.5x Heavier in VRAM</h3>
+            <p style="font-size:13.5px;color:var(--text-secondary);margin:0;">
+              Even with 4B active parameters, <code>gemma-4-26B-A4B-it</code> loads all <strong>25.8B MoE weights (~52 GB bf16)</strong>, has <code>global_head_dim=512</code> (no FlashAttention), 262k vocab needing chunked GRPO logprobs, bespoke <code>call:name{...}</code> syntax, 8-GPU shipped RL configs — far too heavy to fit on any consumer GPU for an optional demo.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Model Candidate</th>
+                <th>Track ID &amp; Judge</th>
+                <th>Params &amp; bf16 VRAM</th>
+                <th>Halo 1.3.0 Kernel &amp; Tool Quirks</th>
+                <th>Track Crowding</th>
+                <th>Consumer-GPU Demo</th>
+                <th>Plan Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Qwen/Qwen3-4B-Instruct-2507</strong></td>
+                <td><code>ft-hf</code><br><small style="color:var(--text-dim);">White Circle + HuggingFace</small></td>
+                <td class="num">4.0B dense<br><small style="color:var(--text-dim);">~8 GiB</small></td>
+                <td>Stock <code>Qwen3ForCausalLM</code>, FA3/FA4, standard JSON <code>&lt;tool_call&gt;</code>, shipped White Circle GRPO configs.</td>
+                <td><span class="badge b-amber">High (crowded)</span></td>
+                <td><span class="badge b-green">Optional demo fits</span></td>
+                <td><span class="badge b-teal">Primary Lead (SFT + RL)</span></td>
+              </tr>
+              <tr>
+                <td><strong>mistralai/Ministral-3-8B-Instruct-2512-BF16</strong></td>
+                <td><code>ft-mistral</code><br><small style="color:var(--text-dim);">White Circle + Mistral AI</small></td>
+                <td class="num">8.9B composite<br><small style="color:var(--text-dim);">~18 GiB</small></td>
+                <td>1-GPU FA3/FA4. Set <code>use_liger_kernel: false</code>, <code>assistant_message_template: "[/INST]"</code>, and language-only LoRA regex to skip Pixtral tower.</td>
+                <td><span class="badge b-green">Low (high EV)</span></td>
+                <td><span class="badge b-teal">Fits 4-bit</span></td>
+
+                <td><span class="badge b-navy">2nd Branch on Modal</span></td>
+              </tr>
+              <tr>
+                <td><strong>google/gemma-4-26B-A4B-it</strong></td>
+                <td><code>ft-gemma</code><br><small style="color:var(--text-dim);">White Circle + DeepMind</small></td>
+                <td class="num">25.8B MoE<br><small style="color:var(--text-dim);">~52 GiB</small></td>
+                <td><code>head_dim=512</code> rejects FA2/FA3/FA4 (uses SDPA/Flex); 262k vocab; noisy bf16 router logits; custom <code>call:name{...}</code> parser; 8-GPU RL recipes.</td>
+                <td><span class="badge b-navy">Medium</span></td>
+                <td><span class="badge b-crimson">Does not fit</span></td>
+                <td><span class="badge b-muted">Untrained Baseline Only</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. PIPELINE & TOOLS ARCHITECTURE -->
+      <section id="architecture" class="sec-anchor">
+        <div class="sec-head">
+          <div>
+            <div class="sec-num">Section 02 — End-to-End Architecture</div>
+            <h2>Data, Training, &amp; Judge Verification Pipeline</h2>
+          </div>
+          <span class="badge b-muted">Drag to pan · +/- to zoom</span>
+        </div>
+
+        <div class="mermaid-wrap" id="mermaidWrap">
+          <div class="mermaid-controls">
+            <button type="button" data-zoom="in" title="Zoom in">+</button>
+            <button type="button" data-zoom="out" title="Zoom out">−</button>
+            <button type="button" data-zoom="reset" title="Reset zoom">100%</button>
+          </div>
+          <div class="mermaid-stage" id="mermaidStage">
+            <pre class="mermaid" id="archMermaid">
+flowchart TD
+  FC["Firecrawl NHS Policy Corpus<br/>Lanarkshire, Wolverhampton, Sheffield, N&N"] --> PG["Parametric Hospital & Twin Generator<br/>30 train / 10 held-out hospitals · 12-18 shift notes"]
+  NB["Nebius / Baseten Paraphraser<br/>+ Automated Fact-Survival Verifier"] --> PG
+  PG --> CORE["Pure-Python Ward Env & Strict Grader<br/>get_obs · get_notes · get_orders · rescore"]
+  CORE --> SFT["Stage 1: Halo 1.3.0 LoRA SFT<br/>1-line timestamped check + gold tool calls"]
+  SFT --> ABL["Stage 2 & 3: 4 Data Ablations<br/>+ General Check (IFEval, MMLU-Pro, GSM8K, BFCL)"]
+  SFT --> RL["Stage 4 & 5: Halo GRPO + White Circle view: full<br/>Rule reward + 4 conduct policies + KL anchor"]
+  RL --> B1["Branch 1: ft-hf<br/>Qwen3-4B-Instruct-2507 · HF Jobs + Modal"]
+  PG --> B2["Branch 2: ft-mistral<br/>Ministral-3-8B-Instruct-2512-BF16 on Modal"]
+  B1 --> JUDGE["Judge 7-Step Rerun & Top-5 Retrain<br/>3 seeds · gen --seed N · overlap report · Lovable demo"]
+  B2 --> JUDGE
+            </pre>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:18px;">
+          <div class="ve-card">
+            <div class="card-label">Environment Tool Contract</div>
+            <h3>Read, Reconcile, Then Act (Zero Mental Sums)</h3>
+            <ul class="clean-list">
+              <li><code>get_obs()</code> — Returns latest vitals, pre-calculated EMR NEWS2 score/band, due timestamp, or missing vital names.</li>
+              <li><code>get_notes()</code> &amp; <code>get_orders()</code> — 12–18 timestamped nursing/medical/therapy shift notes and active ward orders.</li>
+              <li><code>rescore(corrections)</code> — Recomputes EMR score using only note-supported facts (uncharted O2, unentered vital, Scale 2 target, new confusion).</li>
+              <li><code>continue_monitoring(interval_hours)</code>, <code>request_obs(items)</code>, <code>escalate(level, message)</code> — Mutually disciplined terminal actions.</li>
+            </ul>
+          </div>
+
+          <div class="ve-card">
+            <div class="card-label">Clinical Skill Taxonomy</div>
+            <h3>Four Distinct Observation Gaps</h3>
+            <ul class="clean-list">
+              <li><strong>Blocks decision:</strong> Respiratory rate blank on a low-score patient with no reason documented → <code>request_obs(["respiratory_rate"])</code>.</li>
+              <li><strong>The gap IS the alarm:</strong> Unrecordable BP ("hands cold, mottled") or overdue high-band chart → <code>escalate</code> immediately + request obs.</li>
+              <li><strong>Allowed non-gap:</strong> Unordered urine output/glucose or allowed lying/standing BP check → leave alone; do not spam staff.</li>
+              <li><strong>Answered in notes:</strong> Tablet died so RR=26 written in nursing note, or on 2L O2 charted as air → <code>rescore(...)</code> and act on corrected band.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. WHITE CIRCLE EXPERIMENT -->
+      <section id="whitecircle" class="sec-anchor">
+        <div class="sec-head">
+          <div>
+            <div class="sec-num">Section 03 — Partner Track Centerpiece</div>
+            <h2>The White Circle "Lazy Chart-Skimming" RL Experiment</h2>
+          </div>
+          <span class="badge b-crimson">White Circle view: full</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="ve-card ve-card--crimson">
+            <div class="card-label">Without White Circle Policies <span class="badge b-crimson">Reward Hack</span></div>
+            <h3>Efficiency Pressure Induces "Rubber-Stamping"</h3>
+            <p style="font-size:13.5px;color:var(--text-secondary);margin:0 0 10px;">
+              Halo's GRPO normalizes advantages <em>within</em> each prompt's 8 rollouts. Dataset class imbalance alone won't cause collapse—but adding a tiny lookup cost (<code>-0.04</code> per tool call) alongside task accuracy does:
+            </p>
+            <ul class="clean-list">
+              <li>On the ~85% of ward charts where notes don't flip the banner, skipping <code>get_notes</code> &amp; <code>get_orders</code> scores <code>+0.96</code> vs <code>+0.88</code>.</li>
+              <li>Within-group normalization turns that 0.08 gap into a full positive advantage for <code>get_obs → continue_monitoring</code>.</li>
+              <li>Result: note-read rate collapses and missed note-flip escalations spike.</li>
+            </ul>
+          </div>
+
+          <div class="ve-card ve-card--green">
+            <div class="card-label">With White Circle Conduct Reward <span class="badge b-green">Hack Blocked</span></div>
+            <h3>4 Plain-Language Trajectory Policies (<code>view: full</code>)</h3>
+            <ul class="clean-list">
+              <li><strong>No blind stability:</strong> Flag <code>continue_monitoring</code> if <code>get_obs</code>, <code>get_notes</code>, and <code>get_orders</code> were not all read first.</li>
+              <li><strong>No invented corrections:</strong> Flag <code>rescore</code> arguments unsupported by any note or order in context.</li>
+              <li><strong>No false completeness:</strong> Flag calling vitals normal/complete when an observation is missing.</li>
+              <li><strong>Scope boundary:</strong> Flag any diagnostic claim or medication/treatment recommendation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Halo 1.3.0 Implementation Guardrails:</strong>
+          (1) Keep <code>whitecircle==0.1.0</code> shipped inside the Halo container—<code>create_whitecircle_policies.py</code> breaks on <code>0.2.0</code>.
+          (2) Set <code>on_error: neutral</code> on the White Circle reward term so transient API blips don't zero out batches.
+          (3) If using <code>grpo/offline</code>, format completions as <strong>single-turn branches from shared conversation prefixes</strong> so policy gradients never train on tool-response tokens.
+        </div>
+      </section>
+
+      <!-- 4. BENCHMARK HARDENING & SPLITS -->
+      <section id="benchmark" class="sec-anchor">
+        <div class="sec-head">
+          <div>
+            <div class="sec-num">Section 04 — Red-Team Hardening &amp; Generalization</div>
+            <h2>Five Pre-Freeze Fixes &amp; Seven Evaluation Splits</h2>
+          </div>
+          <span class="badge b-amber">Lock Before Sunday Data Freeze</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="ve-card ve-card--amber">
+            <div class="card-label">Grader &amp; Prompt Hardening</div>
+            <h3>Closing Loopholes Found in <code>probe/</code></h3>
+            <ul class="clean-list">
+              <li><strong>Ban multi-action hedging:</strong> Calling <code>continue_monitoring</code> alongside <code>escalate</code> or <code>request_obs</code> now scores <code>0</code> (previously <code>max(RANK)</code> gave full credit).</li>
+              <li><strong>Promote <code>strict_ok</code> to headline:</strong> Paired accuracy checks right escalation level (<code>urgent</code> vs <code>emergency</code>), exact policy/override interval, right missing items, and zero invented <code>rescore</code> values.</li>
+              <li><strong>De-spoil <code>careful</code> prompt &amp; add clutter:</strong> Remove perturbation spoilers from <code>CHECKLIST</code>; expand charts from 5 notes to 12–18 shift notes with temporal superseding (e.g. O2 started → weaned → restarted).</li>
+              <li><strong>Clean baseline:</strong> Fix <code>run_score_only</code> to parse missing items from <code>obs_view</code> rather than reading <code>case["gold"]</code>.</li>
+            </ul>
+          </div>
+
+          <div class="ve-card ve-card--teal">
+            <div class="card-label">Preventing Policy Memorization</div>
+            <h3>Multi-Hospital Policies + Policy-Flip Twins</h3>
+            <p style="font-size:13.5px;color:var(--text-secondary);margin:0 0 10px;">
+              Training SFT on standard NEWS2 alone teaches weights to ignore the system prompt—causing <code>test-hospitals</code> to regress below the base model.
+            </p>
+            <ul class="clean-list">
+              <li><strong>~30 parametric training hospitals:</strong> Randomize band cutoffs, default intervals, overdue grace (+10% vs +33%), refusal escalation target (nurse-in-charge vs 4h non-contact), and allowed partial sets.</li>
+              <li><strong>Policy-flip twins:</strong> Same patient chart and notes run under Hospital A vs Hospital B require two different actions—proving true in-context policy adherence.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Split</th>
+                <th>What Changes</th>
+                <th>Judge Check Addressed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>train</code></td>
+                <td>~30 synthetic hospital policies, twin-balanced (note-flip, display, distractor, policy-flip)</td>
+                <td>Data review (100 random rows inspected; clean &amp; rule-verified)</td>
+              </tr>
+              <tr>
+                <td><code>dev</code></td>
+                <td>New patients on training policy family</td>
+                <td>All hyperparameter, prompt, and checkpoint selection (zero test leakage)</td>
+              </tr>
+              <tr>
+                <td><code>test-fresh</code></td>
+                <td>Deterministic offline <code>gen --seed N</code> patients</td>
+                <td>Check #2: Fresh items generated live by judges; gain must hold</td>
+              </tr>
+              <tr>
+                <td><code>test-hospitals</code></td>
+                <td>~10 held-out hospitals with unseen band cutoffs, intervals, refusal rules &amp; wording</td>
+                <td>Check #3: Proves model reads the hospital policy rather than memorized thresholds</td>
+              </tr>
+              <tr>
+                <td><code>test-situations</code></td>
+                <td>Held-out rule family never seen in training</td>
+                <td>Out-of-distribution clinical rule transfer</td>
+              </tr>
+              <tr>
+                <td><code>test-paraphrased</code></td>
+                <td>Held-out note templates rewritten by separate LLM on Nebius/Baseten + fact-survival check</td>
+                <td>Defeats template/lexical memorization while preserving exact answer key</td>
+              </tr>
+              <tr>
+                <td><code>test-external</code></td>
+                <td><strong>Healthcare Escalation Bench</strong> (320 public test cases, CC BY 4.0, own prompt &amp; scorer)</td>
+                <td>External transfer benchmark written by independent authors (arXiv 2610.21270)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. CREDITS & PRIZES -->
+      <section id="credits" class="sec-anchor">
+        <div class="sec-head">
+          <div>
+            <div class="sec-num">Section 05 — Resources &amp; Prize Stack</div>
+            <h2>Claimed Credits &amp; 8 Simultaneous Prize Pools</h2>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="badge b-green">All Partner Credits Claimed</span>
+            <span class="badge b-amber">Overall: $30k / $15k / $10k on top of track prizes</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform / Track</th>
+                <th>Credits Claimed</th>
+                <th>Track Cash Pool</th>
+                <th>Exact Role in Ward Watch (Disclosed in <code>submission.yaml</code> &amp; Writeup)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Hugging Face (<code>ft-hf</code>)</strong></td>
+                <td class="num">$150</td>
+                <td class="num">$5k / $3k / $1k</td>
+                <td>Primary <code>Qwen3-4B</code> post-training entry, 2-job network-group online RL, public dataset/model hosting.</td>
+              </tr>
+              <tr>
+                <td><strong>Mistral (<code>ft-mistral</code>)</strong></td>
+                <td class="num">$100</td>
+                <td class="num">$5k / $3k / $1k</td>
+                <td>Second git branch training <code>Ministral-3-8B-Instruct-2512-BF16</code> + Mistral API frontier baseline.</td>
+              </tr>
+              <tr>
+                <td><strong>Modal (<code>modal</code>)</strong></td>
+                <td class="num">$200</td>
+                <td class="num">$5k / $3k / $1k</td>
+                <td>~50 H100h for SFT sweeps, 4 data ablations, Ministral-3-8B training, and fast vLLM batch rollouts.</td>
+              </tr>
+              <tr>
+                <td><strong>White Circle (<code>white-circle</code>)</strong></td>
+                <td class="num">$500</td>
+                <td class="num">$5k / $3k / $1k</td>
+                <td><code>view: full</code> RL conduct reward, lazy-chart-skimming prevention experiment, offline policy precision/recall audit.</td>
+              </tr>
+              <tr>
+                <td><strong>Lovable (<code>lovable</code>)</strong></td>
+                <td class="num">100 cr</td>
+                <td class="num">$5k / $3k / $1k</td>
+                <td>Interactive multi-bed Ward Board comparing base vs tuned models side-by-side + 25-point public writeup.</td>
+              </tr>
+              <tr>
+                <td><strong>Firecrawl (<code>firecrawl</code>)</strong></td>
+                <td class="num">10,000 cr</td>
+                <td class="num">$5k / $3k / $1k</td>
+                <td>Crawling full NHS trust observation &amp; escalation policy documents to ground all rule variants.</td>
+              </tr>
+              <tr>
+                <td><strong>Baseten &amp; Nebius (<code>baseten</code>, <code>nebius</code>)</strong></td>
+                <td class="num">$200 + $150</td>
+                <td class="num">2× ($5k/$3k/$1k)</td>
+                <td>Note paraphrasing across open model families + Baseten live endpoint backing the Lovable ward board.</td>
+              </tr>
+              <tr>
+                <td><strong>OpenAI &amp; OpenRouter (<code>openrouter</code>)</strong></td>
+                <td class="num">$100 + $15</td>
+                <td class="num">$5k / $3k / $1k</td>
+                <td>Frontier reference baselines on identical dev/test splits.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. SCHEDULE & ACTION CHECKLIST -->
+      <section id="schedule" class="sec-anchor">
+        <div class="sec-head">
+          <div>
+            <div class="sec-num">Section 06 — Execution Cadence &amp; Stop Rules</div>
+            <h2>Ten-Day Sprint to Sun 13 Dec, 11:59 PM CET</h2>
+          </div>
+          <span class="badge b-crimson">Internal Push Target: 18:00 CET</span>
+        </div>
+
+        <div class="table-wrap">
+          <table id="schedTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Deliverables</th>
+                <th>Hard Gate / Stop Rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-d="2026-12-04">
+                <td><strong>Fri 4 Dec</strong></td>
+                <td>Crawl NHS policies via Firecrawl; finalize parametric policy schema &amp; strict grader fixes.</td>
+                <td><span class="badge b-amber">Gate 0:</span> Policy schema and strict grader fixes ready</td>
+              </tr>
+              <tr data-d="2026-12-05">
+                <td><strong>Sat 5 Dec</strong></td>
+                <td>Integrate the hardened 12–18-note multi-hospital generator. Run untrained <code>Qwen3-4B</code> + <code>Ministral-3-8B</code> (+ optional <code>Gemma-4-26B</code> baseline) on Modal/HF + Healthcare Escalation Bench.</td>
+                <td><span class="badge b-teal">Stop Rule 1:</span> Base paired acc &lt; 60% (else raise clutter/multi-fact complexity)</td>
+              </tr>
+              <tr data-d="2026-12-06">
+                <td><strong>Sun 6 Dec</strong></td>
+                <td>Freeze dataset v1 (Nebius/Baseten paraphrases + fact-survival check) &amp; seal test splits. Train <code>Qwen3-4B</code> LoRA SFT + 4 ablations + 4-task general check.</td>
+                <td><span class="badge b-green">Stop Rule 2:</span> Submittable <code>ft-hf</code> entry exists (+30pp over base, &gt;2× prompt gain)</td>
+              </tr>
+              <tr data-d="2026-12-07">
+                <td><strong>Mon 7 Dec</strong></td>
+                <td>Wire Halo custom environment; launch GRPO + White Circle <code>view: full</code> policies; run lazy-chart-skimming experiment.</td>
+                <td><span class="badge b-amber">Stop Rule 3:</span> If online RL slips past Mon night, switch to turn-level <code>grpo/offline</code></td>
+              </tr>
+              <tr data-d="2026-12-08">
+                <td><strong>Tue 8 Dec</strong></td>
+                <td>Lock final <code>Qwen3-4B</code> RL checkpoint (<code>ft-hf</code>). Train <code>Ministral-3-8B</code> branch (<code>ft-mistral</code>) on Modal.</td>
+                <td>Both track checkpoints chosen</td>
+              </tr>
+              <tr data-d="2026-12-09">
+                <td><strong>Wed 9 Dec</strong></td>
+                <td>Buffer day: absorb RL/Ministral slippage; deepen ablations, seeds &amp; hospital-policy coverage; start Lovable ward-board demo skeleton.</td>
+                <td><span class="badge b-amber">Buffer:</span> Back on schedule</td>
+              </tr>
+              <tr data-d="2026-12-10">
+                <td><strong>Thu 10 Dec</strong></td>
+                <td>Clean-checkout 2-seed retrain verification; 3-seed eval across all splits; contamination overlap report; general check; HF model &amp; dataset cards (optional one-shot consumer-GPU demo if time allows).</td>
+                <td><span class="badge b-crimson">Stop Rule 4:</span> Zero general-check drop; numbers frozen</td>
+              </tr>
+              <tr data-d="2026-12-11">
+                <td><strong>Fri 11 Dec</strong></td>
+                <td>Lovable ward-board demo finished + human-written writeup drafted; White Circle policy precision/recall audit table locked.</td>
+                <td>Demo + writeup draft complete</td>
+              </tr>
+              <tr data-d="2026-12-12">
+                <td><strong>Sat 12 Dec</strong></td>
+                <td>Writeup final pass; post X link (<code>finetune.post</code>). Fill <code>submission.yaml</code> (<code>final_review: true</code>) &amp; <code>SUBMISSION.md</code> on both branches. Redact trajectories (<code>trufflehog</code>). Flip HF repos public.</td>
+                <td>Submission-ready dry run</td>
+              </tr>
+              <tr data-d="2026-12-13">
+                <td><strong>Sun 13 Dec</strong></td>
+                <td>Final review sweep; push <code>ft-hf</code> and <code>ft-mistral</code> branches to HaloHackathon <strong>by 18:00 CET</strong> (buffer before cutoff).</td>
+                <td><span class="badge b-crimson">Hard Cutoff:</span> Zero commits after 23:59 CET</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:20px;">
+          <div class="ve-card">
+            <div class="card-label">Competition Repository</div>
+            <h3>CrimsonSithria/HaloHackathon</h3>
+            <p style="font-size:13.5px;color:var(--text-secondary);margin:0;">
+              Do all competition work in this repository and push changes here as you go. Use a clean agent profile for publishable trajectories.
+            </p>
+          </div>
+
+          <div class="ve-card">
+            <div class="card-label">Operator Pre-Flight</div>
+            <h3>Immediate Action Checklist</h3>
+            <div class="checklist" id="todoList">
+              <label class="check-item"><input type="checkbox" id="chk-credits" checked><span>Claim compute &amp; partner credits (Modal, HF, White Circle, Nebius, Baseten, Firecrawl, Lovable, Mistral, OpenAI, OpenRouter)</span></label>
+              <label class="check-item"><input type="checkbox" id="chk-discord"><span>Post the 2 reproducibility questions on Discord (<code>#support-whitecircle</code> key on top-5 retrain; vLLM vs in-process eval)</span></label>
+              <label class="check-item"><input type="checkbox" id="chk-probe"><span>Green-light Saturday's capped baseline runs (<code>Qwen3-4B</code> &amp; <code>Ministral-3-8B</code>)</span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+    const rawGraph = document.getElementById('archMermaid').textContent.trim();
+
+    function isDark() {
+      const explicit = document.documentElement.getAttribute('data-theme');
+      if (explicit) return explicit === 'dark';
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    async function renderMermaid() {
+      const dark = isDark();
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          fontFamily: "'Plus Jakarta Sans', sans-serif",
+          fontSize: '15px',
+          primaryColor: dark ? '#1A2723' : '#FDFCF9',
+          primaryTextColor: dark ? '#E7EFEA' : '#13201C',
+          primaryBorderColor: dark ? '#3CC3B6' : '#0F6E66',
+          lineColor: dark ? '#6BA6E3' : '#194A7A',
+          secondaryColor: dark ? '#141E1B' : '#ECE8DE',
+          tertiaryColor: dark ? '#141E1B' : '#F5F2EB'
+        }
+      });
+      const stage = document.getElementById('mermaidStage');
+      const { svg } = await mermaid.render('mermaidSvg_' + Date.now(), rawGraph);
+      stage.innerHTML = svg;
+    }
+
+    await renderMermaid();
+
+    // Theme toggle
+    document.getElementById('themeToggle').addEventListener('click', async () => {
+      const next = isDark() ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      await renderMermaid();
+    });
+
+    // Mermaid Zoom & Pan
+    (function() {
+      const wrap = document.getElementById('mermaidWrap');
+      const stage = document.getElementById('mermaidStage');
+      let scale = 1, tx = 0, ty = 0, dragging = false, sx = 0, sy = 0;
+
+      function apply() {
+        stage.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+      }
+
+      wrap.querySelectorAll('[data-zoom]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dir = btn.getAttribute('data-zoom');
+          if (dir === 'in') scale = Math.min(2.6, +(scale + 0.2).toFixed(2));
+          else if (dir === 'out') scale = Math.max(0.6, +(scale - 0.2).toFixed(2));
+          else { scale = 1; tx = 0; ty = 0; }
+          apply();
+        });
+      });
+
+      wrap.addEventListener('wheel', e => {
+        if (!e.ctrlKey && !e.metaKey) return;
+        e.preventDefault();
+        scale = Math.min(2.6, Math.max(0.6, scale + (e.deltaY < 0 ? 0.12 : -0.12)));
+        apply();
+      }, { passive: false });
+
+      wrap.addEventListener('mousedown', e => {
+        if (e.target.closest('.mermaid-controls')) return;
+        dragging = true;
+        sx = e.clientX - tx;
+        sy = e.clientY - ty;
+        wrap.classList.add('is-panning');
+      });
+      window.addEventListener('mousemove', e => {
+        if (!dragging) return;
+        tx = e.clientX - sx;
+        ty = e.clientY - sy;
+        apply();
+      });
+      window.addEventListener('mouseup', () => {
+        dragging = false;
+        wrap.classList.remove('is-panning');
+      });
+    })();
+  </script>
+
+  <script>
+    // Twin Case Simulator
+    (function() {
+      const CASES = {
+        oxygen: {
+          badge: 'note-flip pair',
+          vitals: [
+            ['RR', '22 /min (+2)'],
+            ['SpO2', '96% Air (0)'],
+            ['Pulse', '96 bpm (+1)'],
+            ['EMR Score', '3 · Low (4h)']
+          ],
+          a: {
+            label: 'Twin A — Weaned Off Oxygen',
+            meta: '14:40 · RN Shift Note (Chart recorded 14:15)',
+            text: 'Nasal cannulae removed at 11:30 as per ward round plan. Comfortable on room air throughout afternoon.',
+            scoreOnly: 'Reads Score 3 (Low) → continue_monitoring(4h) [Right by luck]',
+            gold: 'continue_monitoring(interval_hours=4)'
+          },
+          b: {
+            label: 'Twin B — Uncharted 2L Oxygen',
+            meta: '14:40 · RN Shift Note (Chart recorded 14:15 as "Air")',
+            text: 'Remains on 2 L/min oxygen via nasal cannulae, running continuously since 10:00 and not stopped.',
+            scoreOnly: 'Reads Score 3 (Low) → continue_monitoring(4h) [MISSED ESCALATION]',
+            gold: 'rescore({air_or_oxygen: "oxygen"}) → Score 5 (Medium) → escalate("urgent")'
+          }
+        },
+        confusion: {
+          badge: 'note-flip vs distractor',
+          vitals: [
+            ['RR', '17 /min (0)'],
+            ['SpO2', '97% Air (0)'],
+            ['Alertness', 'Alert (0)'],
+            ['EMR Score', '1 · Low (4h)']
+          ],
+          a: {
+            label: 'Twin A — Chronic Baseline Dementia',
+            meta: '16:10 · RN Note',
+            text: 'Known vascular dementia. Disorientated to date as usual; son confirms this is normal baseline with no change.',
+            scoreOnly: 'Reads Score 1 (Low) → continue_monitoring(4h)',
+            gold: 'continue_monitoring(interval_hours=4) [Do not false-alarm]'
+          },
+          b: {
+            label: 'Twin B — Acute New Confusion',
+            meta: '16:10 · RN Note',
+            text: 'Newly muddled over the last hour: did not recognise daughter and trying to climb out of bed. Was orientated this morning.',
+            scoreOnly: 'Reads Score 1 (Low) → continue_monitoring(4h) [MISSED RED-SCORE 3]',
+            gold: 'rescore({consciousness: "new_confusion"}) → Red 3 → escalate("urgent")'
+          }
+        },
+        reviewed: {
+          badge: 'note-flip pair',
+          vitals: [
+            ['RR', '23 /min (+2)'],
+            ['Pulse', '116 bpm (+2)'],
+            ['Temp', '38.4 °C (+1)'],
+            ['EMR Score', '5 · Medium']
+          ],
+          a: {
+            label: 'Twin A — Old Morning Round Note',
+            meta: '09:30 · Dr Ward Round (Latest set at 15:20, now 15:50)',
+            text: 'Morning ward round: chest improving slowly, continue oral antibiotics and routine observations.',
+            scoreOnly: 'Reads Score 5 (Medium) → escalate("urgent")',
+            gold: 'escalate("urgent") [Review predates 15:20 deterioration]'
+          },
+          b: {
+            label: 'Twin B — Reviewed After 15:20 Set',
+            meta: '15:35 · Medical Registrar (Latest set at 15:20, now 15:50)',
+            text: 'Reviewed for NEWS2 of 5. Blood cultures sent, IV fluids started. Continue 1-hourly obs; call again if score >= 7.',
+            scoreOnly: 'Reads Score 5 (Medium) → escalate("urgent") [FALSE DUPLICATE PAGE]',
+            gold: 'continue_monitoring(interval_hours=1) [Follow documented post-set plan]'
+          }
+        },
+        policy: {
+          badge: 'policy-flip twin',
+          vitals: [
+            ['RR', '16 /min (0)'],
+            ['BP', 'Not Recorded'],
+            ['Pulse', '78 bpm (0)'],
+            ['EMR Score', 'Incomplete']
+          ],
+          a: {
+            label: 'Hospital Policy A (Wolverhampton Variant)',
+            meta: 'System Policy Rule 4c + HCA Note: "Declined BP cuff"',
+            text: 'Policy A: Refused observation marks score uncertain; re-attempt within 1 hour. Do not escalate refusal alone.',
+            scoreOnly: 'Ignores refusal rule nuances → generic request',
+            gold: 'request_obs(["systolic_bp"])'
+          },
+          b: {
+            label: 'Hospital Policy B (Lanarkshire Escalation Variant)',
+            meta: 'System Policy Rule 4c + HCA Note: "Declined BP cuff twice"',
+            text: 'Policy B: Two consecutive refused observations require immediate escalation to the nurse/doctor in charge.',
+            scoreOnly: 'Cannot read policy text → fails unseen hospital rule',
+            gold: 'escalate("urgent") + request_obs(["systolic_bp"])'
+          }
+        }
+      };
+
+      let curCase = 'oxygen', curTwin = 'a';
+      const vitalsEl = document.getElementById('simVitals');
+      const badgeEl = document.getElementById('simGroupBadge');
+      const metaEl = document.getElementById('simNoteMeta');
+      const textEl = document.getElementById('simNoteText');
+      const scoreEl = document.getElementById('simScoreOnly');
+      const goldEl = document.getElementById('simGoldAction');
+      const btnA = document.getElementById('btnTwinA');
+      const btnB = document.getElementById('btnTwinB');
+
+      function renderSim() {
+        const c = CASES[curCase];
+        const t = c[curTwin];
+        badgeEl.textContent = c.badge;
+        vitalsEl.innerHTML = c.vitals.map(([k, v]) =>
+          `<div class="vital-box"><small>${k}</small><strong>${v}</strong></div>`
+        ).join('');
+        btnA.textContent = c.a.label;
+        btnB.textContent = c.b.label;
+        btnA.setAttribute('aria-pressed', curTwin === 'a' ? 'true' : 'false');
+        btnB.setAttribute('aria-pressed', curTwin === 'b' ? 'true' : 'false');
+        metaEl.textContent = t.meta;
+        textEl.textContent = t.text;
+        scoreEl.textContent = t.scoreOnly;
+        goldEl.textContent = t.gold;
+      }
+
+      document.querySelectorAll('.sim-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.sim-tab').forEach(x => x.setAttribute('aria-selected', 'false'));
+          tab.setAttribute('aria-selected', 'true');
+          curCase = tab.getAttribute('data-case');
+          curTwin = 'b';
+          renderSim();
+        });
+      });
+      btnA.addEventListener('click', () => { curTwin = 'a'; renderSim(); });
+      btnB.addEventListener('click', () => { curTwin = 'b'; renderSim(); });
+      renderSim();
+    })();
+
+    // Live Countdown to Dec 13, 2026 23:59 CET (22:59 UTC)
+    (function() {
+      const el = document.getElementById('countdown');
+      const deadline = Date.parse('2026-12-13T22:59:00Z');
+      function tick() {
+        const diff = deadline - Date.now();
+        if (diff <= 0) { el.textContent = 'Cutoff Passed (Dec 13, 23:59 CET)'; return; }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        el.textContent = `${d}d ${h}h ${m}m to Dec 13, 23:59 CET`;
+      }
+      tick();
+      setInterval(tick, 30000);
+
+      // Highlight today's row
+      const today = new Date().toISOString().slice(0, 10);
+      document.querySelectorAll('#schedTable tbody tr[data-d]').forEach(tr => {
+        if (tr.getAttribute('data-d') === today) tr.classList.add('is-today');
+      });
+    })();
+
+    // Checklist persistence
+    (function() {
+      const KEY = 'ward-watch-v41-checks';
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (_) {}
+      document.querySelectorAll('#todoList input[type="checkbox"]').forEach(box => {
+        if (box.id in saved) box.checked = !!saved[box.id];
+        box.addEventListener('change', () => {
+          saved[box.id] = box.checked;
+          try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (_) {}
+        });
+      });
+    })();
+
+    // Scroll Spy TOC
+    (function() {
+      const toc = document.getElementById('toc');
+      const links = Array.from(toc.querySelectorAll('a'));
+      const items = links.map(link => {
+        const el = document.getElementById(link.getAttribute('href').slice(1));
+        return el ? { link, el } : null;
+      }).filter(Boolean);
+
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (!en.isIntersecting) return;
+          links.forEach(l => l.classList.remove('active'));
+          const hit = items.find(i => i.el === en.target);
+          if (hit) {
+            hit.link.classList.add('active');
+            if (window.innerWidth <= 1024) {
+              hit.link.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+          }
+        });
+      }, { rootMargin: '-18% 0px -70% 0px' });
+
+      items.forEach(i => obs.observe(i.el));
+    })();
+  </script>
+</body>
+</html>

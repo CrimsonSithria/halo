@@ -1,0 +1,136 @@
+{
+  "data_seed": 20261240,
+  "replay_seed": 20261215,
+  "replay_rows": 1536,
+  "distill_model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+  "messy_fraction": 0.3,
+  "distill_candidates": 560,
+  "distill_ok": 481,
+  "distill_strict_ok": 481,
+  "distill_kept": 395,
+  "distill_kept_complete_pairs": 155,
+  "distill_repeat": 1,
+  "distill_rows_in_full": 395,
+  "reject_reasons": {
+    "not_strict_ok": 73,
+    "missing_or_too_long_reasoning": 90,
+    "token_limit_turn": 2
+  },
+  "family_stats": {
+    "o2_state_timeline": {
+      "candidates": 160,
+      "ok": 150,
+      "strict_ok": 150,
+      "kept": 124
+    },
+    "review_order_timing": {
+      "candidates": 160,
+      "ok": 137,
+      "strict_ok": 137,
+      "kept": 136
+    },
+    "vital_amendment_timing": {
+      "candidates": 80,
+      "ok": 55,
+      "strict_ok": 55,
+      "kept": 53
+    },
+    "composed_o2_and_review": {
+      "candidates": 80,
+      "ok": 59,
+      "strict_ok": 59,
+      "kept": 2
+    },
+    "scoped_partial_contrast": {
+      "candidates": 80,
+      "ok": 80,
+      "strict_ok": 80,
+      "kept": 80
+    }
+  },
+  "reasoning_char_lengths": {
+    "min": 115,
+    "median": 292,
+    "p95": 454,
+    "max": 636
+  },
+  "teacher_usage": {
+    "input_tokens": 4552362,
+    "cached_tokens": 3397376,
+    "output_tokens": 379330,
+    "reasoning_tokens": 254579,
+    "cost_usd": 3.4752
+  },
+  "variants": {
+    "full": {
+      "sha256": "ebe78c60c5def742f3dbd52495fd4e48e392631a45daf6906577ac28a41c43be",
+      "rows": 1931,
+      "overlap": {
+        "dev": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.2036,
+          "shared_note_occurrences": 13,
+          "note_occurrences": 1414
+        },
+        "test-fresh": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1993,
+          "shared_note_occurrences": 15,
+          "note_occurrences": 1394
+        },
+        "test-hospitals": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1942,
+          "shared_note_occurrences": 14,
+          "note_occurrences": 1410
+        },
+        "test-situations": {
+          "eval_cases": 12,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1811,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 158
+        },
+        "test-messy": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1957,
+          "shared_note_occurrences": 10,
+          "note_occurrences": 1410
+        },
+        "fresh": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1938,
+          "shared_note_occurrences": 14,
+          "note_occurrences": 1436
+        },
+        "dev-hard": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.2013,
+          "shared_note_occurrences": 0,
+          "note_occurrences": 1440
+        },
+        "dev-messy": {
+          "eval_cases": 108,
+          "exact_cases": 0,
+          "near_cases": 0,
+          "max_similarity": 0.1992,
+          "shared_note_occurrences": 10,
+          "note_occurrences": 1414
+        }
+      }
+    }
+  }
+}

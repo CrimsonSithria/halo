@@ -1,0 +1,17 @@
+{
+  "model": "claude-sonnet-4-6",
+  "input_tokens": 87471,
+  "output_tokens": 32720,
+  "api_calls": 20,
+  "notes_total": 701,
+  "notes_llm_accepted": 593,
+  "notes_fallback": 108,
+  "fallback_reasons": {
+    "bad_before_polarity": 102,
+    "contradictory_room_air": 2,
+    "missing_room_air_cue": 1,
+    "meta_leak": 1,
+    "contradicts_before_timestamp": 2
+  },
+  "estimated_api_cost_usd": 0.7532
+}

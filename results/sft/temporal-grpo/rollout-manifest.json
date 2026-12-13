@@ -1,0 +1,127 @@
+{
+  "seed": 20261250,
+  "cases": 576,
+  "families": {
+    "review_order_timing": 192,
+    "o2_state_timeline": 192,
+    "vital_amendment_timing": 96,
+    "composed_o2_and_review": 96
+  },
+  "messy_fraction": 0.3,
+  "group_size": 8,
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "adapter": "saaaxxx/ward-watch-round2-messy",
+  "adapter_revision": "b2a31f978778bc06d43e841574b59aa91cc79b0d",
+  "case_sha256": "3c8293662edb304ef111379bc4ccf208c60d12ae2ceaf4bb7c07424413e692a9",
+  "overlap": {
+    "dev": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.1707,
+      "shared_note_occurrences": 0,
+      "note_occurrences": 1414
+    },
+    "test-fresh": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.1641,
+      "shared_note_occurrences": 0,
+      "note_occurrences": 1394
+    },
+    "test-hospitals": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.1751,
+      "shared_note_occurrences": 0,
+      "note_occurrences": 1410
+    },
+    "test-situations": {
+      "eval_cases": 12,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.1754,
+      "shared_note_occurrences": 0,
+      "note_occurrences": 158
+    },
+    "test-messy": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.1691,
+      "shared_note_occurrences": 0,
+      "note_occurrences": 1410
+    },
+    "fresh": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.1657,
+      "shared_note_occurrences": 0,
+      "note_occurrences": 1436
+    },
+    "dev-hard": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.1721,
+      "shared_note_occurrences": 0,
+      "note_occurrences": 1440
+    },
+    "dev-messy": {
+      "eval_cases": 108,
+      "exact_cases": 0,
+      "near_cases": 0,
+      "max_similarity": 0.1808,
+      "shared_note_occurrences": 0,
+      "note_occurrences": 1414
+    }
+  },
+  "groups": {
+    "sampled": 816,
+    "all_pass": 124,
+    "all_fail": 626,
+    "retained": 66
+  },
+  "rewards": {
+    "1.0": 1064,
+    "0.0": 2489,
+    "0.25": 2975
+  },
+  "by_family": {
+    "composed_o2_and_review": {
+      "sampled": 192,
+      "strict_ok": 5,
+      "total_rollouts": 1536,
+      "retained": 41,
+      "all_fail": 151
+    },
+    "o2_state_timeline": {
+      "sampled": 288,
+      "strict_ok": 218,
+      "total_rollouts": 2304,
+      "all_fail": 245,
+      "retained": 24,
+      "all_pass": 19
+    },
+    "review_order_timing": {
+      "sampled": 192,
+      "strict_ok": 768,
+      "total_rollouts": 1536,
+      "all_pass": 96,
+      "all_fail": 96
+    },
+    "vital_amendment_timing": {
+      "sampled": 144,
+      "strict_ok": 73,
+      "total_rollouts": 1152,
+      "all_fail": 134,
+      "all_pass": 9,
+      "retained": 1
+    }
+  },
+  "sha256": "42bfec11498570f518c053112aaec2d49f35d0606c641b5ec0743b020063a500"
+}

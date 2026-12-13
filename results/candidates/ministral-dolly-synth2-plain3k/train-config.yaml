@@ -1,0 +1,32 @@
+assistant_message_template: '[/INST]'
+conversation_field: messages
+dataloader_num_workers: 0
+dataset: /outputs/ward-ministral/data/full.jsonl
+eval_strategy: 'no'
+gradient_accumulation_steps: 4
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 0.0001
+logging_steps: 1
+lora_alpha: 128
+lora_r: 64
+lora_target_modules: .*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))
+lr_scheduler_type: cosine
+max_length: 4096
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+model_revision: fb3313d27dd71163eb24636a1845883489b542f2
+num_train_epochs: 1.0
+output_dir: /outputs/ward-ministral/full
+packing: false
+per_device_train_batch_size: 4
+report_to: none
+save_only_model: true
+save_strategy: epoch
+save_total_limit: 1
+seed: 20261211
+tools_field: tools
+train_on_completions_only: true
+train_on_last_assistant_only: false
+use_liger_kernel: false
+use_peft: true
+warmup_steps: 32

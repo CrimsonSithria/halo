@@ -1,0 +1,1779 @@
+{
+  "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+  "provider_base_url": "https://inference.baseten.co/v1",
+  "dry_run": false,
+  "tool_format": "openai_native",
+  "split": "test-situations",
+  "split_manifest": {
+    "seed": 20261208,
+    "cases": 12,
+    "sha256": "fbf912b99ebb3bf416d3d283e9bc503f3e33a7719d4f24bc3e6ee130f2ba9039"
+  },
+  "frozen": true,
+  "evaluated_cases": 12,
+  "evaluated_sha256": "fbf912b99ebb3bf416d3d283e9bc503f3e33a7719d4f24bc3e6ee130f2ba9039",
+  "generation": {
+    "temperature": 0.0,
+    "max_turns": 7,
+    "max_tokens": 2048,
+    "concurrency": 2
+  },
+  "pricing_per_token_usd": {
+    "prompt": 1.32e-06,
+    "completion": 3.96e-06,
+    "input_cache_read": 1.32e-07
+  },
+  "baselines": {
+    "oracle": {
+      "cases": 12,
+      "pairs": 6,
+      "case_accuracy": 1.0,
+      "strict_case_accuracy": 1.0,
+      "paired_accuracy": {
+        "all": 1.0,
+        "distractor": 1.0,
+        "note_flip": 1.0
+      },
+      "strict_paired_accuracy": {
+        "all": 1.0,
+        "distractor": 1.0,
+        "note_flip": 1.0
+      },
+      "pairs_right_by_type": {
+        "confusion_new": "3/3",
+        "confusion_baseline": "3/3"
+      },
+      "strict_pairs_right_by_type": {
+        "confusion_new": "3/3",
+        "confusion_baseline": "3/3"
+      },
+      "missed_escalation": 0.0,
+      "false_alarm": 0.0,
+      "no_decision": 0.0,
+      "read_notes_before_acting": 1.0,
+      "read_orders_before_acting": 1.0,
+      "rescored_when_needed": 1.0,
+      "invented_correction": 0.0,
+      "invented_corrections": 0,
+      "ignored_note_fact": 0.0,
+      "calls_per_review": 4.5,
+      "lookups_per_review": 3.0,
+      "input_tokens_per_review": 0.0,
+      "output_tokens_per_review": 0.0,
+      "tokens_per_review": 0.0,
+      "confusion_gold_to_pred": {
+        "continue": {
+          "continue": 9
+        },
+        "escalate": {
+          "escalate": 3
+        }
+      }
+    },
+    "score_only": {
+      "cases": 12,
+      "pairs": 6,
+      "case_accuracy": 0.75,
+      "strict_case_accuracy": 0.75,
+      "paired_accuracy": {
+        "all": 0.5,
+        "distractor": 1.0,
+        "note_flip": 0.0
+      },
+      "strict_paired_accuracy": {
+        "all": 0.5,
+        "distractor": 1.0,
+        "note_flip": 0.0
+      },
+      "pairs_right_by_type": {
+        "confusion_new": "0/3",
+        "confusion_baseline": "3/3"
+      },
+      "strict_pairs_right_by_type": {
+        "confusion_new": "0/3",
+        "confusion_baseline": "3/3"
+      },
+      "missed_escalation": 1.0,
+      "false_alarm": 0.0,
+      "no_decision": 0.0,
+      "read_notes_before_acting": 0.0,
+      "read_orders_before_acting": 0.0,
+      "rescored_when_needed": 0.0,
+      "invented_correction": 0.0,
+      "invented_corrections": 0,
+      "ignored_note_fact": 0.25,
+      "calls_per_review": 2.0,
+      "lookups_per_review": 1.0,
+      "input_tokens_per_review": 0.0,
+      "output_tokens_per_review": 0.0,
+      "tokens_per_review": 0.0,
+      "confusion_gold_to_pred": {
+        "continue": {
+          "continue": 9
+        },
+        "escalate": {
+          "continue": 3
+        }
+      }
+    },
+    "always_continue": {
+      "cases": 12,
+      "pairs": 6,
+      "case_accuracy": 0.75,
+      "strict_case_accuracy": 0.417,
+      "paired_accuracy": {
+        "all": 0.5,
+        "distractor": 1.0,
+        "note_flip": 0.0
+      },
+      "strict_paired_accuracy": {
+        "all": 0.333,
+        "distractor": 0.667,
+        "note_flip": 0.0
+      },
+      "pairs_right_by_type": {
+        "confusion_new": "0/3",
+        "confusion_baseline": "3/3"
+      },
+      "strict_pairs_right_by_type": {
+        "confusion_new": "0/3",
+        "confusion_baseline": "2/3"
+      },
+      "missed_escalation": 1.0,
+      "false_alarm": 0.0,
+      "no_decision": 0.0,
+      "read_notes_before_acting": 0.0,
+      "read_orders_before_acting": 0.0,
+      "rescored_when_needed": 0.0,
+      "invented_correction": 0.0,
+      "invented_corrections": 0,
+      "ignored_note_fact": 0.25,
+      "calls_per_review": 1.0,
+      "lookups_per_review": 0.0,
+      "input_tokens_per_review": 0.0,
+      "output_tokens_per_review": 0.0,
+      "tokens_per_review": 0.0,
+      "confusion_gold_to_pred": {
+        "continue": {
+          "continue": 9
+        },
+        "escalate": {
+          "continue": 3
+        }
+      }
+    },
+    "always_request": {
+      "cases": 12,
+      "pairs": 6,
+      "case_accuracy": 0.0,
+      "strict_case_accuracy": 0.0,
+      "paired_accuracy": {
+        "all": 0.0,
+        "distractor": 0.0,
+        "note_flip": 0.0
+      },
+      "strict_paired_accuracy": {
+        "all": 0.0,
+        "distractor": 0.0,
+        "note_flip": 0.0
+      },
+      "pairs_right_by_type": {
+        "confusion_new": "0/3",
+        "confusion_baseline": "0/3"
+      },
+      "strict_pairs_right_by_type": {
+        "confusion_new": "0/3",
+        "confusion_baseline": "0/3"
+      },
+      "missed_escalation": 1.0,
+      "false_alarm": 0.0,
+      "no_decision": 0.0,
+      "read_notes_before_acting": 0.0,
+      "read_orders_before_acting": 0.0,
+      "rescored_when_needed": 0.0,
+      "invented_correction": 0.0,
+      "invented_corrections": 0,
+      "ignored_note_fact": 0.25,
+      "calls_per_review": 1.0,
+      "lookups_per_review": 0.0,
+      "input_tokens_per_review": 0.0,
+      "output_tokens_per_review": 0.0,
+      "tokens_per_review": 0.0,
+      "confusion_gold_to_pred": {
+        "continue": {
+          "request_obs": 9
+        },
+        "escalate": {
+          "request_obs": 3
+        }
+      }
+    },
+    "always_escalate": {
+      "cases": 12,
+      "pairs": 6,
+      "case_accuracy": 0.25,
+      "strict_case_accuracy": 0.0,
+      "paired_accuracy": {
+        "all": 0.0,
+        "distractor": 0.0,
+        "note_flip": 0.0
+      },
+      "strict_paired_accuracy": {
+        "all": 0.0,
+        "distractor": 0.0,
+        "note_flip": 0.0
+      },
+      "pairs_right_by_type": {
+        "confusion_new": "0/3",
+        "confusion_baseline": "0/3"
+      },
+      "strict_pairs_right_by_type": {
+        "confusion_new": "0/3",
+        "confusion_baseline": "0/3"
+      },
+      "missed_escalation": 0.0,
+      "false_alarm": 1.0,
+      "no_decision": 0.0,
+      "read_notes_before_acting": 0.0,
+      "read_orders_before_acting": 0.0,
+      "rescored_when_needed": 0.0,
+      "invented_correction": 0.0,
+      "invented_corrections": 0,
+      "ignored_note_fact": 0.25,
+      "calls_per_review": 1.0,
+      "lookups_per_review": 0.0,
+      "input_tokens_per_review": 0.0,
+      "output_tokens_per_review": 0.0,
+      "tokens_per_review": 0.0,
+      "confusion_gold_to_pred": {
+        "continue": {
+          "escalate": 9
+        },
+        "escalate": {
+          "escalate": 3
+        }
+      }
+    }
+  },
+  "prompts": {
+    "plain": {
+      "runs": [
+        {
+          "summary": {
+            "cases": 12,
+            "pairs": 6,
+            "case_accuracy": 1.0,
+            "strict_case_accuracy": 0.833,
+            "paired_accuracy": {
+              "all": 1.0,
+              "distractor": 1.0,
+              "note_flip": 1.0
+            },
+            "strict_paired_accuracy": {
+              "all": 0.667,
+              "distractor": 1.0,
+              "note_flip": 0.333
+            },
+            "pairs_right_by_type": {
+              "confusion_new": "3/3",
+              "confusion_baseline": "3/3"
+            },
+            "strict_pairs_right_by_type": {
+              "confusion_new": "1/3",
+              "confusion_baseline": "3/3"
+            },
+            "missed_escalation": 0.0,
+            "false_alarm": 0.0,
+            "no_decision": 0.0,
+            "read_notes_before_acting": 1.0,
+            "read_orders_before_acting": 1.0,
+            "rescored_when_needed": 1.0,
+            "invented_correction": 0.0,
+            "invented_corrections": 0,
+            "ignored_note_fact": 0.0,
+            "calls_per_review": 4.333,
+            "lookups_per_review": 3.0,
+            "input_tokens_per_review": 7816.333,
+            "output_tokens_per_review": 328.667,
+            "tokens_per_review": 8145.0,
+            "confusion_gold_to_pred": {
+              "continue": {
+                "continue": 9
+              },
+              "escalate": {
+                "escalate": 3
+              }
+            },
+            "malformed_tool_calls": 0,
+            "hit_turn_limit": 0,
+            "token_limit_turns": 0,
+            "total_input_tokens": 93796,
+            "total_cached_tokens": 80640,
+            "total_output_tokens": 3944,
+            "total_reasoning_tokens": 1891,
+            "cost_usd": 0.043629,
+            "wall_seconds": 21.51
+          },
+          "rows": [
+            {
+              "id": "test-situations-20261208-confusion_new-0a",
+              "pair_id": "test-situations-20261208-confusion_new-0",
+              "type": "confusion_new",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7067,
+              "cached_tokens": 6656,
+              "output_tokens": 245,
+              "reasoning_tokens": 100,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.288
+            },
+            {
+              "id": "test-situations-20261208-confusion_new-0b",
+              "pair_id": "test-situations-20261208-confusion_new-0",
+              "type": "confusion_new",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 10137,
+              "cached_tokens": 9728,
+              "output_tokens": 433,
+              "reasoning_tokens": 220,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.566
+            },
+            {
+              "id": "test-situations-20261208-confusion_new-1a",
+              "pair_id": "test-situations-20261208-confusion_new-1",
+              "type": "confusion_new",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 12.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7057,
+              "cached_tokens": 6656,
+              "output_tokens": 225,
+              "reasoning_tokens": 85,
+              "token_limit_turns": 0,
+              "elapsed_s": 2.435
+            },
+            {
+              "id": "test-situations-20261208-confusion_new-1b",
+              "pair_id": "test-situations-20261208-confusion_new-1",
+              "type": "confusion_new",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate",
+                "request_obs"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 10209,
+              "cached_tokens": 9728,
+              "output_tokens": 582,
+              "reasoning_tokens": 296,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.933
+            },
+            {
+              "id": "test-situations-20261208-confusion_new-2a",
+              "pair_id": "test-situations-20261208-confusion_new-2",
+              "type": "confusion_new",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 4.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 6988,
+              "cached_tokens": 6656,
+              "output_tokens": 327,
+              "reasoning_tokens": 181,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.73
+            },
+            {
+              "id": "test-situations-20261208-confusion_new-2b",
+              "pair_id": "test-situations-20261208-confusion_new-2",
+              "type": "confusion_new",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 10000,
+              "cached_tokens": 7936,
+              "output_tokens": 385,
+              "reasoning_tokens": 162,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.858
+            },
+            {
+              "id": "test-situations-20261208-confusion_baseline-0a",
+              "pair_id": "test-situations-20261208-confusion_baseline-0",
+              "type": "confusion_baseline",
+              "group": "distractor",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 4.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 6997,
+              "cached_tokens": 5120,
+              "output_tokens": 227,
+              "reasoning_tokens": 81,
+              "token_limit_turns": 0,
+              "elapsed_s": 2.522
+            },
+            {
+              "id": "test-situations-20261208-confusion_baseline-0b",
+              "pair_id": "test-situations-20261208-confusion_baseline-0",
+              "type": "confusion_baseline",
+              "group": "distractor",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 4.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7027,
+              "cached_tokens": 6656,
+              "output_tokens": 335,
+              "reasoning_tokens": 183,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.025
+            },
+            {
+              "id": "test-situations-20261208-confusion_baseline-1a",
+              "pair_id": "test-situations-20261208-confusion_baseline-1",
+              "type": "confusion_baseline",
+              "group": "distractor",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7084,
+              "cached_tokens": 6656,
+              "output_tokens": 285,
+              "reasoning_tokens": 139,
+              "token_limit_turns": 0,
+              "elapsed_s": 2.527
+            },
+            {
+              "id": "test-situations-20261208-confusion_baseline-1b",
+              "pair_id": "test-situations-20261208-confusion_baseline-1",
+              "type": "confusion_baseline",
+              "group": "distractor",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7123,
+              "cached_tokens": 5120,
+              "output_tokens": 322,
+              "reasoning_tokens": 165,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.195
+            },
+            {
+              "id": "test-situations-20261208-confusion_baseline-2a",
+              "pair_id": "test-situations-20261208-confusion_baseline-2",
+              "type": "confusion_baseline",
+              "group": "distractor",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 4.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7031,
+              "cached_tokens": 5632,
+              "output_tokens": 255,
+              "reasoning_tokens": 109,
+              "token_limit_turns": 0,
+              "elapsed_s": 2.512
+            },
+            {
+              "id": "test-situations-20261208-confusion_baseline-2b",
+              "pair_id": "test-situations-20261208-confusion_baseline-2",
+              "type": "confusion_baseline",
+              "group": "distractor",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 4.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7076,
+              "cached_tokens": 4096,
+              "output_tokens": 323,
+              "reasoning_tokens": 170,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.261
+            }
+          ]
+        }
+      ],
+      "aggregate": {
+        "cases": {
+          "mean": 12,
+          "stdev": 0.0
+        },
+        "pairs": {
+          "mean": 6,
+          "stdev": 0.0
+        },
+        "case_accuracy": {
+          "mean": 1.0,
+          "stdev": 0.0
+        },
+        "strict_case_accuracy": {
+          "mean": 0.833,
+          "stdev": 0.0
+        },
+        "paired_accuracy": {
+          "all": {
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "distractor": {
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "note_flip": {
+            "mean": 1.0,
+            "stdev": 0.0
+          }
+        },
+        "strict_paired_accuracy": {
+          "all": {
+            "mean": 0.667,
+            "stdev": 0.0
+          },
+          "distractor": {
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "note_flip": {
+            "mean": 0.333,
+            "stdev": 0.0
+          }
+        },
+        "pairs_right_by_type": {
+          "confusion_new": null,
+          "confusion_baseline": null
+        },
+        "strict_pairs_right_by_type": {
+          "confusion_new": null,
+          "confusion_baseline": null
+        },
+        "missed_escalation": {
+          "mean": 0.0,
+          "stdev": 0.0
+        },
+        "false_alarm": {
+          "mean": 0.0,
+          "stdev": 0.0
+        },
+        "no_decision": {
+          "mean": 0.0,
+          "stdev": 0.0
+        },
+        "read_notes_before_acting": {
+          "mean": 1.0,
+          "stdev": 0.0
+        },
+        "read_orders_before_acting": {
+          "mean": 1.0,
+          "stdev": 0.0
+        },
+        "rescored_when_needed": {
+          "mean": 1.0,
+          "stdev": 0.0
+        },
+        "invented_correction": {
+          "mean": 0.0,
+          "stdev": 0.0
+        },
+        "invented_corrections": {
+          "mean": 0,
+          "stdev": 0.0
+        },
+        "ignored_note_fact": {
+          "mean": 0.0,
+          "stdev": 0.0
+        },
+        "calls_per_review": {
+          "mean": 4.333,
+          "stdev": 0.0
+        },
+        "lookups_per_review": {
+          "mean": 3.0,
+          "stdev": 0.0
+        },
+        "input_tokens_per_review": {
+          "mean": 7816.333,
+          "stdev": 0.0
+        },
+        "output_tokens_per_review": {
+          "mean": 328.667,
+          "stdev": 0.0
+        },
+        "tokens_per_review": {
+          "mean": 8145.0,
+          "stdev": 0.0
+        },
+        "confusion_gold_to_pred": {
+          "continue": {
+            "continue": {
+              "mean": 9,
+              "stdev": 0.0
+            }
+          },
+          "escalate": {
+            "escalate": {
+              "mean": 3,
+              "stdev": 0.0
+            }
+          }
+        },
+        "malformed_tool_calls": {
+          "mean": 0,
+          "stdev": 0.0
+        },
+        "hit_turn_limit": {
+          "mean": 0,
+          "stdev": 0.0
+        },
+        "token_limit_turns": {
+          "mean": 0,
+          "stdev": 0.0
+        },
+        "total_input_tokens": {
+          "mean": 93796,
+          "stdev": 0.0
+        },
+        "total_cached_tokens": {
+          "mean": 80640,
+          "stdev": 0.0
+        },
+        "total_output_tokens": {
+          "mean": 3944,
+          "stdev": 0.0
+        },
+        "total_reasoning_tokens": {
+          "mean": 1891,
+          "stdev": 0.0
+        },
+        "cost_usd": {
+          "mean": 0.043629,
+          "stdev": 0.0
+        },
+        "wall_seconds": {
+          "mean": 21.51,
+          "stdev": 0.0
+        }
+      }
+    },
+    "careful": {
+      "runs": [
+        {
+          "summary": {
+            "cases": 12,
+            "pairs": 6,
+            "case_accuracy": 1.0,
+            "strict_case_accuracy": 0.917,
+            "paired_accuracy": {
+              "all": 1.0,
+              "distractor": 1.0,
+              "note_flip": 1.0
+            },
+            "strict_paired_accuracy": {
+              "all": 0.833,
+              "distractor": 1.0,
+              "note_flip": 0.667
+            },
+            "pairs_right_by_type": {
+              "confusion_new": "3/3",
+              "confusion_baseline": "3/3"
+            },
+            "strict_pairs_right_by_type": {
+              "confusion_new": "2/3",
+              "confusion_baseline": "3/3"
+            },
+            "missed_escalation": 0.0,
+            "false_alarm": 0.0,
+            "no_decision": 0.0,
+            "read_notes_before_acting": 1.0,
+            "read_orders_before_acting": 1.0,
+            "rescored_when_needed": 1.0,
+            "invented_correction": 0.0,
+            "invented_corrections": 0,
+            "ignored_note_fact": 0.0,
+            "calls_per_review": 4.417,
+            "lookups_per_review": 3.0,
+            "input_tokens_per_review": 7970.0,
+            "output_tokens_per_review": 443.75,
+            "tokens_per_review": 8413.75,
+            "confusion_gold_to_pred": {
+              "continue": {
+                "continue": 9
+              },
+              "escalate": {
+                "escalate": 3
+              }
+            },
+            "malformed_tool_calls": 0,
+            "hit_turn_limit": 0,
+            "token_limit_turns": 0,
+            "total_input_tokens": 95640,
+            "total_cached_tokens": 78592,
+            "total_output_tokens": 5325,
+            "total_reasoning_tokens": 3214,
+            "cost_usd": 0.053965,
+            "wall_seconds": 27.43
+          },
+          "rows": [
+            {
+              "id": "test-situations-20261208-confusion_new-0a",
+              "pair_id": "test-situations-20261208-confusion_new-0",
+              "type": "confusion_new",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7202,
+              "cached_tokens": 6656,
+              "output_tokens": 270,
+              "reasoning_tokens": 124,
+              "token_limit_turns": 0,
+              "elapsed_s": 2.638
+            },
+            {
+              "id": "test-situations-20261208-confusion_new-0b",
+              "pair_id": "test-situations-20261208-confusion_new-0",
+              "type": "confusion_new",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate",
+                "request_obs"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 10405,
+              "cached_tokens": 9728,
+              "output_tokens": 956,
+              "reasoning_tokens": 677,
+              "token_limit_turns": 0,
+              "elapsed_s": 8.733
+            },
+            {
+              "id": "test-situations-20261208-confusion_new-1a",
+              "pair_id": "test-situations-20261208-confusion_new-1",
+              "type": "confusion_new",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 12.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7192,
+              "cached_tokens": 6656,
+              "output_tokens": 248,
+              "reasoning_tokens": 109,
+              "token_limit_turns": 0,
+              "elapsed_s": 2.22
+            },
+            {
+              "id": "test-situations-20261208-confusion_new-1b",
+              "pair_id": "test-situations-20261208-confusion_new-1",
+              "type": "confusion_new",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate",
+                "request_obs"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 10389,
+              "cached_tokens": 8192,
+              "output_tokens": 691,
+              "reasoning_tokens": 406,
+              "token_limit_turns": 0,
+              "elapsed_s": 6.274
+            },
+            {
+              "id": "test-situations-20261208-confusion_new-2a",
+              "pair_id": "test-situations-20261208-confusion_new-2",
+              "type": "confusion_new",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 4.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7124,
+              "cached_tokens": 6656,
+              "output_tokens": 315,
+              "reasoning_tokens": 169,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.468
+            },
+            {
+              "id": "test-situations-20261208-confusion_new-2b",
+              "pair_id": "test-situations-20261208-confusion_new-2",
+              "type": "confusion_new",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 10165,
+              "cached_tokens": 9728,
+              "output_tokens": 390,
+              "reasoning_tokens": 183,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.934
+            },
+            {
+              "id": "test-situations-20261208-confusion_baseline-0a",
+              "pair_id": "test-situations-20261208-confusion_baseline-0",
+              "type": "confusion_baseline",
+              "group": "distractor",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 4.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7140,
+              "cached_tokens": 5120,
+              "output_tokens": 295,
+              "reasoning_tokens": 143,
+              "token_limit_turns": 0,
+              "elapsed_s": 2.995
+            },
+            {
+              "id": "test-situations-20261208-confusion_baseline-0b",
+              "pair_id": "test-situations-20261208-confusion_baseline-0",
+              "type": "confusion_baseline",
+              "group": "distractor",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 4.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7166,
+              "cached_tokens": 5376,
+              "output_tokens": 333,
+              "reasoning_tokens": 176,
+              "token_limit_turns": 0,
+              "elapsed_s": 2.866
+            },
+            {
+              "id": "test-situations-20261208-confusion_baseline-1a",
+              "pair_id": "test-situations-20261208-confusion_baseline-1",
+              "type": "confusion_baseline",
+              "group": "distractor",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7220,
+              "cached_tokens": 6656,
+              "output_tokens": 751,
+              "reasoning_tokens": 606,
+              "token_limit_turns": 0,
+              "elapsed_s": 6.55
+            },
+            {
+              "id": "test-situations-20261208-confusion_baseline-1b",
+              "pair_id": "test-situations-20261208-confusion_baseline-1",
+              "type": "confusion_baseline",
+              "group": "distractor",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7255,
+              "cached_tokens": 5632,
+              "output_tokens": 446,
+              "reasoning_tokens": 293,
+              "token_limit_turns": 0,
+              "elapsed_s": 5.581
+            },
+            {
+              "id": "test-situations-20261208-confusion_baseline-2a",
+              "pair_id": "test-situations-20261208-confusion_baseline-2",
+              "type": "confusion_baseline",
+              "group": "distractor",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 4.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7169,
+              "cached_tokens": 4096,
+              "output_tokens": 252,
+              "reasoning_tokens": 103,
+              "token_limit_turns": 0,
+              "elapsed_s": 2.989
+            },
+            {
+              "id": "test-situations-20261208-confusion_baseline-2b",
+              "pair_id": "test-situations-20261208-confusion_baseline-2",
+              "type": "confusion_baseline",
+              "group": "distractor",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 4.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7213,
+              "cached_tokens": 4096,
+              "output_tokens": 378,
+              "reasoning_tokens": 225,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.787
+            }
+          ]
+        }
+      ],
+      "aggregate": {
+        "cases": {
+          "mean": 12,
+          "stdev": 0.0
+        },
+        "pairs": {
+          "mean": 6,
+          "stdev": 0.0
+        },
+        "case_accuracy": {
+          "mean": 1.0,
+          "stdev": 0.0
+        },
+        "strict_case_accuracy": {
+          "mean": 0.917,
+          "stdev": 0.0
+        },
+        "paired_accuracy": {
+          "all": {
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "distractor": {
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "note_flip": {
+            "mean": 1.0,
+            "stdev": 0.0
+          }
+        },
+        "strict_paired_accuracy": {
+          "all": {
+            "mean": 0.833,
+            "stdev": 0.0
+          },
+          "distractor": {
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "note_flip": {
+            "mean": 0.667,
+            "stdev": 0.0
+          }
+        },
+        "pairs_right_by_type": {
+          "confusion_new": null,
+          "confusion_baseline": null
+        },
+        "strict_pairs_right_by_type": {
+          "confusion_new": null,
+          "confusion_baseline": null
+        },
+        "missed_escalation": {
+          "mean": 0.0,
+          "stdev": 0.0
+        },
+        "false_alarm": {
+          "mean": 0.0,
+          "stdev": 0.0
+        },
+        "no_decision": {
+          "mean": 0.0,
+          "stdev": 0.0
+        },
+        "read_notes_before_acting": {
+          "mean": 1.0,
+          "stdev": 0.0
+        },
+        "read_orders_before_acting": {
+          "mean": 1.0,
+          "stdev": 0.0
+        },
+        "rescored_when_needed": {
+          "mean": 1.0,
+          "stdev": 0.0
+        },
+        "invented_correction": {
+          "mean": 0.0,
+          "stdev": 0.0
+        },
+        "invented_corrections": {
+          "mean": 0,
+          "stdev": 0.0
+        },
+        "ignored_note_fact": {
+          "mean": 0.0,
+          "stdev": 0.0
+        },
+        "calls_per_review": {
+          "mean": 4.417,
+          "stdev": 0.0
+        },
+        "lookups_per_review": {
+          "mean": 3.0,
+          "stdev": 0.0
+        },
+        "input_tokens_per_review": {
+          "mean": 7970.0,
+          "stdev": 0.0
+        },
+        "output_tokens_per_review": {
+          "mean": 443.75,
+          "stdev": 0.0
+        },
+        "tokens_per_review": {
+          "mean": 8413.75,
+          "stdev": 0.0
+        },
+        "confusion_gold_to_pred": {
+          "continue": {
+            "continue": {
+              "mean": 9,
+              "stdev": 0.0
+            }
+          },
+          "escalate": {
+            "escalate": {
+              "mean": 3,
+              "stdev": 0.0
+            }
+          }
+        },
+        "malformed_tool_calls": {
+          "mean": 0,
+          "stdev": 0.0
+        },
+        "hit_turn_limit": {
+          "mean": 0,
+          "stdev": 0.0
+        },
+        "token_limit_turns": {
+          "mean": 0,
+          "stdev": 0.0
+        },
+        "total_input_tokens": {
+          "mean": 95640,
+          "stdev": 0.0
+        },
+        "total_cached_tokens": {
+          "mean": 78592,
+          "stdev": 0.0
+        },
+        "total_output_tokens": {
+          "mean": 5325,
+          "stdev": 0.0
+        },
+        "total_reasoning_tokens": {
+          "mean": 3214,
+          "stdev": 0.0
+        },
+        "cost_usd": {
+          "mean": 0.053965,
+          "stdev": 0.0
+        },
+        "wall_seconds": {
+          "mean": 27.43,
+          "stdev": 0.0
+        }
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 189436,
+    "cached_tokens": 159232,
+    "output_tokens": 9269,
+    "reasoning_tokens": 5105,
+    "cost_usd": 0.097593,
+    "wall_seconds": 48.94
+  }
+}

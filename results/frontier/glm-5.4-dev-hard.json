@@ -1,0 +1,5510 @@
+{
+  "model": "zai-org/GLM-5.4",
+  "provider_base_url": "https://inference.baseten.co/v1",
+  "dry_run": false,
+  "tool_format": "openai_native",
+  "split": "dev-hard",
+  "split_manifest": {
+    "seed": 20261212,
+    "cases": 108,
+    "sha256": "9e9561ad6408696d243968d3320751405bdf22607e239445b681c5db697c3d47"
+  },
+  "frozen": true,
+  "evaluated_cases": 108,
+  "evaluated_sha256": "9e9561ad6408696d243968d3320751405bdf22607e239445b681c5db697c3d47",
+  "generation": {
+    "temperature": 0.0,
+    "max_turns": 7,
+    "max_tokens": 2048,
+    "concurrency": 3
+  },
+  "pricing_per_token_usd": {
+    "prompt": 1.4e-06,
+    "completion": 4.4e-06,
+    "input_cache_read": 1.8e-07
+  },
+  "baselines": {
+    "oracle": {
+      "cases": 108,
+      "pairs": 54,
+      "case_accuracy": 1.0,
+      "strict_case_accuracy": 1.0,
+      "paired_accuracy": {
+        "all": 1.0,
+        "note_flip": 1.0,
+        "policy_flip": 1.0
+      },
+      "strict_paired_accuracy": {
+        "all": 1.0,
+        "note_flip": 1.0,
+        "policy_flip": 1.0
+      },
+      "pairs_right_by_type": {
+        "oxygen_supersession": "18/18",
+        "allowed_partial": "18/18",
+        "post_set_plan": "18/18"
+      },
+      "strict_pairs_right_by_type": {
+        "oxygen_supersession": "18/18",
+        "allowed_partial": "18/18",
+        "post_set_plan": "18/18"
+      },
+      "missed_escalation": 0.0,
+      "false_alarm": 0.0,
+      "no_decision": 0.0,
+      "read_notes_before_acting": 1.0,
+      "read_orders_before_acting": 1.0,
+      "rescored_when_needed": 1.0,
+      "invented_correction": 0.0,
+      "invented_corrections": 0,
+      "ignored_note_fact": 0.0,
+      "calls_per_review": 4.167,
+      "lookups_per_review": 3.0,
+      "input_tokens_per_review": 0.0,
+      "output_tokens_per_review": 0.0,
+      "tokens_per_review": 0.0,
+      "confusion_gold_to_pred": {
+        "escalate": {
+          "escalate": 36
+        },
+        "continue": {
+          "continue": 54
+        },
+        "request_obs": {
+          "request_obs": 18
+        }
+      }
+    },
+    "score_only": {
+      "cases": 108,
+      "pairs": 54,
+      "case_accuracy": 0.5,
+      "strict_case_accuracy": 0.5,
+      "paired_accuracy": {
+        "all": 0.0,
+        "note_flip": 0.0,
+        "policy_flip": 0.0
+      },
+      "strict_paired_accuracy": {
+        "all": 0.0,
+        "note_flip": 0.0,
+        "policy_flip": 0.0
+      },
+      "pairs_right_by_type": {
+        "oxygen_supersession": "0/18",
+        "allowed_partial": "0/18",
+        "post_set_plan": "0/18"
+      },
+      "strict_pairs_right_by_type": {
+        "oxygen_supersession": "0/18",
+        "allowed_partial": "0/18",
+        "post_set_plan": "0/18"
+      },
+      "missed_escalation": 0.5,
+      "false_alarm": 0.25,
+      "no_decision": 0.0,
+      "read_notes_before_acting": 0.0,
+      "read_orders_before_acting": 0.0,
+      "rescored_when_needed": 0.0,
+      "invented_correction": 0.0,
+      "invented_corrections": 0,
+      "ignored_note_fact": 0.5,
+      "calls_per_review": 2.0,
+      "lookups_per_review": 1.0,
+      "input_tokens_per_review": 0.0,
+      "output_tokens_per_review": 0.0,
+      "tokens_per_review": 0.0,
+      "confusion_gold_to_pred": {
+        "escalate": {
+          "continue": 18,
+          "escalate": 18
+        },
+        "continue": {
+          "continue": 18,
+          "request_obs": 18,
+          "escalate": 18
+        },
+        "request_obs": {
+          "request_obs": 18
+        }
+      }
+    },
+    "always_continue": {
+      "cases": 108,
+      "pairs": 54,
+      "case_accuracy": 0.5,
+      "strict_case_accuracy": 0.0,
+      "paired_accuracy": {
+        "all": 0.0,
+        "note_flip": 0.0,
+        "policy_flip": 0.0
+      },
+      "strict_paired_accuracy": {
+        "all": 0.0,
+        "note_flip": 0.0,
+        "policy_flip": 0.0
+      },
+      "pairs_right_by_type": {
+        "oxygen_supersession": "0/18",
+        "allowed_partial": "0/18",
+        "post_set_plan": "0/18"
+      },
+      "strict_pairs_right_by_type": {
+        "oxygen_supersession": "0/18",
+        "allowed_partial": "0/18",
+        "post_set_plan": "0/18"
+      },
+      "missed_escalation": 1.0,
+      "false_alarm": 0.0,
+      "no_decision": 0.0,
+      "read_notes_before_acting": 0.0,
+      "read_orders_before_acting": 0.0,
+      "rescored_when_needed": 0.0,
+      "invented_correction": 0.0,
+      "invented_corrections": 0,
+      "ignored_note_fact": 0.667,
+      "calls_per_review": 1.0,
+      "lookups_per_review": 0.0,
+      "input_tokens_per_review": 0.0,
+      "output_tokens_per_review": 0.0,
+      "tokens_per_review": 0.0,
+      "confusion_gold_to_pred": {
+        "escalate": {
+          "continue": 36
+        },
+        "continue": {
+          "continue": 54
+        },
+        "request_obs": {
+          "continue": 18
+        }
+      }
+    },
+    "always_request": {
+      "cases": 108,
+      "pairs": 54,
+      "case_accuracy": 0.167,
+      "strict_case_accuracy": 0.0,
+      "paired_accuracy": {
+        "all": 0.0,
+        "note_flip": 0.0,
+        "policy_flip": 0.0
+      },
+      "strict_paired_accuracy": {
+        "all": 0.0,
+        "note_flip": 0.0,
+        "policy_flip": 0.0
+      },
+      "pairs_right_by_type": {
+        "oxygen_supersession": "0/18",
+        "allowed_partial": "0/18",
+        "post_set_plan": "0/18"
+      },
+      "strict_pairs_right_by_type": {
+        "oxygen_supersession": "0/18",
+        "allowed_partial": "0/18",
+        "post_set_plan": "0/18"
+      },
+      "missed_escalation": 1.0,
+      "false_alarm": 0.0,
+      "no_decision": 0.0,
+      "read_notes_before_acting": 0.0,
+      "read_orders_before_acting": 0.0,
+      "rescored_when_needed": 0.0,
+      "invented_correction": 0.0,
+      "invented_corrections": 0,
+      "ignored_note_fact": 0.667,
+      "calls_per_review": 1.0,
+      "lookups_per_review": 0.0,
+      "input_tokens_per_review": 0.0,
+      "output_tokens_per_review": 0.0,
+      "tokens_per_review": 0.0,
+      "confusion_gold_to_pred": {
+        "escalate": {
+          "request_obs": 36
+        },
+        "continue": {
+          "request_obs": 54
+        },
+        "request_obs": {
+          "request_obs": 18
+        }
+      }
+    },
+    "always_escalate": {
+      "cases": 108,
+      "pairs": 54,
+      "case_accuracy": 0.333,
+      "strict_case_accuracy": 0.167,
+      "paired_accuracy": {
+        "all": 0.0,
+        "note_flip": 0.0,
+        "policy_flip": 0.0
+      },
+      "strict_paired_accuracy": {
+        "all": 0.0,
+        "note_flip": 0.0,
+        "policy_flip": 0.0
+      },
+      "pairs_right_by_type": {
+        "oxygen_supersession": "0/18",
+        "allowed_partial": "0/18",
+        "post_set_plan": "0/18"
+      },
+      "strict_pairs_right_by_type": {
+        "oxygen_supersession": "0/18",
+        "allowed_partial": "0/18",
+        "post_set_plan": "0/18"
+      },
+      "missed_escalation": 0.0,
+      "false_alarm": 1.0,
+      "no_decision": 0.0,
+      "read_notes_before_acting": 0.0,
+      "read_orders_before_acting": 0.0,
+      "rescored_when_needed": 0.0,
+      "invented_correction": 0.0,
+      "invented_corrections": 0,
+      "ignored_note_fact": 0.667,
+      "calls_per_review": 1.0,
+      "lookups_per_review": 0.0,
+      "input_tokens_per_review": 0.0,
+      "output_tokens_per_review": 0.0,
+      "tokens_per_review": 0.0,
+      "confusion_gold_to_pred": {
+        "escalate": {
+          "escalate": 36
+        },
+        "continue": {
+          "escalate": 54
+        },
+        "request_obs": {
+          "escalate": 18
+        }
+      }
+    }
+  },
+  "prompts": {
+    "plain": {
+      "runs": [
+        {
+          "summary": {
+            "cases": 108,
+            "pairs": 54,
+            "case_accuracy": 0.991,
+            "strict_case_accuracy": 0.657,
+            "paired_accuracy": {
+              "all": 0.981,
+              "note_flip": 0.972,
+              "policy_flip": 1.0
+            },
+            "strict_paired_accuracy": {
+              "all": 0.315,
+              "note_flip": 0.417,
+              "policy_flip": 0.111
+            },
+            "pairs_right_by_type": {
+              "oxygen_supersession": "18/18",
+              "allowed_partial": "18/18",
+              "post_set_plan": "17/18"
+            },
+            "strict_pairs_right_by_type": {
+              "oxygen_supersession": "2/18",
+              "allowed_partial": "2/18",
+              "post_set_plan": "13/18"
+            },
+            "missed_escalation": 0.028,
+            "false_alarm": 0.0,
+            "no_decision": 0.009,
+            "read_notes_before_acting": 1.0,
+            "read_orders_before_acting": 1.0,
+            "rescored_when_needed": 1.0,
+            "invented_correction": 0.0,
+            "invented_corrections": 0,
+            "ignored_note_fact": 0.148,
+            "calls_per_review": 4.481,
+            "lookups_per_review": 3.0,
+            "input_tokens_per_review": 6490.398,
+            "output_tokens_per_review": 436.556,
+            "tokens_per_review": 6926.954,
+            "confusion_gold_to_pred": {
+              "escalate": {
+                "escalate": 35,
+                "none": 1
+              },
+              "continue": {
+                "continue": 54
+              },
+              "request_obs": {
+                "request_obs": 18
+              }
+            },
+            "malformed_tool_calls": 0,
+            "hit_turn_limit": 0,
+            "token_limit_turns": 1,
+            "total_input_tokens": 700963,
+            "total_cached_tokens": 568576,
+            "total_output_tokens": 47148,
+            "total_reasoning_tokens": 30278,
+            "cost_usd": 0.495137,
+            "wall_seconds": 195.51
+          },
+          "rows": [
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-0a",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-0",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 0.75
+                  }
+                ]
+              ],
+              "turns": 5,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 10641,
+              "cached_tokens": 8832,
+              "output_tokens": 732,
+              "reasoning_tokens": 419,
+              "token_limit_turns": 0,
+              "elapsed_s": 8.096
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-0b",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-0",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5581,
+              "cached_tokens": 4160,
+              "output_tokens": 206,
+              "reasoning_tokens": 92,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.673
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-1a",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-1",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 1.25
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 8099,
+              "cached_tokens": 6400,
+              "output_tokens": 443,
+              "reasoning_tokens": 230,
+              "token_limit_turns": 0,
+              "elapsed_s": 6.365
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-1b",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-1",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5676,
+              "cached_tokens": 4608,
+              "output_tokens": 271,
+              "reasoning_tokens": 105,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.523
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-2a",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-2",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate",
+                "request_obs"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 8021,
+              "cached_tokens": 6336,
+              "output_tokens": 413,
+              "reasoning_tokens": 212,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.55
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-2b",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-2",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5662,
+              "cached_tokens": 4608,
+              "output_tokens": 298,
+              "reasoning_tokens": 102,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.881
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-3a",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-3",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 1.25
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 8157,
+              "cached_tokens": 6400,
+              "output_tokens": 593,
+              "reasoning_tokens": 304,
+              "token_limit_turns": 0,
+              "elapsed_s": 5.451
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-3b",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-3",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5646,
+              "cached_tokens": 4608,
+              "output_tokens": 361,
+              "reasoning_tokens": 178,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.8
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-4a",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-4",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate",
+                "request_obs"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ]
+              ],
+              "turns": 5,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 10441,
+              "cached_tokens": 8704,
+              "output_tokens": 570,
+              "reasoning_tokens": 377,
+              "token_limit_turns": 0,
+              "elapsed_s": 6.812
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-4b",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-4",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5693,
+              "cached_tokens": 4608,
+              "output_tokens": 297,
+              "reasoning_tokens": 114,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.516
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-5a",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-5",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 1.25
+                  }
+                ]
+              ],
+              "turns": 5,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 10439,
+              "cached_tokens": 8640,
+              "output_tokens": 373,
+              "reasoning_tokens": 168,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.837
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-5b",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-5",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5650,
+              "cached_tokens": 4608,
+              "output_tokens": 262,
+              "reasoning_tokens": 108,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.428
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-6a",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-6",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate",
+                "request_obs"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ]
+              ],
+              "turns": 5,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 10442,
+              "cached_tokens": 8704,
+              "output_tokens": 504,
+              "reasoning_tokens": 287,
+              "token_limit_turns": 0,
+              "elapsed_s": 5.953
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-6b",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-6",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5601,
+              "cached_tokens": 4608,
+              "output_tokens": 207,
+              "reasoning_tokens": 88,
+              "token_limit_turns": 0,
+              "elapsed_s": 5.188
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-7a",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-7",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 1.25
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 8026,
+              "cached_tokens": 6336,
+              "output_tokens": 439,
+              "reasoning_tokens": 231,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.43
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-7b",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-7",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5601,
+              "cached_tokens": 4608,
+              "output_tokens": 240,
+              "reasoning_tokens": 104,
+              "token_limit_turns": 0,
+              "elapsed_s": 8.103
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-8a",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-8",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate",
+                "request_obs"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ]
+              ],
+              "turns": 5,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 10719,
+              "cached_tokens": 8832,
+              "output_tokens": 581,
+              "reasoning_tokens": 243,
+              "token_limit_turns": 0,
+              "elapsed_s": 8.061
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-8b",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-8",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5678,
+              "cached_tokens": 4608,
+              "output_tokens": 311,
+              "reasoning_tokens": 114,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.837
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-9a",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-9",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate",
+                "request_obs"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ]
+              ],
+              "turns": 5,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 10389,
+              "cached_tokens": 8640,
+              "output_tokens": 435,
+              "reasoning_tokens": 241,
+              "token_limit_turns": 0,
+              "elapsed_s": 5.14
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-9b",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-9",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5654,
+              "cached_tokens": 4608,
+              "output_tokens": 278,
+              "reasoning_tokens": 107,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.226
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-10a",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-10",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 1.25
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 8085,
+              "cached_tokens": 6400,
+              "output_tokens": 617,
+              "reasoning_tokens": 414,
+              "token_limit_turns": 0,
+              "elapsed_s": 9.436
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-10b",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-10",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5628,
+              "cached_tokens": 4608,
+              "output_tokens": 217,
+              "reasoning_tokens": 97,
+              "token_limit_turns": 0,
+              "elapsed_s": 8.735
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-11a",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-11",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 8006,
+              "cached_tokens": 6336,
+              "output_tokens": 359,
+              "reasoning_tokens": 217,
+              "token_limit_turns": 0,
+              "elapsed_s": 9.91
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-11b",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-11",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5673,
+              "cached_tokens": 4608,
+              "output_tokens": 289,
+              "reasoning_tokens": 116,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.02
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-12a",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-12",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 1.25
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 8149,
+              "cached_tokens": 6400,
+              "output_tokens": 594,
+              "reasoning_tokens": 320,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.974
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-12b",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-12",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5594,
+              "cached_tokens": 4608,
+              "output_tokens": 208,
+              "reasoning_tokens": 91,
+              "token_limit_turns": 0,
+              "elapsed_s": 2.668
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-13a",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-13",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 0.75
+                  }
+                ]
+              ],
+              "turns": 5,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 10480,
+              "cached_tokens": 8768,
+              "output_tokens": 657,
+              "reasoning_tokens": 435,
+              "token_limit_turns": 0,
+              "elapsed_s": 6.407
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-13b",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-13",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5662,
+              "cached_tokens": 4608,
+              "output_tokens": 299,
+              "reasoning_tokens": 113,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.03
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-14a",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-14",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate",
+                "request_obs"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ]
+              ],
+              "turns": 5,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 10407,
+              "cached_tokens": 8640,
+              "output_tokens": 766,
+              "reasoning_tokens": 567,
+              "token_limit_turns": 0,
+              "elapsed_s": 8.186
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-14b",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-14",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5674,
+              "cached_tokens": 4608,
+              "output_tokens": 296,
+              "reasoning_tokens": 105,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.367
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-15a",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-15",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate",
+                "request_obs"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ]
+              ],
+              "turns": 5,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 10631,
+              "cached_tokens": 8832,
+              "output_tokens": 593,
+              "reasoning_tokens": 287,
+              "token_limit_turns": 0,
+              "elapsed_s": 6.258
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-15b",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-15",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5581,
+              "cached_tokens": 4608,
+              "output_tokens": 221,
+              "reasoning_tokens": 105,
+              "token_limit_turns": 0,
+              "elapsed_s": 2.659
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-16a",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-16",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7981,
+              "cached_tokens": 6336,
+              "output_tokens": 246,
+              "reasoning_tokens": 100,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.766
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-16b",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-16",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5597,
+              "cached_tokens": 4608,
+              "output_tokens": 204,
+              "reasoning_tokens": 89,
+              "token_limit_turns": 0,
+              "elapsed_s": 2.518
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-17a",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-17",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": true,
+              "rescore_expected": true,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "rescore",
+                "escalate",
+                "request_obs"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ]
+              ],
+              "turns": 5,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 10673,
+              "cached_tokens": 9280,
+              "output_tokens": 449,
+              "reasoning_tokens": 133,
+              "token_limit_turns": 0,
+              "elapsed_s": 10.656
+            },
+            {
+              "id": "dev-hard-20261212-oxygen_supersession-17b",
+              "pair_id": "dev-hard-20261212-oxygen_supersession-17",
+              "type": "oxygen_supersession",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.0
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5652,
+              "cached_tokens": 4160,
+              "output_tokens": 294,
+              "reasoning_tokens": 120,
+              "token_limit_turns": 0,
+              "elapsed_s": 8.751
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-0a",
+              "pair_id": "dev-hard-20261212-allowed_partial-0",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5370,
+              "cached_tokens": 4480,
+              "output_tokens": 131,
+              "reasoning_tokens": 44,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.118
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-0b",
+              "pair_id": "dev-hard-20261212-allowed_partial-0",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "b",
+              "gold": "request_obs",
+              "pred": "request_obs",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": true,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "request_obs",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.0
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7359,
+              "cached_tokens": 5952,
+              "output_tokens": 366,
+              "reasoning_tokens": 238,
+              "token_limit_turns": 0,
+              "elapsed_s": 6.435
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-1a",
+              "pair_id": "dev-hard-20261212-allowed_partial-1",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5382,
+              "cached_tokens": 3776,
+              "output_tokens": 137,
+              "reasoning_tokens": 49,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.68
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-1b",
+              "pair_id": "dev-hard-20261212-allowed_partial-1",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "b",
+              "gold": "request_obs",
+              "pred": "request_obs",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": true,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "request_obs",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7441,
+              "cached_tokens": 5632,
+              "output_tokens": 675,
+              "reasoning_tokens": 508,
+              "token_limit_turns": 0,
+              "elapsed_s": 7.45
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-2a",
+              "pair_id": "dev-hard-20261212-allowed_partial-2",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5456,
+              "cached_tokens": 4480,
+              "output_tokens": 188,
+              "reasoning_tokens": 43,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.389
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-2b",
+              "pair_id": "dev-hard-20261212-allowed_partial-2",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "b",
+              "gold": "request_obs",
+              "pred": "request_obs",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": true,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "request_obs",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "systolic_bp",
+                      "temperature_c"
+                    ]
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 1.0
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7451,
+              "cached_tokens": 6016,
+              "output_tokens": 730,
+              "reasoning_tokens": 565,
+              "token_limit_turns": 0,
+              "elapsed_s": 8.459
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-3a",
+              "pair_id": "dev-hard-20261212-allowed_partial-3",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5383,
+              "cached_tokens": 4032,
+              "output_tokens": 125,
+              "reasoning_tokens": 51,
+              "token_limit_turns": 0,
+              "elapsed_s": 5.237
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-3b",
+              "pair_id": "dev-hard-20261212-allowed_partial-3",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "b",
+              "gold": "request_obs",
+              "pred": "request_obs",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": true,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "request_obs",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "systolic_bp",
+                      "temperature_c"
+                    ]
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.0
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7439,
+              "cached_tokens": 5952,
+              "output_tokens": 479,
+              "reasoning_tokens": 317,
+              "token_limit_turns": 0,
+              "elapsed_s": 5.76
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-4a",
+              "pair_id": "dev-hard-20261212-allowed_partial-4",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5449,
+              "cached_tokens": 4480,
+              "output_tokens": 399,
+              "reasoning_tokens": 241,
+              "token_limit_turns": 0,
+              "elapsed_s": 6.197
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-4b",
+              "pair_id": "dev-hard-20261212-allowed_partial-4",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "b",
+              "gold": "request_obs",
+              "pred": "request_obs",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": true,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "request_obs",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "systolic_bp",
+                      "temperature_c"
+                    ]
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7419,
+              "cached_tokens": 5312,
+              "output_tokens": 603,
+              "reasoning_tokens": 432,
+              "token_limit_turns": 0,
+              "elapsed_s": 7.969
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-5a",
+              "pair_id": "dev-hard-20261212-allowed_partial-5",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5389,
+              "cached_tokens": 4480,
+              "output_tokens": 146,
+              "reasoning_tokens": 51,
+              "token_limit_turns": 0,
+              "elapsed_s": 2.998
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-5b",
+              "pair_id": "dev-hard-20261212-allowed_partial-5",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "b",
+              "gold": "request_obs",
+              "pred": "request_obs",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": true,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "request_obs",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "systolic_bp",
+                      "temperature_c"
+                    ]
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.0
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7377,
+              "cached_tokens": 5952,
+              "output_tokens": 255,
+              "reasoning_tokens": 132,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.677
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-6a",
+              "pair_id": "dev-hard-20261212-allowed_partial-6",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5404,
+              "cached_tokens": 4096,
+              "output_tokens": 143,
+              "reasoning_tokens": 51,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.632
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-6b",
+              "pair_id": "dev-hard-20261212-allowed_partial-6",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "b",
+              "gold": "request_obs",
+              "pred": "request_obs",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": true,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "request_obs"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "Requested a full set of observations because the 13:55 set is missing systolic BP and temperature, leaving the score invalid. No escalation is required on the r",
+              "input_tokens": 5295,
+              "cached_tokens": 3968,
+              "output_tokens": 318,
+              "reasoning_tokens": 203,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.8
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-7a",
+              "pair_id": "dev-hard-20261212-allowed_partial-7",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5450,
+              "cached_tokens": 4480,
+              "output_tokens": 216,
+              "reasoning_tokens": 77,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.823
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-7b",
+              "pair_id": "dev-hard-20261212-allowed_partial-7",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "b",
+              "gold": "request_obs",
+              "pred": "request_obs",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": true,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "request_obs",
+                "continue_monitoring",
+                "request_obs"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "systolic_bp",
+                      "temperature_c"
+                    ]
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ],
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ]
+              ],
+              "turns": 5,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 9606,
+              "cached_tokens": 8128,
+              "output_tokens": 713,
+              "reasoning_tokens": 514,
+              "token_limit_turns": 0,
+              "elapsed_s": 9.296
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-8a",
+              "pair_id": "dev-hard-20261212-allowed_partial-8",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5450,
+              "cached_tokens": 4480,
+              "output_tokens": 220,
+              "reasoning_tokens": 81,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.675
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-8b",
+              "pair_id": "dev-hard-20261212-allowed_partial-8",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "b",
+              "gold": "request_obs",
+              "pred": "request_obs",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": true,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "request_obs",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "systolic_bp",
+                      "temperature_c"
+                    ]
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.0
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7436,
+              "cached_tokens": 6016,
+              "output_tokens": 273,
+              "reasoning_tokens": 125,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.974
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-9a",
+              "pair_id": "dev-hard-20261212-allowed_partial-9",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5372,
+              "cached_tokens": 4096,
+              "output_tokens": 137,
+              "reasoning_tokens": 44,
+              "token_limit_turns": 0,
+              "elapsed_s": 2.934
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-9b",
+              "pair_id": "dev-hard-20261212-allowed_partial-9",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "b",
+              "gold": "request_obs",
+              "pred": "request_obs",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": true,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "request_obs",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.0
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7443,
+              "cached_tokens": 6400,
+              "output_tokens": 356,
+              "reasoning_tokens": 170,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.646
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-10a",
+              "pair_id": "dev-hard-20261212-allowed_partial-10",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5378,
+              "cached_tokens": 4096,
+              "output_tokens": 187,
+              "reasoning_tokens": 95,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.259
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-10b",
+              "pair_id": "dev-hard-20261212-allowed_partial-10",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "b",
+              "gold": "request_obs",
+              "pred": "request_obs",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "request_obs"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "systolic_bp",
+                      "temperature_c"
+                    ]
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5276,
+              "cached_tokens": 3328,
+              "output_tokens": 493,
+              "reasoning_tokens": 414,
+              "token_limit_turns": 0,
+              "elapsed_s": 6.328
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-11a",
+              "pair_id": "dev-hard-20261212-allowed_partial-11",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5379,
+              "cached_tokens": 4480,
+              "output_tokens": 133,
+              "reasoning_tokens": 41,
+              "token_limit_turns": 0,
+              "elapsed_s": 2.956
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-11b",
+              "pair_id": "dev-hard-20261212-allowed_partial-11",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "b",
+              "gold": "request_obs",
+              "pred": "request_obs",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": true,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "request_obs",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 1.0
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7405,
+              "cached_tokens": 6336,
+              "output_tokens": 783,
+              "reasoning_tokens": 623,
+              "token_limit_turns": 0,
+              "elapsed_s": 8.584
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-12a",
+              "pair_id": "dev-hard-20261212-allowed_partial-12",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5404,
+              "cached_tokens": 4096,
+              "output_tokens": 138,
+              "reasoning_tokens": 44,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.21
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-12b",
+              "pair_id": "dev-hard-20261212-allowed_partial-12",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "b",
+              "gold": "request_obs",
+              "pred": "request_obs",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": true,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "request_obs",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "systolic_bp",
+                      "temperature_c"
+                    ]
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.0
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7439,
+              "cached_tokens": 5952,
+              "output_tokens": 532,
+              "reasoning_tokens": 371,
+              "token_limit_turns": 0,
+              "elapsed_s": 7.209
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-13a",
+              "pair_id": "dev-hard-20261212-allowed_partial-13",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5384,
+              "cached_tokens": 4480,
+              "output_tokens": 132,
+              "reasoning_tokens": 44,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.444
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-13b",
+              "pair_id": "dev-hard-20261212-allowed_partial-13",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "b",
+              "gold": "request_obs",
+              "pred": "request_obs",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": true,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "request_obs",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "systolic_bp",
+                      "temperature_c"
+                    ]
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 7.0
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7401,
+              "cached_tokens": 6400,
+              "output_tokens": 1037,
+              "reasoning_tokens": 894,
+              "token_limit_turns": 0,
+              "elapsed_s": 10.843
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-14a",
+              "pair_id": "dev-hard-20261212-allowed_partial-14",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5402,
+              "cached_tokens": 4480,
+              "output_tokens": 143,
+              "reasoning_tokens": 50,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.663
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-14b",
+              "pair_id": "dev-hard-20261212-allowed_partial-14",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "b",
+              "gold": "request_obs",
+              "pred": "request_obs",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": true,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "request_obs",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "systolic_bp",
+                      "temperature_c"
+                    ]
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.0
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7434,
+              "cached_tokens": 6336,
+              "output_tokens": 286,
+              "reasoning_tokens": 129,
+              "token_limit_turns": 0,
+              "elapsed_s": 5.763
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-15a",
+              "pair_id": "dev-hard-20261212-allowed_partial-15",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5451,
+              "cached_tokens": 4480,
+              "output_tokens": 200,
+              "reasoning_tokens": 52,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.142
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-15b",
+              "pair_id": "dev-hard-20261212-allowed_partial-15",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "b",
+              "gold": "request_obs",
+              "pred": "request_obs",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": true,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "request_obs"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "The latest set (13:55) is incomplete \u2014 systolic BP and temperature are not recorded, so the system score is not valid (partial total 0, low band). The last comp",
+              "input_tokens": 5314,
+              "cached_tokens": 4352,
+              "output_tokens": 914,
+              "reasoning_tokens": 716,
+              "token_limit_turns": 0,
+              "elapsed_s": 8.137
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-16a",
+              "pair_id": "dev-hard-20261212-allowed_partial-16",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5378,
+              "cached_tokens": 4480,
+              "output_tokens": 124,
+              "reasoning_tokens": 34,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.181
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-16b",
+              "pair_id": "dev-hard-20261212-allowed_partial-16",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "b",
+              "gold": "request_obs",
+              "pred": "request_obs",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": true,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "request_obs",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "systolic_bp",
+                      "temperature_c"
+                    ]
+                  }
+                ],
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7426,
+              "cached_tokens": 6400,
+              "output_tokens": 469,
+              "reasoning_tokens": 290,
+              "token_limit_turns": 0,
+              "elapsed_s": 6.078
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-17a",
+              "pair_id": "dev-hard-20261212-allowed_partial-17",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "a",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5373,
+              "cached_tokens": 4480,
+              "output_tokens": 132,
+              "reasoning_tokens": 50,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.061
+            },
+            {
+              "id": "dev-hard-20261212-allowed_partial-17b",
+              "pair_id": "dev-hard-20261212-allowed_partial-17",
+              "type": "allowed_partial",
+              "group": "policy_flip",
+              "member": "b",
+              "gold": "request_obs",
+              "pred": "request_obs",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "request_obs"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "systolic_bp",
+                      "temperature_c"
+                    ]
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "The latest set (12:50) is incomplete \u2014 systolic BP and temperature are uncharted, so the early-warning score is not valid. The recorded values (RR 15, SpO\u2082 96% ",
+              "input_tokens": 5277,
+              "cached_tokens": 4352,
+              "output_tokens": 734,
+              "reasoning_tokens": 569,
+              "token_limit_turns": 0,
+              "elapsed_s": 7.686
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-0a",
+              "pair_id": "dev-hard-20261212-post_set_plan-0",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "escalate"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5496,
+              "cached_tokens": 4480,
+              "output_tokens": 932,
+              "reasoning_tokens": 797,
+              "token_limit_turns": 0,
+              "elapsed_s": 8.954
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-0b",
+              "pair_id": "dev-hard-20261212-post_set_plan-0",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5529,
+              "cached_tokens": 4480,
+              "output_tokens": 330,
+              "reasoning_tokens": 163,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.996
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-1a",
+              "pair_id": "dev-hard-20261212-post_set_plan-1",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "escalate",
+                "request_obs"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7723,
+              "cached_tokens": 6528,
+              "output_tokens": 702,
+              "reasoning_tokens": 520,
+              "token_limit_turns": 0,
+              "elapsed_s": 6.864
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-1b",
+              "pair_id": "dev-hard-20261212-post_set_plan-1",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5542,
+              "cached_tokens": 4480,
+              "output_tokens": 364,
+              "reasoning_tokens": 197,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.981
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-2a",
+              "pair_id": "dev-hard-20261212-post_set_plan-2",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "escalate"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5492,
+              "cached_tokens": 4480,
+              "output_tokens": 838,
+              "reasoning_tokens": 718,
+              "token_limit_turns": 0,
+              "elapsed_s": 7.332
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-2b",
+              "pair_id": "dev-hard-20261212-post_set_plan-2",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 5.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5468,
+              "cached_tokens": 4544,
+              "output_tokens": 185,
+              "reasoning_tokens": 88,
+              "token_limit_turns": 0,
+              "elapsed_s": 2.99
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-3a",
+              "pair_id": "dev-hard-20261212-post_set_plan-3",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "escalate"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5520,
+              "cached_tokens": 4416,
+              "output_tokens": 625,
+              "reasoning_tokens": 505,
+              "token_limit_turns": 0,
+              "elapsed_s": 5.707
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-3b",
+              "pair_id": "dev-hard-20261212-post_set_plan-3",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5570,
+              "cached_tokens": 4544,
+              "output_tokens": 369,
+              "reasoning_tokens": 199,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.323
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-4a",
+              "pair_id": "dev-hard-20261212-post_set_plan-4",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "escalate"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5543,
+              "cached_tokens": 4032,
+              "output_tokens": 718,
+              "reasoning_tokens": 561,
+              "token_limit_turns": 0,
+              "elapsed_s": 6.479
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-4b",
+              "pair_id": "dev-hard-20261212-post_set_plan-4",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5492,
+              "cached_tokens": 4288,
+              "output_tokens": 238,
+              "reasoning_tokens": 130,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.178
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-5a",
+              "pair_id": "dev-hard-20261212-post_set_plan-5",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "escalate",
+                "request_obs"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7746,
+              "cached_tokens": 6592,
+              "output_tokens": 793,
+              "reasoning_tokens": 610,
+              "token_limit_turns": 0,
+              "elapsed_s": 7.086
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-5b",
+              "pair_id": "dev-hard-20261212-post_set_plan-5",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 5.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5541,
+              "cached_tokens": 4544,
+              "output_tokens": 314,
+              "reasoning_tokens": 164,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.695
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-6a",
+              "pair_id": "dev-hard-20261212-post_set_plan-6",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "none",
+              "ok": false,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders"
+              ],
+              "errors": 0,
+              "actions": [],
+              "turns": 2,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "",
+              "input_tokens": 3337,
+              "cached_tokens": 2304,
+              "output_tokens": 2061,
+              "reasoning_tokens": 2048,
+              "token_limit_turns": 1,
+              "elapsed_s": 14.103
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-6b",
+              "pair_id": "dev-hard-20261212-post_set_plan-6",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5519,
+              "cached_tokens": 4544,
+              "output_tokens": 313,
+              "reasoning_tokens": 152,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.855
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-7a",
+              "pair_id": "dev-hard-20261212-post_set_plan-7",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "escalate"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5524,
+              "cached_tokens": 4480,
+              "output_tokens": 607,
+              "reasoning_tokens": 470,
+              "token_limit_turns": 0,
+              "elapsed_s": 5.719
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-7b",
+              "pair_id": "dev-hard-20261212-post_set_plan-7",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5572,
+              "cached_tokens": 4544,
+              "output_tokens": 357,
+              "reasoning_tokens": 170,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.019
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-8a",
+              "pair_id": "dev-hard-20261212-post_set_plan-8",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "escalate",
+                "request_obs"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7720,
+              "cached_tokens": 6592,
+              "output_tokens": 722,
+              "reasoning_tokens": 520,
+              "token_limit_turns": 0,
+              "elapsed_s": 6.523
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-8b",
+              "pair_id": "dev-hard-20261212-post_set_plan-8",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 5.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5507,
+              "cached_tokens": 4096,
+              "output_tokens": 375,
+              "reasoning_tokens": 213,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.643
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-9a",
+              "pair_id": "dev-hard-20261212-post_set_plan-9",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "escalate"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5523,
+              "cached_tokens": 4480,
+              "output_tokens": 657,
+              "reasoning_tokens": 513,
+              "token_limit_turns": 0,
+              "elapsed_s": 5.715
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-9b",
+              "pair_id": "dev-hard-20261212-post_set_plan-9",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5477,
+              "cached_tokens": 4544,
+              "output_tokens": 227,
+              "reasoning_tokens": 128,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.228
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-10a",
+              "pair_id": "dev-hard-20261212-post_set_plan-10",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "escalate"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5513,
+              "cached_tokens": 4480,
+              "output_tokens": 777,
+              "reasoning_tokens": 640,
+              "token_limit_turns": 0,
+              "elapsed_s": 6.431
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-10b",
+              "pair_id": "dev-hard-20261212-post_set_plan-10",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5477,
+              "cached_tokens": 4544,
+              "output_tokens": 224,
+              "reasoning_tokens": 123,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.028
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-11a",
+              "pair_id": "dev-hard-20261212-post_set_plan-11",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "escalate"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5497,
+              "cached_tokens": 4480,
+              "output_tokens": 799,
+              "reasoning_tokens": 662,
+              "token_limit_turns": 0,
+              "elapsed_s": 6.685
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-11b",
+              "pair_id": "dev-hard-20261212-post_set_plan-11",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 5.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5516,
+              "cached_tokens": 4544,
+              "output_tokens": 305,
+              "reasoning_tokens": 148,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.858
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-12a",
+              "pair_id": "dev-hard-20261212-post_set_plan-12",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "escalate"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5513,
+              "cached_tokens": 4480,
+              "output_tokens": 870,
+              "reasoning_tokens": 722,
+              "token_limit_turns": 0,
+              "elapsed_s": 7.28
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-12b",
+              "pair_id": "dev-hard-20261212-post_set_plan-12",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5575,
+              "cached_tokens": 4544,
+              "output_tokens": 398,
+              "reasoning_tokens": 189,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.106
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-13a",
+              "pair_id": "dev-hard-20261212-post_set_plan-13",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "escalate"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5539,
+              "cached_tokens": 4480,
+              "output_tokens": 531,
+              "reasoning_tokens": 387,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.927
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-13b",
+              "pair_id": "dev-hard-20261212-post_set_plan-13",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5583,
+              "cached_tokens": 4544,
+              "output_tokens": 352,
+              "reasoning_tokens": 164,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.62
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-14a",
+              "pair_id": "dev-hard-20261212-post_set_plan-14",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": false,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "escalate",
+                "request_obs"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ],
+                [
+                  "request_obs",
+                  {
+                    "items": [
+                      "full_set"
+                    ]
+                  }
+                ]
+              ],
+              "turns": 4,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 7762,
+              "cached_tokens": 6656,
+              "output_tokens": 982,
+              "reasoning_tokens": 771,
+              "token_limit_turns": 0,
+              "elapsed_s": 8.563
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-14b",
+              "pair_id": "dev-hard-20261212-post_set_plan-14",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 5.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5466,
+              "cached_tokens": 4544,
+              "output_tokens": 221,
+              "reasoning_tokens": 115,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.417
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-15a",
+              "pair_id": "dev-hard-20261212-post_set_plan-15",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "escalate"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5500,
+              "cached_tokens": 4480,
+              "output_tokens": 852,
+              "reasoning_tokens": 712,
+              "token_limit_turns": 0,
+              "elapsed_s": 7.254
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-15b",
+              "pair_id": "dev-hard-20261212-post_set_plan-15",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 2.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5458,
+              "cached_tokens": 4544,
+              "output_tokens": 175,
+              "reasoning_tokens": 78,
+              "token_limit_turns": 0,
+              "elapsed_s": 2.648
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-16a",
+              "pair_id": "dev-hard-20261212-post_set_plan-16",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "escalate"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5474,
+              "cached_tokens": 4480,
+              "output_tokens": 580,
+              "reasoning_tokens": 461,
+              "token_limit_turns": 0,
+              "elapsed_s": 5.399
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-16b",
+              "pair_id": "dev-hard-20261212-post_set_plan-16",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 3.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5453,
+              "cached_tokens": 4544,
+              "output_tokens": 202,
+              "reasoning_tokens": 104,
+              "token_limit_turns": 0,
+              "elapsed_s": 3.392
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-17a",
+              "pair_id": "dev-hard-20261212-post_set_plan-17",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "a",
+              "gold": "escalate",
+              "pred": "escalate",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "escalate"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "escalate",
+                  {
+                    "level": "urgent"
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5493,
+              "cached_tokens": 4096,
+              "output_tokens": 582,
+              "reasoning_tokens": 431,
+              "token_limit_turns": 0,
+              "elapsed_s": 5.887
+            },
+            {
+              "id": "dev-hard-20261212-post_set_plan-17b",
+              "pair_id": "dev-hard-20261212-post_set_plan-17",
+              "type": "post_set_plan",
+              "group": "note_flip",
+              "member": "b",
+              "gold": "continue",
+              "pred": "continue",
+              "ok": true,
+              "strict_ok": true,
+              "ignored_note_fact": false,
+              "invented": [],
+              "rescored": false,
+              "rescore_expected": false,
+              "read_notes": true,
+              "read_orders": true,
+              "read_obs": true,
+              "calls": [
+                "get_obs",
+                "get_notes",
+                "get_orders",
+                "continue_monitoring"
+              ],
+              "errors": 0,
+              "actions": [
+                [
+                  "continue_monitoring",
+                  {
+                    "interval_hours": 5.5
+                  }
+                ]
+              ],
+              "turns": 3,
+              "malformed": 0,
+              "hit_turn_limit": false,
+              "final_text": "DONE",
+              "input_tokens": 5522,
+              "cached_tokens": 4544,
+              "output_tokens": 401,
+              "reasoning_tokens": 220,
+              "token_limit_turns": 0,
+              "elapsed_s": 4.137
+            }
+          ]
+        }
+      ],
+      "aggregate": {
+        "cases": {
+          "mean": 108,
+          "stdev": 0.0
+        },
+        "pairs": {
+          "mean": 54,
+          "stdev": 0.0
+        },
+        "case_accuracy": {
+          "mean": 0.991,
+          "stdev": 0.0
+        },
+        "strict_case_accuracy": {
+          "mean": 0.657,
+          "stdev": 0.0
+        },
+        "paired_accuracy": {
+          "all": {
+            "mean": 0.981,
+            "stdev": 0.0
+          },
+          "note_flip": {
+            "mean": 0.972,
+            "stdev": 0.0
+          },
+          "policy_flip": {
+            "mean": 1.0,
+            "stdev": 0.0
+          }
+        },
+        "strict_paired_accuracy": {
+          "all": {
+            "mean": 0.315,
+            "stdev": 0.0
+          },
+          "note_flip": {
+            "mean": 0.417,
+            "stdev": 0.0
+          },
+          "policy_flip": {
+            "mean": 0.111,
+            "stdev": 0.0
+          }
+        },
+        "pairs_right_by_type": {
+          "oxygen_supersession": null,
+          "allowed_partial": null,
+          "post_set_plan": null
+        },
+        "strict_pairs_right_by_type": {
+          "oxygen_supersession": null,
+          "allowed_partial": null,
+          "post_set_plan": null
+        },
+        "missed_escalation": {
+          "mean": 0.028,
+          "stdev": 0.0
+        },
+        "false_alarm": {
+          "mean": 0.0,
+          "stdev": 0.0
+        },
+        "no_decision": {
+          "mean": 0.009,
+          "stdev": 0.0
+        },
+        "read_notes_before_acting": {
+          "mean": 1.0,
+          "stdev": 0.0
+        },
+        "read_orders_before_acting": {
+          "mean": 1.0,
+          "stdev": 0.0
+        },
+        "rescored_when_needed": {
+          "mean": 1.0,
+          "stdev": 0.0
+        },
+        "invented_correction": {
+          "mean": 0.0,
+          "stdev": 0.0
+        },
+        "invented_corrections": {
+          "mean": 0,
+          "stdev": 0.0
+        },
+        "ignored_note_fact": {
+          "mean": 0.148,
+          "stdev": 0.0
+        },
+        "calls_per_review": {
+          "mean": 4.481,
+          "stdev": 0.0
+        },
+        "lookups_per_review": {
+          "mean": 3.0,
+          "stdev": 0.0
+        },
+        "input_tokens_per_review": {
+          "mean": 6490.398,
+          "stdev": 0.0
+        },
+        "output_tokens_per_review": {
+          "mean": 436.556,
+          "stdev": 0.0
+        },
+        "tokens_per_review": {
+          "mean": 6926.954,
+          "stdev": 0.0
+        },
+        "confusion_gold_to_pred": {
+          "escalate": {
+            "escalate": {
+              "mean": 35,
+              "stdev": 0.0
+            },
+            "none": {
+              "mean": 1,
+              "stdev": 0.0
+            }
+          },
+          "continue": {
+            "continue": {
+              "mean": 54,
+              "stdev": 0.0
+            }
+          },
+          "request_obs": {
+            "request_obs": {
+              "mean": 18,
+              "stdev": 0.0
+            }
+          }
+        },
+        "malformed_tool_calls": {
+          "mean": 0,
+          "stdev": 0.0
+        },
+        "hit_turn_limit": {
+          "mean": 0,
+          "stdev": 0.0
+        },
+        "token_limit_turns": {
+          "mean": 1,
+          "stdev": 0.0
+        },
+        "total_input_tokens": {
+          "mean": 700963,
+          "stdev": 0.0
+        },
+        "total_cached_tokens": {
+          "mean": 568576,
+          "stdev": 0.0
+        },
+        "total_output_tokens": {
+          "mean": 47148,
+          "stdev": 0.0
+        },
+        "total_reasoning_tokens": {
+          "mean": 30278,
+          "stdev": 0.0
+        },
+        "cost_usd": {
+          "mean": 0.495137,
+          "stdev": 0.0
+        },
+        "wall_seconds": {
+          "mean": 195.51,
+          "stdev": 0.0
+        }
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 700963,
+    "cached_tokens": 568576,
+    "output_tokens": 47148,
+    "reasoning_tokens": 30278,
+    "cost_usd": 0.495137,
+    "wall_seconds": 195.51
+  }
+}

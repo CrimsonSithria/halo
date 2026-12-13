@@ -1,0 +1,104 @@
+{
+  "seed": 20261320,
+  "cases": 560,
+  "case_sha256": "26b05895c17e21d28dc78750f1fce7c37cfd12b5184e24e652c248b06824c8ad",
+  "families": {
+    "amend_timing": 80,
+    "o2_chart_wrong": 80,
+    "o2_timeline": 80,
+    "scoped_round": 80,
+    "review_timing": 80,
+    "review_pending": 80,
+    "o2_and_review": 80
+  },
+  "group_size": 8,
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "adapter": "saaaxxx/ward-watch-round2-messy",
+  "adapter_revision": "b2a31f978778bc06d43e841574b59aa91cc79b0d",
+  "anchor": "all_fail",
+  "max_anchor_frac": 0.5,
+  "groups": {
+    "sampled": 760,
+    "all_fail": 390,
+    "natural": 211,
+    "all_pass": 159
+  },
+  "rows": {
+    "natural": 211,
+    "anchored": 211,
+    "total": 422
+  },
+  "rewards": {
+    "0.25": 1494,
+    "0.0": 2836,
+    "1.0": 1743,
+    "-1.0": 7
+  },
+  "by_family": {
+    "amend_timing": {
+      "sampled": 120,
+      "strict_ok": 23,
+      "rollouts": 960,
+      "all_fail": 106,
+      "natural": 12,
+      "all_pass": 2,
+      "anchored_kept": 43
+    },
+    "o2_and_review": {
+      "sampled": 160,
+      "strict_ok": 136,
+      "rollouts": 1280,
+      "natural": 60,
+      "all_pass": 9,
+      "all_fail": 91,
+      "anchored_kept": 48
+    },
+    "o2_chart_wrong": {
+      "sampled": 120,
+      "strict_ok": 509,
+      "rollouts": 960,
+      "all_fail": 38,
+      "natural": 29,
+      "all_pass": 53,
+      "anchored_kept": 26
+    },
+    "o2_timeline": {
+      "sampled": 120,
+      "strict_ok": 96,
+      "rollouts": 960,
+      "all_fail": 82,
+      "natural": 31,
+      "all_pass": 7,
+      "anchored_kept": 46
+    },
+    "review_pending": {
+      "sampled": 80,
+      "strict_ok": 346,
+      "rollouts": 640,
+      "all_pass": 34,
+      "all_fail": 20,
+      "natural": 26,
+      "anchored_kept": 16
+    },
+    "review_timing": {
+      "sampled": 80,
+      "strict_ok": 250,
+      "rollouts": 640,
+      "all_fail": 43,
+      "all_pass": 27,
+      "natural": 10,
+      "anchored_kept": 26
+    },
+    "scoped_round": {
+      "sampled": 80,
+      "strict_ok": 383,
+      "rollouts": 640,
+      "natural": 43,
+      "all_pass": 27,
+      "all_fail": 10,
+      "anchored_kept": 6
+    }
+  },
+  "sha256": "919c1d287d65001a65032cc16c9a15b1ab20e4b071ceb2521b5b876bddf7eabf"
+}

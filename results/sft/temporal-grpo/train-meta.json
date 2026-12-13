@@ -1,0 +1,23 @@
+{
+  "global_step": 18,
+  "train_loss": 0.02289568218919966,
+  "before_digest": "abc5a742cc023d9800bcef42351b738e885666adab5b2ced6d4247c714a51ef0",
+  "after_digest": "2d714cb55336e0859fcbaa92bdd5556cbcaefeb93dab1992a512ebc6644ee7f3",
+  "kl_beta": 0.04,
+  "learning_rate": 5e-06,
+  "epochs": 1,
+  "rows": 66,
+  "collect_seconds": 3374.3,
+  "train_seconds": 135.4,
+  "wall_seconds": 3510.8,
+  "smoke_meta": {
+    "global_step": 10,
+    "train_loss": 0.04989982713013887,
+    "before_digest": "abc5a742cc023d9800bcef42351b738e885666adab5b2ced6d4247c714a51ef0",
+    "after_digest": "8bfb583bfb7c684250faa9886648cdd8fe0d9ec4b7f3d897e528800fba34ba7d",
+    "kl_beta": 0.04,
+    "learning_rate": 5e-06,
+    "epochs": 1,
+    "rows": 66
+  }
+}
