@@ -12,6 +12,7 @@ from pathlib import Path
 
 import run_model as runner
 import ward_hard
+import ward_unseen
 import ward_splits as data
 import wardprobe as wp
 
@@ -66,7 +67,7 @@ def main():
     ap.add_argument("--adapter", help="Optional PEFT adapter path or Hub model ID.")
     ap.add_argument("--adapter-revision")
     ap.add_argument("--seed", type=int, nargs="+", default=SEEDS, help="One or more model seeds.")
-    ap.add_argument("--split", choices=(*data.SPLIT_SEEDS, ward_hard.SPLIT, data.MESSY_DEV), default="dev")
+    ap.add_argument("--split", choices=(*data.SPLIT_SEEDS, ward_hard.SPLIT, data.MESSY_DEV, ward_unseen.SPLIT), default="dev")
     ap.add_argument(
         "--data-seed", type=int, help="Generate new cases for test-fresh instead of using the frozen split."
     )
@@ -94,6 +95,8 @@ def main():
         ap.error("model seeds and prompts must not repeat")
     if args.split == ward_hard.SPLIT:
         cases, split = ward_hard.load()
+    elif args.split == ward_unseen.SPLIT:
+        cases, split = ward_unseen.load()
     elif args.split == data.MESSY_DEV:
         try:
             from ward_notes import mess_pairs  # noqa: PLC0415

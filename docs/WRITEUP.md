@@ -69,6 +69,19 @@ DeepSeek always reaches the right decision; its strict misses are extra actions 
 
 Most of the Qwen base's failures are malformed calls: under the plain prompt it emits about 56 malformed tool calls per seed on dev, and the careful prompt does not help. The Ministral base uses its native `[TOOL_CALLS]` syntax and fails mostly on the decision itself.
 
+## A policy neither entry has seen
+
+The test splits above vary the hospital's numbers but keep the training policy's wording and rules. To check that the entries read the policy rather than recall it, I built `test-unseen-policy` after both entries were locked and scored it once ([`probe/ward_unseen.py`](https://github.com/CrimsonSithria/halo/tree/ft-hf/probe/ward_unseen.py), [run log](https://github.com/CrimsonSithria/halo/tree/ft-hf/results/unseen-policy/RUN_LOG.md)). It has 60 pairs under four wards with a newly written protocol: new section order and wording, every threshold and interval outside the training ranges, and two wards whose medium range follows a new rule (request a repeat set instead of paging the doctor, or call it an emergency). Twelve pairs give the same record to a standard ward and to a new-rule ward. No case's observation set appears in the training data or in an earlier split.
+
+| Model | Right decision | Strict | Malformed calls |
+| --- | ---: | ---: | ---: |
+| Qwen3-4B base | 21.7% | 1.7% | 51 |
+| `ft-hf` entry | 88.3% | 73.3% | 0 |
+| Ministral base | 40.0% | 8.3% | 12 |
+| `ft-mistral` entry | 90.0% | 76.7% | 0 |
+
+Both entries keep most of their gain on a policy they never saw, and strict accuracy falls by about 20 points against the familiar-policy tests. On standard rules with the new wording and numbers, `ft-hf` passes 22 of 24 pairs and `ft-mistral` 18 of 24. The losses concentrate on the rules that contradict training: where the new medium rule changes the gold action, `ft-hf` is strictly right on 15 of 24 cases and `ft-mistral` on 19 of 24.
+
 ## Frontier models and a 4-bit CPU build
 
 On the same splits and grader, through Baseten Model APIs at temperature 0 and $5.28 for nine runs, strict paired accuracy:
@@ -101,11 +114,13 @@ Each row continues from or replaces Round 2 messy and was judged on dev, dev-mes
 
 The red-team notes came from `claude-sonnet-4-6` ($0.75) and fooled Round 2 messy on 278 of 280 pairs. The verify loop is worth one note: the model's stated timeline agreed with its action on all 246 mutating turns of dev-hard, and it still failed strict grading by adding one unneeded `request_obs`.
 
+**Adapter soup.** One candidate, `reasoned3k` (the Round 2 messy data plus 3,000 synthetic rows that state the evidence before each action), solved dev-hard on one training seed (96.3%) but not on two others (44.4%, 55.6%), and regressed test-fresh. Averaging the three seeds' LoRA updates into one adapter, an exact sum with no retraining ([`training/merge_lora_soup.py`](https://github.com/CrimsonSithria/halo/tree/ft-hf/training/merge_lora_soup.py)), makes the gain hold: dev-hard 81.5% (`oxygen_supersession` 10/18, `post_set_plan` 16/18), test-hospitals 98.1% and the unseen policy 86.7%. It loses elsewhere: test-fresh 94.4%, test-situations 3/6, dev 96.3%, and GSM8K 159 against the base's 164. So it fails the gate, and the locked adapter stays the entry. Blending it with the locked adapter at 25% to 75% kept test-fresh at 98.1% but lost the dev-hard gain (11% to 20%). The soup is public at [saaaxxx/ward-watch-q4b-reasoned-soup](https://huggingface.co/saaaxxx/ward-watch-q4b-reasoned-soup) ([run log](https://github.com/CrimsonSithria/halo/tree/ft-hf/results/soup/RUN_LOG.md)).
+
 ## Why the timing rules fail
 
 I fit linear probes on Round 2 messy's frozen residual stream, using 312 training and 120 validation cases that overlap no eval split, on one Modal H200 in 13 minutes. On dev-messy, a probe at layer 23 before the first action separates "escalate" from "continue" perfectly (AUROC 1.00), and it caught the one escalation the model missed with no false flags on dev or dev-messy. On dev-hard it falls to 0.43, and the best of all 36 layers reaches 0.65. The probe's mean score on `oxygen_supersession` is 0.896 for cases that need escalation and 0.896 for cases that do not.
 
-That suggests the failure sits in what the model represents rather than in how it decodes: no linear direction I found separates the two twins. A single linear probe cannot rule out a nonlinear encoding the model fails to use, so this is evidence, not proof. That is why the temporal SFT, distillation and temporal GRPO rounds above went in, and none of them moved those two rules. The 8B Ministral entry also scores 0/18 on both, and all of its dev-hard passes come from `allowed_partial`.
+That suggests the failure sits in what the model represents rather than in how it decodes: no linear direction I found separates the two twins. A single linear probe cannot rule out a nonlinear encoding the model fails to use, so this is evidence, not proof. That is why the temporal SFT, distillation and temporal GRPO rounds above went in, and none of them moved those two rules. The 8B Ministral entry also scores 0/18 on both, and all of its dev-hard passes come from `allowed_partial`. The adapter soup above does pass most of them (10/18 and 16/18), so a 4B model can learn the timing rules; what it cost there was test-fresh and GSM8K.
 
 ## Partner tracks
 
@@ -165,4 +180,4 @@ Per-case JSON reports and run logs are under `results/` on each branch.
 
 ## Limits
 
-Ward Watch is a synthetic benchmark, not a clinical tool. Neither entry handles `oxygen_supersession` or `post_set_plan` under strict grading, and four targeted rounds on the 4B did not move them. The 4-bit build loses 11 points on dev-hard against BF16.
+Ward Watch is a synthetic benchmark, not a clinical tool. Neither entry handles `oxygen_supersession` or `post_set_plan` under strict grading; the adapter soup that does handle them regresses elsewhere. On a policy neither entry has seen, strict accuracy falls to 73-77%. The 4-bit build loses 11 points on dev-hard against BF16.
