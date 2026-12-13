@@ -120,7 +120,7 @@ finetune:
   generated_with: []    # models that generated the data, each as "<service>: <model>"
   eval_command: "python -B probe/eval_ward.py --split test-fresh --prompt plain --seed 20261204 20261205 20261206 --output /tmp/ward-round2-base.json"
   eval_data: "probe/ward_splits.json"
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/Sithira269/status/2132165703222661208"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
